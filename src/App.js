@@ -9,6 +9,8 @@ import Materiales from './components/Materiales';
 import Dashboard from './components/Dashboard';
 import Clientes from './components/Clientes';
 import FotosTrabajo from './components/FotosTrabajo';
+import HistorialPatente from './components/HistorialPatente';
+import { totalAlertas } from './utils/stock';
 import { Sun, Moon, X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
 import { crearRegistro, aplicarEvento } from './lib/sync';
 import { supabase, loadTable as loadTableBase, loadTableEstricto, syncTable, deleteFromTable, exportBackup, importBackup, listarRespaldos, crearRespaldoAhora, descargarRespaldo } from './lib/supabase';
@@ -594,7 +596,8 @@ const App = ({ session }) => {
       {currentView === 'home' && <Home setCurrentView={setCurrentView} darkMode={darkMode} setDarkMode={setDarkMode}
         empresas={empresas} onManageEmpresas={() => setShowEmpresasModal(true)}
         onRespaldo={() => setShowRespaldoModal(true)}
-        admin={admin} nombreUsuario={nombreDe(session)} onLogout={cerrarSesion} />}
+        admin={admin} nombreUsuario={nombreDe(session)} onLogout={cerrarSesion}
+        alertasStock={totalAlertas(empresas, equiposNuevos, materiales)} />}
 
       {currentView === 'trabajos' && (
         <Trabajos setCurrentView={setCurrentView} trabajos={trabajos} setTrabajos={setTrabajos}
@@ -622,6 +625,11 @@ const App = ({ session }) => {
         <FotosTrabajo setCurrentView={setCurrentView} registros={fotosTrabajo} setRegistros={setFotosTrabajo} empresas={empresas}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
           pendientes={fotosPendientes} setPendientes={setFotosPendientes} />
+      )}
+
+      {currentView === 'historial' && (
+        <HistorialPatente setCurrentView={setCurrentView} trabajos={trabajos}
+          equiposRetirados={equiposRetirados} equiposMalos={equiposMalos} />
       )}
 
       {currentView === 'dashboard' && (

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Sun, Moon, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut } from 'lucide-react';
+import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Sun, Moon, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut, Car } from 'lucide-react';
 import { FEATURES } from '../config/features';
 import '../styles/Home.css';
 
-const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo, admin, nombreUsuario, onLogout }) => {
+const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo, admin, nombreUsuario, onLogout, alertasStock = 0 }) => {
   return (
     <div className="home-container">
       <div className="home-content">
@@ -46,7 +46,11 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             <p className="card-description">Gestiona trabajos realizados por empresa</p>
           </button>
 
-          <button onClick={() => setCurrentView('materiales')} className="home-card">
+          <button onClick={() => setCurrentView('materiales')} className="home-card" style={{ position:'relative' }}>
+            {alertasStock > 0 && (
+              <span title="Stock bajo" style={{ position:'absolute', top:8, right:8, background:'#dc2626', color:'#fff', borderRadius:999,
+                fontFamily:'Quantico', fontSize:'0.65em', fontWeight:'bold', padding:'2px 8px' }}>⚠ {alertasStock} stock bajo</span>
+            )}
             <div className="card-icon-wrap teal">
               <Archive size={24} color="#2dd4bf" />
             </div>
@@ -84,6 +88,14 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             </div>
             <h2 className="card-title">Dashboard</h2>
             <p className="card-description">Totales por empresa, mes y general</p>
+          </button>
+
+          <button onClick={() => setCurrentView('historial')} className="home-card">
+            <div className="card-icon-wrap blue">
+              <Car size={24} color="#60a5fa" />
+            </div>
+            <h2 className="card-title">Historial Patente</h2>
+            <p className="card-description">Todo lo hecho a un vehículo</p>
           </button>
 
           <button onClick={() => setCurrentView('clientes')} className="home-card">

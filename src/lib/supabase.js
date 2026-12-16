@@ -176,8 +176,10 @@ export const agregarOActualizarCliente = async (datos, clientesActuales, setClie
     id: newId,
     nombreCliente, empresa,
     rut: datos.rut || '', correo: datos.correo || '',
-    nombreContacto1: '', telefono1: '', nombreContacto2: '', telefono2: '',
-    region: '', ciudad: '', comuna: '', direccion: '', tipoVehiculo: ''
+    nombreContacto1: datos.nombreContacto1 || '', telefono1: datos.telefono1 || '',
+    nombreContacto2: datos.nombreContacto2 || '', telefono2: datos.telefono2 || '',
+    region: datos.region || '', ciudad: datos.ciudad || '', comuna: datos.comuna || '',
+    direccion: datos.direccion || '', tipoVehiculo: datos.tipoVehiculo || ''
   }]);
 };
 
@@ -335,4 +337,16 @@ export const eliminarFotoTrabajo = async (url) => {
   } catch (e) {
     console.error('eliminar foto trabajo:', e);
   }
+};
+
+// ── PDF de OT para enviar ───────────────────────────────────────────────────
+// Sube el PDF al bucket privado (carpeta pdf/) y devuelve un enlace firmado
+// válido por 1 año, para mandarlo por WhatsApp o correo.
+export const subirPdfOT = async (blob, nombre) => {
+  const ruta = `pdf/${nombre.replace(/[^\w.-]/g, '_')}_${Date.now()}.pdf`;
+  const { error } = await supabase.storage.from('ot-fotos').upload(ruta, blob, { contentType: 'application/pdf' });
+  if (error) throw error;
+  const { data, error: e2 } = await supabase.storage.from('ot-fotos').createSignedUrl(ruta, 60 * 60 * 24 * 365);
+  if (e2) throw e2;
+  return data.signedUrl;
 };

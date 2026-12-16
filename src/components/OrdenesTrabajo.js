@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Plus, Download, Search, ChevronLeft, X, Trash2, Check, Home as HomeIcon, ChevronDown, ChevronUp, FileImage, Eye } from 'lucide-react';
+import { Plus, Download, Search, ChevronLeft, X, Trash2, Check, Home as HomeIcon, ChevronDown, ChevronUp, FileImage, Eye, Send, Mail } from 'lucide-react';
 import { aplicarEvento } from '../lib/sync';
-import { supabase, loadTable, syncTable, deleteFromTable, nextOtNumero, agregarOActualizarCliente } from '../lib/supabase';
+import { supabase, loadTable, syncTable, deleteFromTable, nextOtNumero, agregarOActualizarCliente, subirPdfOT } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
 import '../styles/OrdenesTrabajo.css';
 import { cargarHtml2canvas, cargarJsPDF } from '../utils/pdfLibs';
@@ -289,17 +289,75 @@ const OTDoc = ({ ot, numero, empresa, nombreCliente, receptor, correo, firma, ac
 };
 
 // ── PDF ───────────────────────────────────────────────────────────────────────
-const downloadPDF = async (elementId, filename) => {
+const generarPdf = async (elementId) => {
   const el = document.getElementById(elementId);
-  if (!el) return;
+  if (!el) return null;
+  const canvas = await (await cargarHtml2canvas())(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
+  const m=6, pageW=210;
+  const contentW=pageW-m*2, contentH=(canvas.height*contentW)/canvas.width;
+  const pdf = new (await cargarJsPDF())({orientation:'portrait',unit:'mm',format:[pageW, contentH+m*2]});
+  pdf.addImage(canvas.toDataURL('image/png',1.0),'PNG',m,m,contentW,contentH);
+  return pdf;
+};
+const downloadPDF = async (elementId, filename) => {
+  try { const pdf = await generarPdf(elementId); if (pdf) pdf.save(`${filename}.pdf`); }
+  catch(e){ console.error(e); alert('Error al generar PDF.'); }
+};
+
+// ── Envío de la OT por WhatsApp o correo ─────────────────────────────────────
+// El PDF se sube a la nube y se envía un enlace (WhatsApp y el correo no
+// permiten adjuntar archivos desde un enlace directo).
+const normalizarFono = (t) => {
+  const d = (t || '').replace(/\D/g, '');
+  if (d.length === 9 && d.startsWith('9')) return '56' + d;
+  if (d.length === 8) return '569' + d;
+  return d;
+};
+const enviarOT = async (elementId, { numero, empresa, nombreCliente, telefono, correo }, canal, preparar) => {
+  let destino = canal === 'whatsapp' ? telefono : correo;
+  if (!destino) {
+    destino = window.prompt(canal === 'whatsapp' ? 'Número de WhatsApp del cliente (ej. 912345678):' : 'Correo del cliente:');
+    if (!destino) return;
+  }
+  // La ventana se abre antes de esperar el PDF: si se abre después, el
+  // celular la bloquea como ventana emergente.
+  const ventana = canal === 'whatsapp' ? window.open('', '_blank') : null;
   try {
-    const canvas = await (await cargarHtml2canvas())(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
-    const m=6, pageW=210;
-    const contentW=pageW-m*2, contentH=(canvas.height*contentW)/canvas.width;
-    const pdf = new (await cargarJsPDF())({orientation:'portrait',unit:'mm',format:[pageW, contentH+m*2]});
-    pdf.addImage(canvas.toDataURL('image/png',1.0),'PNG',m,m,contentW,contentH);
-    pdf.save(`${filename}.pdf`);
-  } catch(e){ console.error(e); alert('Error al generar PDF.'); }
+    if (preparar) await preparar();
+    const pdf = await generarPdf(elementId);
+    const url = await subirPdfOT(pdf.output('blob'), `OT-${numero}`);
+    const texto = `Hola, te enviamos la Orden de Trabajo N° ${numero} de ${empresa}${nombreCliente ? ` (${nombreCliente})` : ''}.\nPuedes verla y descargarla aquí: ${url}`;
+    if (canal === 'whatsapp') {
+      const wa = `https://wa.me/${normalizarFono(destino)}?text=${encodeURIComponent(texto)}`;
+      if (ventana) ventana.location.href = wa; else window.location.href = wa;
+    } else {
+      window.location.href = `mailto:${destino.trim()}?subject=${encodeURIComponent(`Orden de Trabajo N° ${numero} — ${empresa}`)}&body=${encodeURIComponent(texto)}`;
+    }
+  } catch (e) {
+    if (ventana) ventana.close();
+    console.error('enviar OT:', e);
+    alert('❌ No se pudo preparar el envío. Revisa tu conexión e intenta de nuevo.');
+  }
+};
+// "preparar" (opcional): deja listo el documento a capturar antes de generar
+// el PDF (ej. renderizar una OT del historial). "alTerminar" lo deshace.
+const BotonesEnvio = ({ elementId, datos, enviando, setEnviando, preparar, alTerminar, size = 14 }) => {
+  const enviar = async (canal) => {
+    setEnviando(true);
+    await enviarOT(elementId, datos, canal, preparar);
+    setEnviando(false);
+    if (alTerminar) alTerminar();
+  };
+  return (
+    <>
+      <button className="btn btn-success" disabled={enviando} style={{ background:'#25d366', borderColor:'#25d366' }} onClick={() => enviar('whatsapp')}>
+        <Send size={size}/> {enviando ? 'Preparando...' : 'WhatsApp'}
+      </button>
+      <button className="btn btn-secondary" disabled={enviando} onClick={() => enviar('correo')}>
+        <Mail size={size}/> Correo
+      </button>
+    </>
+  );
 };
 
 const downloadImage = async (elementId, filename) => {
@@ -321,7 +379,8 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
   const [sessionOTs,setSessionOTs] = useState([]);
   const [currentOT,setCurrentOT] = useState(makeOT());
   const [sessionEmpresa,setSessionEmpresa] = useState(empresaSeleccionada||'Entel');
-  const [clienteData,setClienteData] = useState({nombre:'',correo:''});
+  const [clienteData,setClienteData] = useState({nombre:'',correo:'',telefono:''});
+  const [enviando,setEnviando] = useState(false);
   const [aceptacion,setAceptacion] = useState(false);
   const [mostrarDeclaracion,setMostrarDeclaracion] = useState(false);
   const [firma,setFirma] = useState(null);
@@ -373,7 +432,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
   const endDraw=()=>{isDrawing.current=false;if(canvasRef.current)setFirma(canvasRef.current.toDataURL());};
   const clearFirma=()=>{const c=canvasRef.current;if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);setFirma(null);};
 
-  const startSession=()=>{setSessionOTs([]);setCurrentOT(makeOT());setClienteData({nombre:'',correo:''});setAceptacion(false);setMostrarDeclaracion(false);setFirma(null);setStep('form');};
+  const startSession=()=>{setSessionOTs([]);setCurrentOT(makeOT());setClienteData({nombre:'',correo:'',telefono:''});setAceptacion(false);setMostrarDeclaracion(false);setFirma(null);setStep('form');};
 
   const saveCurrentOT=()=>{
     if (!isVF&&!currentOT.ppu){alert('Ingresa la PPU del vehículo.');return;}
@@ -401,13 +460,23 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       const numeros=[];
       for (let i=0;i<sessionOTs.length;i++) numeros.push(await nextOtNumero(emp, otsList, empresas));
       const newOTs=sessionOTs.map((ot,i)=>({...ot,id:`${sid}-${i}`,numero:numeros[i],
-        sessionId:sid,empresa:emp,cliente:clienteData.nombre,correoCliente:clienteData.correo,
+        sessionId:sid,empresa:emp,cliente:clienteData.nombre,correoCliente:clienteData.correo,telefonoCliente:clienteData.telefono,
         firma,aceptacion,createdAt:new Date().toISOString(),emailEnviado:false}));
       await saveOTs(newOTs);
       // El nombre oficial y el correo recién tipeados acá son justo el dato
       // de más calidad que existe sobre este cliente en toda la app — antes
       // quedaba sólo en esta OT y nunca llegaba al directorio de Clientes.
-      await agregarOActualizarCliente({ nombreCliente: clienteData.nombre, empresa: emp, correo: clienteData.correo }, clientes || [], setClientes);
+      // Antes se registraba como cliente el nombre de QUIEN FIRMA (receptor),
+      // creando "clientes" que en realidad eran personas de contacto. Ahora el
+      // cliente es la empresa/cliente de la OT, y quien firma queda como su
+      // contacto, con su correo y teléfono (sólo completa campos vacíos).
+      const nombresCliente=[...new Set(newOTs.map(o=>(o.nombreCliente||'').trim()).filter(Boolean))];
+      const ref = { lista: clientes || [] };
+      const setLocal = (fn) => { setClientes(fn); ref.lista = fn(ref.lista); };
+      for (const nombreCliente of nombresCliente) {
+        await agregarOActualizarCliente({ nombreCliente, empresa: emp, correo: clienteData.correo,
+          nombreContacto1: clienteData.nombre, telefono1: clienteData.telefono }, ref.lista, setLocal);
+      }
       setSessionOTs(newOTs);
       setStep('preview');
       setTimeout(()=>downloadPDF('ot-preview-wrap',`OT-${emp}-${new Date().toISOString().split('T')[0]}`),800);
@@ -457,7 +526,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
     setSessionEmpresa(_empresa || empresaSeleccionada);
     setSessionOTs([]);
     setCurrentOT(otData);
-    setClienteData({ nombre: '', correo: '' });
+    setClienteData({ nombre: '', correo: '', telefono: '' });
     setAceptacion(false);
     setMostrarDeclaracion(false);
     setFirma(null);
@@ -548,6 +617,11 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
             <div style={{display:'flex',justifyContent:'flex-end',gap:8,marginBottom:8}}>
               <button className="btn btn-primary" style={{fontSize:'0.65em'}} onClick={()=>downloadHistoryItem(previewOT,'pdf')} disabled={downloading}><Download size={12}/> PDF</button>
               <button className="btn btn-secondary" style={{fontSize:'0.65em'}} onClick={()=>downloadHistoryItem(previewOT,'img')} disabled={downloading}><FileImage size={12}/> JPG</button>
+              <span style={{fontSize:'0.65em',display:'flex',gap:8}}>
+                <BotonesEnvio elementId="ot-history-render" size={12} enviando={enviando||downloading} setEnviando={setEnviando}
+                  preparar={async()=>{ setHistoryOT(previewOT); await new Promise(r=>setTimeout(r,600)); }} alTerminar={()=>setHistoryOT(null)}
+                  datos={{numero:previewOT.numero,empresa:previewOT.empresa,nombreCliente:previewOT.nombreCliente,telefono:previewOT.telefonoCliente,correo:previewOT.correoCliente}}/>
+              </span>
               <button className="btn btn-secondary" style={{fontSize:'0.65em'}} onClick={()=>setPreviewOT(null)}><X size={12}/> Cerrar</button>
             </div>
             <OTDoc ot={previewOT} numero={previewOT.numero} empresa={previewOT.empresa}
@@ -757,10 +831,15 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
                 <input className="form-input ot-input-compact" value={clienteData.nombre}
                   onChange={e=>setClienteData(p=>({...p,nombre:e.target.value}))} placeholder="Nombre de quien recibe"/>
               </div>
-              <div><label className="filter-label">Correo</label>
+              <div><label className="filter-label">Correo (opcional)</label>
                 <input type="email" className="form-input ot-input-compact" value={clienteData.correo}
                   onChange={e=>setClienteData(p=>({...p,correo:e.target.value}))}
                   placeholder="correo@ejemplo.com"/>
+              </div>
+              <div><label className="filter-label">WhatsApp (opcional)</label>
+                <input type="tel" inputMode="tel" className="form-input ot-input-compact" value={clienteData.telefono}
+                  onChange={e=>setClienteData(p=>({...p,telefono:e.target.value}))}
+                  placeholder="9 1234 5678"/>
               </div>
             </div>
           </div>
@@ -824,6 +903,8 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
           <div style={{display:'flex',gap:8,justifyContent:'center',marginBottom:14,flexWrap:'wrap'}}>
             <button className="btn btn-primary" onClick={()=>downloadPDF('ot-preview-wrap',`OT-${sessionEmpresa}-${new Date().toISOString().split('T')[0]}`)}><Download size={14}/> PDF</button>
             <button className="btn btn-secondary" onClick={()=>downloadImage('ot-preview-wrap',`OT-${sessionEmpresa}-${new Date().toISOString().split('T')[0]}`)}><FileImage size={14}/> JPG</button>
+            {sessionOTs[0]&&<BotonesEnvio elementId="ot-preview-wrap" enviando={enviando} setEnviando={setEnviando}
+              datos={{numero:sessionOTs.map(o=>o.numero).join(', '),empresa:sessionEmpresa,nombreCliente:sessionOTs[0].nombreCliente,telefono:clienteData.telefono,correo:clienteData.correo}}/>}
             <button className="btn btn-success" onClick={()=>setStep('list')}><Check size={14}/> Historial</button>
             <button className="btn btn-secondary" onClick={()=>setCurrentView('home')}><HomeIcon size={14}/> Inicio</button>
           </div>

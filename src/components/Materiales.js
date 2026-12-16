@@ -3,6 +3,7 @@ import { Home, Plus, Trash2, Camera, Download, Edit2, X, AlertTriangle, QrCode }
 import { deleteFromTable, nextEquipoId } from '../lib/supabase';
 import { exportToCSV } from '../utils/exportUtils';
 import { formatFecha } from '../utils/dateUtils';
+import { alertasStock } from '../utils/stock';
 import BarcodeScanner from './BarcodeScanner';
 import '../styles/Scanner.css';
 
@@ -282,6 +283,16 @@ const Materiales = ({
               <Home size={20}/> Inicio
             </button>
           </div>
+
+          {/* Alerta de stock bajo (2 o menos) para la empresa seleccionada */}
+          {(() => { const al = alertasStock(emp, equiposNuevos, materiales); return al.length > 0 && (
+            <div style={{background:'#fef3c7',border:'1px solid #fcd34d',borderRadius:8,padding:'10px 14px',marginBottom:12,display:'flex',gap:10,alignItems:'flex-start'}}>
+              <AlertTriangle size={18} color="#d97706" style={{flexShrink:0,marginTop:2}}/>
+              <div style={{fontFamily:'Quantico',fontSize:'0.75em',color:'#92400e',textTransform:'uppercase'}}>
+                <b>Stock bajo en {emp}:</b> {al.map(a => `${a.tipo} (${a.cantidad})`).join(' · ')}
+              </div>
+            </div>
+          ); })()}
 
           {/* Banner de error de base de datos */}
           {dbError && (
