@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Home, Edit2, Save, X, FileText, Camera } from 'lucide-react';
 import { SERVICIOS, ACCESORIOS, preciosDe } from '../utils/pricing';
 import '../styles/ValoresTrabajos.css';
+import { cargarHtml2canvas, cargarJsPDF } from '../utils/pdfLibs';
 
 const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmpresaSeleccionada, preciosEmpresas, setPreciosEmpresas }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -92,14 +93,14 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
   const exportToPDF = async () => {
     try {
       const element = exportRef.current;
-      const canvas = await window.html2canvas(element, {
+      const canvas = await (await cargarHtml2canvas())(element, {
         scale: 2,
         backgroundColor: '#ffffff',
         logging: false
       });
 
       const imgData = canvas.toDataURL('image/png');
-      const pdf = new window.jspdf.jsPDF({
+      const pdf = new (await cargarJsPDF())({
         orientation: 'portrait',
         unit: 'mm',
         format: 'a4'
@@ -121,7 +122,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
   const exportToImage = async () => {
     try {
       const element = exportRef.current;
-      const canvas = await window.html2canvas(element, {
+      const canvas = await (await cargarHtml2canvas())(element, {
         scale: 3,
         backgroundColor: '#ffffff',
         logging: false

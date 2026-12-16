@@ -10,7 +10,8 @@ import Dashboard from './components/Dashboard';
 import Clientes from './components/Clientes';
 import FotosTrabajo from './components/FotosTrabajo';
 import { Sun, Moon, X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
-import { supabase, loadTable, syncTable, deleteFromTable, exportBackup, importBackup, listarRespaldos, crearRespaldoAhora, descargarRespaldo } from './lib/supabase';
+import { crearRegistro, aplicarEvento } from './lib/sync';
+import { supabase, loadTable as loadTableBase, loadTableEstricto, syncTable, deleteFromTable, exportBackup, importBackup, listarRespaldos, crearRespaldoAhora, descargarRespaldo } from './lib/supabase';
 import { preciosDe, calcularUF, formatUF } from './utils/pricing';
 import { esAdmin, nombreDe, cerrarSesion } from './lib/auth';
 import { FEATURES } from './config/features';
@@ -224,7 +225,8 @@ const App = ({ session }) => {
   // Un mes cerrado queda congelado: sus trabajos no se recalculan si cambian los precios.
   const [cierres, setCierres] = useState({});
   const [loaded, setLoaded] = useState(false);
-  const skipSync = useRef({ trabajos: true, equiposNuevos: true, equiposRetirados: true, equiposMalos: true, clientes: true, materiales: true, empresas: true, preciosEmpresas: true, fotosTrabajo: true, fotosPendientes: true, otQueue: true });
+  // Evita reenviar a la nube empresas/precios recién descargados (eco).
+  const skipSync = useRef({ empresas: true, preciosEmpresas: true });
   const [escanerReturn, setEscanerReturn] = useState('home');
   const [materError, setMaterError] = useState(null);
   // Precios (valor UF, valor km, tablas de servicios/accesorios) por
@@ -306,10 +308,16 @@ const App = ({ session }) => {
     if (err) setEmpresas(prev => prev.includes(nombre) ? prev : [...prev, nombre]);
   };
 
-  // Cargar desde Supabase al iniciar — única fuente de verdad
-  useEffect(() => {
-    const loadData = async () => {
-      const [t, en, er, em, cl, mat, emp, prec, fotos, fotosPend, otQ] = await Promise.all([
+  // Cargar desde Supabase al iniciar — única fuente de verdad. También se usa
+  // para ponerse al día si la conexión en vivo se cortó un rato.
+  const registro = useRef(crearRegistro()).current;
+  const recargarDatos = async (estricto = false) => {
+      // En una recarga por reconexión, si algo falla se deja todo como estaba
+      // (en vez de mostrar listas vacías).
+      const loadTable = estricto ? loadTableEstricto : loadTableBase;
+      let t, en, er, em, cl, mat, emp, prec, fotos, fotosPend, otQ, cier;
+      try {
+      [t, en, er, em, cl, mat, emp, prec, fotos, fotosPend, otQ, cier] = await Promise.all([
         loadTable('trabajos'),
         loadTable('equipos_nuevos'),
         loadTable('equipos_retirados'),
@@ -321,18 +329,15 @@ const App = ({ session }) => {
         loadTable('fotos_trabajo'),
         loadTable('fotos_pendientes'),
         loadTable('ot_queue'),
+        loadTable('cierres_mes'),
       ]);
-      const cier = await loadTable('cierres_mes');
+      } catch (e) { console.error('recarga:', e); return; }
       setCierres(Object.fromEntries(cier.map(c => [c.id, c])));
       // Si Supabase ya tiene empresas guardadas, esas mandan (skip del eco de
       // sincronización). Si la tabla está vacía (proyecto recién conectado),
       // se deja el valor local/por-defecto y SÍ se sincroniza, para sembrar
       // la nube con lo que ya tenía este dispositivo.
-      skipSync.current = {
-        trabajos: true, equiposNuevos: true, equiposRetirados: true, equiposMalos: true,
-        clientes: true, materiales: true, empresas: emp.length > 0, preciosEmpresas: true, fotosTrabajo: true,
-        fotosPendientes: true, otQueue: true,
-      };
+      skipSync.current = { empresas: emp.length > 0, preciosEmpresas: true };
       setTrabajos(t.map(norm));
       setEquiposNuevos(en.map(norm));
       setEquiposRetirados(er.map(norm));
@@ -350,76 +355,32 @@ const App = ({ session }) => {
       // otQueue usa "_empresa" (no "empresa"), así que no pasa por norm() —
       // se deja tal cual se guardó.
       setOtQueue(otQ || []);
+      // Lo recién descargado es exactamente lo que hay en la nube: no hay que reenviarlo.
+      [['trabajos', t], ['equipos_nuevos', en], ['equipos_retirados', er], ['equipos_malos', em], ['clientes', cl],
+       ['materiales', mat], ['fotos_trabajo', fotos], ['fotos_pendientes', fotosPend], ['ot_queue', otQ], ['cierres_mes', cier]]
+        .forEach(([tabla, items]) => registro.sembrar(tabla, items));
       setLoaded(true);
-    };
-    loadData();
+  };
+  useEffect(() => {
+    recargarDatos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sincronizar adiciones/ediciones a Supabase (upsert, no borra)
+  // ── Sincronización con Supabase ──────────────────────────────────────────
+  // Sólo se suben las filas nuevas o modificadas (ver lib/sync.js) — antes
+  // cada cambio reenviaba la tabla completa. Las bajas van aparte, con
+  // deleteFromTable, en el punto donde se borra cada cosa.
+  const listas = [
+    ['trabajos', trabajos], ['equipos_nuevos', equiposNuevos], ['equipos_retirados', equiposRetirados],
+    ['equipos_malos', equiposMalos], ['clientes', clientes], ['fotos_trabajo', fotosTrabajo],
+    ['fotos_pendientes', fotosPendientes], ['ot_queue', otQueue],
+  ];
   useEffect(() => {
     if (!loaded) return;
-    if (skipSync.current.trabajos) { skipSync.current.trabajos = false; return; }
-    const t = setTimeout(() => syncTable('trabajos', trabajos), 300);
+    const t = setTimeout(() => { listas.forEach(([tabla, items]) => registro.sincronizar(tabla, items)); }, 300);
     return () => clearTimeout(t);
-  }, [trabajos, loaded]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipSync.current.equiposNuevos) { skipSync.current.equiposNuevos = false; return; }
-    const t = setTimeout(() => syncTable('equipos_nuevos', equiposNuevos), 300);
-    return () => clearTimeout(t);
-  }, [equiposNuevos, loaded]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipSync.current.equiposRetirados) { skipSync.current.equiposRetirados = false; return; }
-    const t = setTimeout(() => syncTable('equipos_retirados', equiposRetirados), 300);
-    return () => clearTimeout(t);
-  }, [equiposRetirados, loaded]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipSync.current.equiposMalos) { skipSync.current.equiposMalos = false; return; }
-    const t = setTimeout(() => syncTable('equipos_malos', equiposMalos), 300);
-    return () => clearTimeout(t);
-  }, [equiposMalos, loaded]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipSync.current.clientes) { skipSync.current.clientes = false; return; }
-    const t = setTimeout(() => syncTable('clientes', clientes), 300);
-    return () => clearTimeout(t);
-  }, [clientes, loaded]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipSync.current.fotosTrabajo) { skipSync.current.fotosTrabajo = false; return; }
-    const t = setTimeout(() => syncTable('fotos_trabajo', fotosTrabajo), 300);
-    return () => clearTimeout(t);
-  }, [fotosTrabajo, loaded]);
-
-  // Este efecto sólo hace upsert (agrega/actualiza) — las bajas (cuando se
-  // llena o se descarta un pendiente) se hacen aparte con deleteFromTable,
-  // ver FotosTrabajo.js.
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipSync.current.fotosPendientes) { skipSync.current.fotosPendientes = false; return; }
-    const t = setTimeout(() => syncTable('fotos_pendientes', fotosPendientes), 300);
-    return () => clearTimeout(t);
-  }, [fotosPendientes, loaded]);
-
-  // Tickets de OT pendientes (ver ValidacionWhatsapp.js/OrdenesTrabajo.js):
-  // antes vivían sólo en memoria y se perdían con cualquier recarga o
-  // actualización de la app — igual que fotosPendientes, ahora se persisten
-  // para que sobrevivan a cerrar/actualizar la app y se sincronicen entre
-  // dispositivos. Este efecto sólo hace upsert; las bajas van con
-  // deleteFromTable en el punto donde se resuelve/descarta cada ticket.
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipSync.current.otQueue) { skipSync.current.otQueue = false; return; }
-    const t = setTimeout(() => syncTable('ot_queue', otQueue), 300);
-    return () => clearTimeout(t);
-  }, [otQueue, loaded]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trabajos, equiposNuevos, equiposRetirados, equiposMalos, clientes, fotosTrabajo, fotosPendientes, otQueue, loaded]);
 
   // Empresas: agregar sincroniza (upsert); quitar es explícito, ver onRemoveEmpresa.
   useEffect(() => {
@@ -448,14 +409,12 @@ const App = ({ session }) => {
 
   // Coherencia con "Valor de Trabajos": si se edita el precio de un
   // servicio/accesorio o el valor UF de una empresa, los trabajos YA
-  // INGRESADOS de esa empresa tienen que reflejar el precio nuevo — no sólo
-  // los que se creen de ahora en adelante. Se recalcula valorUF/valorPesos
-  // de CADA trabajo a partir de su servicio/accesorios y los precios
-  // vigentes de su empresa (no sólo el mes que esté abierto en Trabajos del
-  // Mes en este momento), y sólo se sincroniza lo que realmente cambió.
+  // INGRESADOS de esa empresa reflejan el precio nuevo — salvo los de meses
+  // cerrados (facturado/pagado), que quedan con el valor con que se cobraron.
+  // Sólo lo que realmente cambió se sube (ver efecto de sincronización).
   useEffect(() => {
     if (!loaded || !trabajos.length) return;
-    const cambiados = [];
+    let hubo = false;
     const actualizados = trabajos.map(t => {
       // Mes facturado/pagado: se respeta el valor con que se cobró.
       if (cierres[claveCierre(t.empresa, t.mes)]) return t;
@@ -464,66 +423,66 @@ const App = ({ session }) => {
       const nuevoUFStr = formatUF(nuevoUF);
       const nuevoPesos = Math.round(nuevoUF * precios.valorUF).toString();
       if (nuevoUFStr !== t.valorUF || nuevoPesos !== t.valorPesos) {
-        const actualizado = { ...t, valorUF: nuevoUFStr, valorPesos: nuevoPesos };
-        cambiados.push(actualizado);
-        return actualizado;
+        hubo = true;
+        return { ...t, valorUF: nuevoUFStr, valorPesos: nuevoPesos };
       }
       return t;
     });
-    if (cambiados.length) {
-      skipSync.current.trabajos = true; // ya se sincroniza explícito abajo, sólo lo cambiado
-      setTrabajos(actualizados);
-      syncTable('trabajos', cambiados);
-    }
+    if (hubo) setTrabajos(actualizados);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preciosEmpresas, loaded]);
 
   useEffect(() => {
     if (!loaded) return;
-    if (skipSync.current.materiales) { skipSync.current.materiales = false; return; }
     let active = true;
     const t = setTimeout(async () => {
-      const err = await syncTable('materiales', materiales);
+      const err = await registro.sincronizar('materiales', materiales);
       if (!active) return;
       if (err) setMaterError(prev => prev || 'sync');
       else setMaterError(null);
     }, 300);
     return () => { active = false; clearTimeout(t); };
-  }, [materiales, loaded]);
+  }, [materiales, loaded, registro]);
 
-  // Realtime: recibe cambios de otros dispositivos en vivo
+  // Realtime: recibe cambios de otros dispositivos en vivo. Cada evento trae
+  // la fila cambiada, así que se aplica directo sobre la lista local (antes
+  // cada evento volvía a descargar la tabla completa). Lo recibido se marca
+  // como "ya en la nube" para no reenviarlo de vuelta.
   useEffect(() => {
     if (!loaded) return;
+    const vivo = (tabla, setter, mapFn) => (payload) => {
+      if (payload.eventType === 'DELETE') registro.quitar(tabla, payload.old?.id);
+      else if (payload.new?.data) registro.marcar(tabla, payload.new.data);
+      setter(prev => aplicarEvento(prev, payload, mapFn));
+    };
+    const pg = (table) => ({ event: '*', schema: 'public', table });
+    let conectadoAntes = false;
     const ch = supabase.channel('live_sync')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'trabajos' },
-        async () => { const d = await loadTable('trabajos'); skipSync.current.trabajos = true; setTrabajos(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'equipos_nuevos' },
-        async () => { const d = await loadTable('equipos_nuevos'); skipSync.current.equiposNuevos = true; setEquiposNuevos(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'equipos_retirados' },
-        async () => { const d = await loadTable('equipos_retirados'); skipSync.current.equiposRetirados = true; setEquiposRetirados(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'equipos_malos' },
-        async () => { const d = await loadTable('equipos_malos'); skipSync.current.equiposMalos = true; setEquiposMalos(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'clientes' },
-        async () => { const d = await loadTable('clientes'); skipSync.current.clientes = true; setClientes(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'fotos_trabajo' },
-        async () => { const d = await loadTable('fotos_trabajo'); skipSync.current.fotosTrabajo = true; setFotosTrabajo(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'fotos_pendientes' },
-        async () => { const d = await loadTable('fotos_pendientes'); skipSync.current.fotosPendientes = true; setFotosPendientes(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'ot_queue' },
-        async () => { const d = await loadTable('ot_queue'); skipSync.current.otQueue = true; setOtQueue(d || []); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'materiales' },
-        // Sin el guard "d.length > 0" que tenía antes: si otro dispositivo
-        // borra el último material/empresa, este también debe reflejar la
-        // lista vacía en vez de quedarse para siempre con datos ya borrados.
-        async () => { const d = await loadTable('materiales'); skipSync.current.materiales = true; setMateriales(d.map(norm)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'empresas' },
-        async () => { const d = await loadTable('empresas'); skipSync.current.empresas = true; setEmpresas(d.map(e => e.nombre)); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'cierres_mes' },
-        async () => { const d = await loadTable('cierres_mes'); setCierres(Object.fromEntries(d.map(c => [c.id, c]))); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'precios_empresa' },
-        async () => { const d = await loadTable('precios_empresa'); skipSync.current.preciosEmpresas = true; setPreciosEmpresas(Object.fromEntries(d.map(p => [p.empresa, p]))); })
-      .subscribe();
+      .on('postgres_changes', pg('trabajos'), vivo('trabajos', setTrabajos, norm))
+      .on('postgres_changes', pg('equipos_nuevos'), vivo('equipos_nuevos', setEquiposNuevos, norm))
+      .on('postgres_changes', pg('equipos_retirados'), vivo('equipos_retirados', setEquiposRetirados, norm))
+      .on('postgres_changes', pg('equipos_malos'), vivo('equipos_malos', setEquiposMalos, norm))
+      .on('postgres_changes', pg('clientes'), vivo('clientes', setClientes, norm))
+      .on('postgres_changes', pg('fotos_trabajo'), vivo('fotos_trabajo', setFotosTrabajo, norm))
+      .on('postgres_changes', pg('fotos_pendientes'), vivo('fotos_pendientes', setFotosPendientes, norm))
+      .on('postgres_changes', pg('ot_queue'), vivo('ot_queue', setOtQueue))
+      .on('postgres_changes', pg('materiales'), vivo('materiales', setMateriales, norm))
+      .on('postgres_changes', pg('cierres_mes'), (payload) => setCierres(prev => {
+        if (payload.eventType === 'DELETE') { const n = { ...prev }; delete n[payload.old?.id]; return n; }
+        return payload.new?.data ? { ...prev, [payload.new.id]: payload.new.data } : prev;
+      }))
+      // Empresas y precios son tablas chicas de configuración: se recargan enteras.
+      .on('postgres_changes', pg('empresas'),
+        async () => { const d = await loadTableBase('empresas'); skipSync.current.empresas = true; setEmpresas(d.map(e => e.nombre)); })
+      .on('postgres_changes', pg('precios_empresa'),
+        async () => { const d = await loadTableBase('precios_empresa'); skipSync.current.preciosEmpresas = true; setPreciosEmpresas(Object.fromEntries(d.map(p => [p.empresa, p]))); })
+      .subscribe((status) => {
+        // Si la conexión en vivo se cortó y volvió, pudo perderse algún
+        // evento en el intermedio: se recarga todo una vez para quedar al día.
+        if (status === 'SUBSCRIBED') { if (conectadoAntes) recargarDatos(true); conectadoAntes = true; }
+      });
     return () => supabase.removeChannel(ch);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);
 
   // Cierra (facturado/pagado) o reabre un mes de una empresa. Guarda una foto
@@ -558,7 +517,7 @@ const App = ({ session }) => {
     const pares = [['trabajos', e.trabajos], ['equipos_nuevos', e.equiposNuevos], ['equipos_retirados', e.equiposRetirados],
       ['equipos_malos', e.equiposMalos], ['clientes', e.clientes], ['materiales', e.materiales], ['fotos_trabajo', e.fotosTrabajo],
       ['fotos_pendientes', e.fotosPendientes], ['ot_queue', e.otQueue], ['cierres_mes', Object.values(e.cierres)]];
-    for (const [tabla, items] of pares) { if (await syncTable(tabla, items)) return; }
+    for (const [tabla, items] of pares) { if (await registro.sincronizar(tabla, items)) return; }
   }).current;
 
   // Avisa cuando Netlify publicó una versión nueva de la app. Usa
