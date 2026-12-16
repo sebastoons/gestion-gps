@@ -127,31 +127,46 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
   };
 };
 
-// Enlace para agregar la visita a Google Calendar (sin conexión a Google:
-// abre el formulario de evento ya lleno en la app o web de Calendar).
-export const enlaceGoogleCalendar = (v) => {
-  const ymd = (v.fecha || '').replace(/-/g, '');
-  let fechas;
-  if (v.hora) {
-    const [hh, mm] = v.hora.split(':').map(Number);
-    const fin = `${String(Math.min(hh + 2, 23)).padStart(2, '0')}${String(mm).padStart(2, '0')}00`;
-    fechas = `${ymd}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00/${ymd}T${fin}`;
-  } else {
-    const d = new Date(`${v.fecha}T12:00:00`); d.setDate(d.getDate() + 1);
-    fechas = `${ymd}/${d.toISOString().slice(0, 10).replace(/-/g, '')}`;
-  }
-  const detalles = [
+// Título, lugar y detalle del evento de una visita (común al enlace y a la API).
+export const textoEvento = (v) => ({
+  titulo: `${v.empresa} · ${v.cliente}${v.compania ? ` (${v.compania})` : ''}`,
+  lugar: v.direccion || '',
+  detalle: [
     v.servicio && `Servicio: ${v.servicio}`,
     (v.contactoNombre || v.contactoTelefono) && `Contacto: ${[v.contactoNombre, v.contactoTelefono && '+' + v.contactoTelefono].filter(Boolean).join(' · ')}`,
     (v.vehiculos || []).length && `Vehículos: ${v.vehiculos.map(x => [x.patente, x.vehiculo].filter(Boolean).join(' ')).join(', ')}`,
     v.tecnico && `Técnico: ${v.tecnico}`,
     v.coordinador && `Coordinó: ${v.coordinador}`,
     v.franja && `Horario: ${v.franja}`,
+    v.idExterno && `ID: ${v.idExterno}`,
     v.observaciones && `Obs: ${v.observaciones}`,
-  ].filter(Boolean).join('\n');
-  const p = new URLSearchParams({
-    action: 'TEMPLATE', text: `${v.empresa} · ${v.cliente}${v.compania ? ` (${v.compania})` : ''}`, dates: fechas,
-    details: detalles, location: v.direccion || '', ctz: 'America/Santiago',
-  });
+  ].filter(Boolean).join('\n'),
+});
+
+// Día siguiente (YYYY-MM-DD), para eventos de día completo.
+const diaSiguiente = (iso) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); };
+// Hora de término: 2 horas después del inicio (tope 23:59).
+const horaFin = (hora) => { const [hh, mm] = hora.split(':').map(Number); return hh + 2 > 23 ? '23:59' : `${String(hh + 2).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; };
+
+// Evento en el formato de la API de Google Calendar. Sin hora: día completo.
+export const eventoGoogle = (v) => {
+  const { titulo, lugar, detalle } = textoEvento(v);
+  const tz = 'America/Santiago';
+  const cuando = v.hora
+    ? { start: { dateTime: `${v.fecha}T${v.hora}:00`, timeZone: tz }, end: { dateTime: `${v.fecha}T${horaFin(v.hora)}:00`, timeZone: tz } }
+    : { start: { date: v.fecha }, end: { date: diaSiguiente(v.fecha) } };
+  return { summary: titulo, location: lugar, description: detalle, ...cuando,
+    reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] } };
+};
+
+// Enlace para agregar la visita a mano en Google Calendar (respaldo si la
+// conexión automática con Google no está configurada).
+export const enlaceGoogleCalendar = (v) => {
+  const ymd = (v.fecha || '').replace(/-/g, '');
+  const fechas = v.hora
+    ? `${ymd}T${v.hora.replace(':', '')}00/${ymd}T${horaFin(v.hora).replace(':', '')}00`
+    : `${ymd}/${diaSiguiente(v.fecha).replace(/-/g, '')}`;
+  const { titulo, lugar, detalle } = textoEvento(v);
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: titulo, dates: fechas, details: detalle, location: lugar, ctz: 'America/Santiago' });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 };

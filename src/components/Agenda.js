@@ -3,6 +3,7 @@ import { Home, ClipboardPaste, ChevronLeft, ChevronRight, CalendarPlus, MapPin, 
 import { supabase, loadTable, syncTable, deleteFromTable, agregarOActualizarCliente } from '../lib/supabase';
 import { aplicarEvento } from '../lib/sync';
 import { leerCoordinacion, enlaceGoogleCalendar } from '../utils/coordinacion';
+import { calendarConfigurado, prepararGoogle, guardarEnGoogle } from '../lib/googleCalendar';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DIAS = ['L','M','M','J','V','S','D'];
@@ -30,7 +31,22 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
   const [dia, setDia] = useState(null);
   const [verRealizadas, setVerRealizadas] = useState(false);
 
-  useEffect(() => { loadTable('agenda').then(setVisitas); }, []);
+  useEffect(() => { loadTable('agenda').then(setVisitas); prepararGoogle(); }, []);
+  const [subiendoGcal, setSubiendoGcal] = useState(null);
+
+  // Crea (o actualiza) el evento directo en Google Calendar y guarda su id en
+  // la visita, para no duplicarlo si se vuelve a tocar el botón.
+  const aGoogle = async (v) => {
+    setSubiendoGcal(v.id);
+    try {
+      const googleEventId = await guardarEnGoogle(v);
+      const item = { ...v, googleEventId, enGoogle: true };
+      setVisitas(p => p.map(x => x.id === v.id ? item : x));
+      await syncTable('agenda', [item]);
+    } catch (e) {
+      alert(`No se pudo agregar a Google Calendar: ${e.message}`);
+    } finally { setSubiendoGcal(null); }
+  };
   useEffect(() => {
     const ch = supabase.channel('agenda_live')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'agenda' }, (p) => setVisitas(prev => aplicarEvento(prev, p)))
@@ -217,7 +233,11 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
                     {v.observaciones && <div style={{ color: '#6b7280' }}>{v.observaciones}</div>}
                   </div>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
-                    <a className="btn btn-primary" style={chip} href={enlaceGoogleCalendar(v)} target="_blank" rel="noreferrer"><CalendarPlus size={13} /> Google Calendar</a>
+                    {calendarConfigurado()
+                      ? <button className="btn btn-primary" style={chip} disabled={subiendoGcal === v.id} onClick={() => aGoogle(v)}>
+                          <CalendarPlus size={13} /> {subiendoGcal === v.id ? 'Agregando...' : v.enGoogle ? 'En Google ✓ (actualizar)' : 'Agregar a Google Calendar'}
+                        </button>
+                      : <a className="btn btn-primary" style={chip} href={enlaceGoogleCalendar(v)} target="_blank" rel="noreferrer"><CalendarPlus size={13} /> Google Calendar</a>}
                     <button className="btn btn-success" style={chip} onClick={() => alternarRealizada(v)}><Check size={13} /> {v.estado === 'realizada' ? 'Pendiente' : 'Realizada'}</button>
                     <button className="btn btn-secondary" style={chip} onClick={() => editar(v)}><Edit2 size={13} /> Editar</button>
                     <button className="btn btn-danger" style={chip} onClick={() => eliminar(v)}><Trash2 size={13} /></button>
