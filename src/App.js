@@ -12,6 +12,8 @@ import FotosTrabajo from './components/FotosTrabajo';
 import { Sun, Moon, X, Plus, Download, Upload } from 'lucide-react';
 import { supabase, loadTable, syncTable, deleteFromTable, exportBackup, importBackup } from './lib/supabase';
 import { preciosDe, calcularUF, formatUF } from './utils/pricing';
+import { esAdmin, nombreDe, cerrarSesion } from './lib/auth';
+import { FEATURES } from './config/features';
 import './styles/Common.css';
 
 // ── Gestión de empresas ───────────────────────────────────────────────────────
@@ -125,7 +127,8 @@ const normalizeEmpresa = (e) => {
 };
 const norm = item => ({ ...item, empresa: normalizeEmpresa(item.empresa) });
 
-const App = () => {
+const App = ({ session }) => {
+  const admin = esAdmin(session);
   const [currentView, setCurrentView] = useState('home');
   const [trabajos, setTrabajos] = useState([]);
   const [equiposNuevos, setEquiposNuevos] = useState([]);
@@ -492,17 +495,18 @@ const App = () => {
         </div>
       )}
 
-      {showEmpresasModal && (
+      {admin && showEmpresasModal && (
         <EmpresasModal empresas={empresas} setEmpresas={setEmpresas} onRemove={onRemoveEmpresa} onClose={() => setShowEmpresasModal(false)} />
       )}
 
-      {showRespaldoModal && (
+      {admin && showRespaldoModal && (
         <RespaldoModal onClose={() => setShowRespaldoModal(false)} />
       )}
 
       {currentView === 'home' && <Home setCurrentView={setCurrentView} darkMode={darkMode} setDarkMode={setDarkMode}
         empresas={empresas} onManageEmpresas={() => setShowEmpresasModal(true)}
-        onRespaldo={() => setShowRespaldoModal(true)} />}
+        onRespaldo={() => setShowRespaldoModal(true)}
+        admin={admin} nombreUsuario={nombreDe(session)} onLogout={cerrarSesion} />}
 
       {currentView === 'trabajos' && (
         <Trabajos setCurrentView={setCurrentView} trabajos={trabajos} setTrabajos={setTrabajos}
@@ -525,7 +529,7 @@ const App = () => {
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada} />
       )}
 
-      {currentView === 'fotostrabajo' && (
+      {FEATURES.registroFotografico && currentView === 'fotostrabajo' && (
         <FotosTrabajo setCurrentView={setCurrentView} registros={fotosTrabajo} setRegistros={setFotosTrabajo} empresas={empresas}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
           pendientes={fotosPendientes} setPendientes={setFotosPendientes} />
@@ -561,7 +565,7 @@ const App = () => {
           materiales={materiales} setMateriales={setMateriales}
           mesSeleccionado={mesSeleccionado} setMesSeleccionado={setMesSeleccionado} setOtQueue={setOtQueue}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
-          setFotosPendientes={setFotosPendientes}
+          setFotosPendientes={FEATURES.registroFotografico ? setFotosPendientes : undefined}
           preciosEmpresas={preciosEmpresas} />
       )}
 
