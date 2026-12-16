@@ -1,0 +1,71 @@
+import { leerCoordinacion, enlaceGoogleCalendar } from './coordinacion';
+
+const HOY = new Date(2026, 11, 16);
+const UGPS = `ORDEN DE VISITA
+ORDEN DE VISITAInstalación de GPS FloramaticInstalación de GPS en camión nuevo, en Parque Industrial Enea, Pudahuel.
+TRABAJO1 instalación
+VISITA PROGRAMADAMiércoles 16/12 · 10:00 hrs.
+1. Detalle de la visita
+CAMPO
+DETALLE
+Cliente
+Industrias Floramatic SpA
+Servicio solicitado
+INSTALACIÓN DE GPS EN CAMIÓN WG-PG-10
+Contacto
+José Luis Balboa · +56 9 7476 6008
+Dirección
+Salar de Llamara 824, Parque Industrial Enea, Pudahuel
+Fecha y hora
+Miércoles 16/12 a las 10:00 hrs.
+Técnico
+Sebastián Parra
+Coordinación
+Constanza Venegas · UGPS
+2. Vehículo
+PATENTE
+VEHÍCULO
+TRABAJO
+WG-PG-10
+Camión Hyundai EX8, año 2027
+Instalación de GPS
+3. Observaciones
+El cliente confirmó la visita para el miércoles 16/12 a las 10:00 hrs.El camión figura a nombre de Transportes Aragón Ltda. (RUT 77.089.960-5).Llevar 1 GPS.
+UGPS · Comprometidos con tu éxito · www.ugps.cl`;
+
+const MAVI = `Empresa: Unidad Créditos
+ID: 773118
+Cliente: Jeannette Maltes 
+Cel.: 56947553853
+Veh.: MG ZS
+Patente: SJYW33
+Dirección: Julio Philippi 7916, Pudahuel
+Fecha: 17-12-2026
+Hora: am`;
+
+test('lee la orden de visita UGPS', () => {
+  const r = leerCoordinacion(UGPS, HOY);
+  expect(r).toMatchObject({
+    cliente: 'Industrias Floramatic SpA', contactoNombre: 'José Luis Balboa', contactoTelefono: '56974766008',
+    direccion: 'Salar de Llamara 824, Parque Industrial Enea, Pudahuel', comuna: 'Pudahuel', region: 'Metropolitana',
+    fecha: '2026-12-16', hora: '10:00', tecnico: 'Sebastián Parra', coordinador: 'Constanza Venegas',
+    servicio: 'INSTALACIÓN DE GPS EN CAMIÓN WG-PG-10',
+  });
+  expect(r.vehiculos).toEqual([{ patente: 'WGPG10', vehiculo: 'Camión Hyundai EX8, año 2027', trabajo: 'Instalación de GPS' }]);
+  expect(r.observaciones).toMatch(/^El cliente confirmó/);
+});
+
+test('lee el mensaje Mavi GPS', () => {
+  const r = leerCoordinacion(MAVI, HOY);
+  expect(r).toMatchObject({
+    cliente: 'Unidad Créditos', contactoNombre: 'Jeannette Maltes', contactoTelefono: '56947553853',
+    direccion: 'Julio Philippi 7916, Pudahuel', comuna: 'Pudahuel', fecha: '2026-12-17', hora: '', franja: 'AM', idExterno: '773118',
+  });
+  expect(r.vehiculos).toEqual([{ patente: 'SJYW33', vehiculo: 'MG ZS', trabajo: '' }]);
+});
+
+test('arma el enlace de Google Calendar', () => {
+  const url = enlaceGoogleCalendar({ ...leerCoordinacion(UGPS, HOY), empresa: 'UGPS' });
+  expect(url).toContain('dates=20261216T100000%2F20261216T120000');
+  expect(new URL(url).searchParams.get('text')).toBe('UGPS · Industrias Floramatic SpA');
+});
