@@ -137,6 +137,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
               <div className="form-grid">
                 {(form.compania || /mavi/i.test(empresa)) && campo('compania', 'Compañía / financiera')}
                 {campo('cliente', 'Cliente *')}
+                {campo('compania', 'Compañía / financiera (Mavi)')}
                 {campo('fecha', 'Fecha *', { type: 'date' })}
                 {campo('hora', 'Hora', { type: 'time' })}
                 {campo('franja', 'Horario (AM/PM)')}
