@@ -61,9 +61,12 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
   const compania = valor('compania', 'empresa');
   const cliente = valor('cliente');
   // Contacto: quien atiende al técnico. Si no viene, se usa al cliente.
+  // En Mavi el nombre que viene junto al celular ("Cel.: +56 9 … Patricio")
+  // es quien atiende: ese es el contacto.
   let contacto = separarNombreFono(valor('contacto'));
-  if (!contacto.nombre && compania) contacto.nombre = separarNombreFono(cliente).nombre;
-  if (!contacto.telefono) contacto.telefono = valor('cel', 'celular', 'telefono', 'fono').replace(/\D/g, '');
+  const cel = separarNombreFono(valor('cel', 'celular', 'telefono', 'fono'));
+  if (!contacto.telefono) contacto.telefono = cel.telefono;
+  if (!contacto.nombre) contacto.nombre = cel.nombre || (compania ? separarNombreFono(cliente).nombre : '');
 
   // Fecha y hora
   const textoFecha = [valor('fecha y hora'), valor('fecha'), valor('hora'),
