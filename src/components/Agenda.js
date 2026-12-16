@@ -8,7 +8,7 @@ const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto'
 const DIAS = ['L','M','M','J','V','S','D'];
 const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const fechaLarga = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
-const VACIO = { cliente: '', fecha: '', hora: '', franja: '', direccion: '', comuna: '', region: '', contactoNombre: '', contactoTelefono: '',
+const VACIO = { cliente: '', compania: '', fecha: '', hora: '', franja: '', direccion: '', comuna: '', region: '', contactoNombre: '', contactoTelefono: '',
   tecnico: '', coordinador: '', servicio: '', vehiculosTexto: '', observaciones: '', idExterno: '' };
 // Vehículos como texto editable: una línea por vehículo, "PATENTE - descripción".
 const aTexto = (vs) => (vs || []).map(v => [v.patente, v.vehiculo].filter(Boolean).join(' - ')).join('\n');
@@ -136,6 +136,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
               <div className="form-title">{editId ? 'Editar visita' : 'Revisa los datos'} · {empresa}</div>
               <div className="form-grid">
                 {campo('cliente', 'Cliente *')}
+                {campo('compania', 'Compañía / financiera (Mavi)')}
                 {campo('fecha', 'Fecha *', { type: 'date' })}
                 {campo('hora', 'Hora', { type: 'time' })}
                 {campo('franja', 'Horario (AM/PM)')}
@@ -202,7 +203,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
               {vs.map(v => (
                 <div key={v.id} className="form-container" style={{ margin: '0 0 8px', padding: '10px 14px', opacity: v.estado === 'realizada' ? 0.55 : 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontFamily: 'Changa', fontWeight: 'bold', fontSize: '0.9em', textTransform: 'uppercase' }}>
-                    <span>{v.hora || v.franja || 'Sin hora'} · {v.cliente}</span>
+                    <span>{v.hora || v.franja || 'Sin hora'} · {v.cliente}{v.compania && <span style={{ color: '#6b7280' }}> · {v.compania}</span>}</span>
                     <span style={{ color: '#6b7280' }}>{v.empresa}{v.estado === 'realizada' && ' · ✓ realizada'}</span>
                   </div>
                   <div style={{ fontFamily: 'Quantico', fontSize: '0.75em', marginTop: 4, lineHeight: 1.6 }}>

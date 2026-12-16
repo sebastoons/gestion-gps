@@ -58,10 +58,28 @@ test('lee la orden de visita UGPS', () => {
 test('lee el mensaje Mavi GPS', () => {
   const r = leerCoordinacion(MAVI, HOY);
   expect(r).toMatchObject({
-    cliente: 'Unidad Créditos', contactoNombre: 'Jeannette Maltes', contactoTelefono: '56947553853',
+    compania: 'Unidad Créditos', cliente: 'Jeannette Maltes', contactoNombre: 'Jeannette Maltes', contactoTelefono: '56947553853',
     direccion: 'Julio Philippi 7916, Pudahuel', comuna: 'Pudahuel', fecha: '2026-12-17', hora: '', franja: 'AM', idExterno: '773118',
   });
   expect(r.vehiculos).toEqual([{ patente: 'SJYW33', vehiculo: 'MG ZS', trabajo: '' }]);
+});
+
+test('Mavi con Compañía y Contacto aparte', () => {
+  const r = leerCoordinacion(`Compañía: Autofin
+ID: 773200
+Cliente: Pedro Soto
+Veh.: Kia Rio
+Patente: KLTR45
+Dirección: Av. Pajaritos 1234, Maipú
+Fecha: 18-12-2026
+Hora: pm
+Contacto: María Soto +56 9 8765 4321`, HOY);
+  expect(r).toMatchObject({ compania: 'Autofin', cliente: 'Pedro Soto', contactoNombre: 'María Soto',
+    contactoTelefono: '56987654321', comuna: 'Maipú', region: 'Metropolitana', fecha: '2026-12-18', franja: 'PM' });
+});
+
+test('UGPS no tiene compañía', () => {
+  expect(leerCoordinacion(UGPS, HOY).compania).toBe('');
 });
 
 test('arma el enlace de Google Calendar', () => {

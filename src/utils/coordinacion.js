@@ -1,7 +1,10 @@
 // Lee el texto de una coordinación (copiado de un PDF o de un mensaje) y saca
-// los datos importantes. Entiende dos estilos:
-//  - "Etiqueta" en una línea y el valor en la siguiente (orden de visita UGPS)
-//  - "Etiqueta: valor" en la misma línea (mensaje Mavi GPS)
+// los datos importantes. Entiende dos formatos:
+//  - UGPS: "Etiqueta" en una línea y el valor en la siguiente. "Cliente" es la
+//    empresa o persona atendida; "Contacto" es quien recibe al técnico.
+//  - Mavi GPS: "Etiqueta: valor". Trae "Compañía"/"Empresa" (la financiera,
+//    ej. Unidad Créditos, Autofin), "Cliente" (la persona que compró el
+//    vehículo) y "Contacto" (quien atiende, con su teléfono).
 // Todo lo leído se muestra en un formulario editable antes de guardar.
 
 const sinTildes = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -10,7 +13,7 @@ const limpiarPatente = (s) => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 // Encabezados de tablas que nunca son un valor.
 const ENCABEZADOS = ['patente', 'vehiculo', 'trabajo', 'campo', 'detalle'];
-const ETIQUETAS = ['cliente', 'empresa', 'contacto', 'cel', 'celular', 'telefono', 'fono', 'direccion', 'fecha y hora',
+const ETIQUETAS = ['cliente', 'empresa', 'compania', 'contacto', 'cel', 'celular', 'telefono', 'fono', 'direccion', 'fecha y hora',
   'fecha', 'hora', 'tecnico', 'coordinacion', 'coordinado por', 'servicio solicitado', 'servicio', 'patente', 'veh',
   'vehiculo', 'id', 'observaciones'];
 
@@ -53,11 +56,13 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
     return '';
   };
 
-  // Mavi: "Empresa:" es el cliente y "Cliente:" es la persona de contacto.
-  const empresaCampo = valor('empresa');
-  let cliente = empresaCampo || valor('cliente');
+  // Cliente: en ambos formatos es "Cliente". En Mavi además viene la
+  // compañía (financiera) aparte; UGPS no la trae.
+  const compania = valor('compania', 'empresa');
+  const cliente = valor('cliente');
+  // Contacto: quien atiende al técnico. Si no viene, se usa al cliente.
   let contacto = separarNombreFono(valor('contacto'));
-  if (empresaCampo && !contacto.nombre) contacto = separarNombreFono(valor('cliente'));
+  if (!contacto.nombre && compania) contacto.nombre = separarNombreFono(cliente).nombre;
   if (!contacto.telefono) contacto.telefono = valor('cel', 'celular', 'telefono', 'fono').replace(/\D/g, '');
 
   // Fecha y hora
@@ -103,7 +108,8 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
   const obsIdx = lineas.findIndex(l => /^(\d\.\s*)?observaciones/i.test(sinTildes(l)));
 
   return {
-    cliente: cliente.trim(),
+    cliente: separarNombreFono(cliente).nombre || cliente.trim(),
+    compania,
     contactoNombre: contacto.nombre,
     contactoTelefono: contacto.telefono,
     direccion, comuna, region,
@@ -141,7 +147,7 @@ export const enlaceGoogleCalendar = (v) => {
     v.observaciones && `Obs: ${v.observaciones}`,
   ].filter(Boolean).join('\n');
   const p = new URLSearchParams({
-    action: 'TEMPLATE', text: `${v.empresa} · ${v.cliente}`, dates: fechas,
+    action: 'TEMPLATE', text: `${v.empresa} · ${v.cliente}${v.compania ? ` (${v.compania})` : ''}`, dates: fechas,
     details: detalles, location: v.direccion || '', ctz: 'America/Santiago',
   });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
