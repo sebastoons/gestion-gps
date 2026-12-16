@@ -15,8 +15,9 @@ begin
 
   for t in select tablename from pg_tables where schemaname = 'public' loop
     execute format('alter table public.%I enable row level security', t);
-    if t in ('precios_empresa', 'empresas') then
-      -- Precios y empresas: ambos roles leen, sólo admin modifica.
+    if t = 'empresas' then
+      -- Empresas: ambos roles leen, sólo admin modifica. (Precios: ambos
+      -- roles los editan, cada técnico ajusta los suyos.)
       execute format($p$create policy "leer con rol" on public.%I for select to authenticated using (public.rol_app() in ('admin','tecnico'))$p$, t);
       execute format($p$create policy "admin escribe" on public.%I for all to authenticated using (public.rol_app() = 'admin') with check (public.rol_app() = 'admin')$p$, t);
     else

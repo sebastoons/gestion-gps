@@ -515,10 +515,10 @@ const App = ({ session }) => {
           equiposNuevos={equiposNuevos} setEquiposNuevos={setEquiposNuevos}
           equiposRetirados={equiposRetirados} setEquiposRetirados={setEquiposRetirados}
           clientes={clientes} setClientes={setClientes}
-          preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked} admin={admin} />
+          preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked} />
       )}
 
-      {admin && currentView === 'valores' && (
+      {currentView === 'valores' && (
         <ValoresTrabajos setCurrentView={setCurrentView} empresas={empresas}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
           preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked} />

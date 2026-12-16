@@ -54,13 +54,13 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             <p className="card-description">Equipos y materiales por empresa</p>
           </button>
 
-          {admin && <button onClick={() => setCurrentView('valores')} className="home-card">
+          <button onClick={() => setCurrentView('valores')} className="home-card">
             <div className="card-icon-wrap orange">
               <DollarSign size={24} color="#fb923c" />
             </div>
             <h2 className="card-title">Valor de Trabajos</h2>
             <p className="card-description">Tabla de precios y servicios</p>
-          </button>}
+          </button>
 
           <button onClick={() => setCurrentView('validacion')} className="home-card">
             <div className="card-icon-wrap whatsapp">
