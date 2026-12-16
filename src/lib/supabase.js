@@ -198,7 +198,7 @@ export const nextOtNumero = (empresa, otsActuales, todasLasEmpresas) =>
 export const BACKUP_TABLES = [
   'trabajos', 'equipos_nuevos', 'equipos_retirados', 'equipos_malos',
   'clientes', 'materiales', 'ordenes_trabajo', 'ot_counters',
-  'precios_empresa', 'fotos_trabajo', 'fotos_pendientes', 'ot_queue', 'cierres_mes', 'agenda',
+  'precios_empresa', 'fotos_trabajo', 'fotos_pendientes', 'ot_queue', 'cierres_mes', 'agenda', 'gastos',
 ];
 
 // Descarga un objeto como archivo JSON.
