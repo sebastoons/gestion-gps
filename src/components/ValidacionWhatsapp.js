@@ -3,6 +3,7 @@ import { Home } from 'lucide-react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { deleteFromTable, syncTable, nextTrabajoId, nextEquipoId, agregarOActualizarCliente } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
+import { cierreDe } from '../utils/cierres';
 import { ACCESORIOS, preciosDe, calcularUF, formatUF } from '../utils/pricing';
 
 // Mismo listado (y mismos nombres exactos) que usa Trabajos.js — antes cada
@@ -127,6 +128,7 @@ const PerifeDropdown = ({ selected, onChange }) => {
 
 // ── Componente principal ────────────────────────────────────────────────────
 const ValidacionWhatsapp = ({
+  cierres = {},
   setCurrentView,
   empresas,
   equiposNuevos, setEquiposNuevos,
@@ -437,15 +439,24 @@ const ValidacionWhatsapp = ({
     setShowGpsOut(false);
   };
 
+  // Si el trabajo cae en un mes ya facturado/pagado, pide confirmación antes
+  // de agregarlo (cambiaría el total de un mes ya cobrado).
+  const confirmarMesCerrado = () => {
+    const mes = getMesFacturacion(form.fecha, form.empresa) || mesSeleccionado;
+    const c = cierreDe(cierres, form.empresa, mes);
+    if (!c) return true;
+    return window.confirm(`${form.empresa} — ${mes} ya está marcado como ${c.estado.toUpperCase()}.\n\n¿Agregar igual este trabajo a ese mes?`);
+  };
+
   const handleEnviar = async () => {
-    if (!validar()) return;
+    if (!validar() || !confirmarMesCerrado()) return;
     const msg = generarMensaje();
     await ejecutarAcciones();
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
   const handleCopiar = () => {
-    if (!validar()) return;
+    if (!validar() || !confirmarMesCerrado()) return;
     const msg = generarMensaje();
     const copiar = async () => {
       await ejecutarAcciones();

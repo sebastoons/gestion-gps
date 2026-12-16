@@ -9,11 +9,12 @@ import Materiales from './components/Materiales';
 import Dashboard from './components/Dashboard';
 import Clientes from './components/Clientes';
 import FotosTrabajo from './components/FotosTrabajo';
-import { Sun, Moon, X, Plus, Download, Upload } from 'lucide-react';
-import { supabase, loadTable, syncTable, deleteFromTable, exportBackup, importBackup } from './lib/supabase';
+import { Sun, Moon, X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
+import { supabase, loadTable, syncTable, deleteFromTable, exportBackup, importBackup, listarRespaldos, crearRespaldoAhora, descargarRespaldo } from './lib/supabase';
 import { preciosDe, calcularUF, formatUF } from './utils/pricing';
 import { esAdmin, nombreDe, cerrarSesion } from './lib/auth';
 import { FEATURES } from './config/features';
+import { claveCierre } from './utils/cierres';
 import './styles/Common.css';
 
 // ── Gestión de empresas ───────────────────────────────────────────────────────
@@ -67,6 +68,9 @@ const RespaldoModal = ({ onClose }) => {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
   const fileRef = useRef(null);
+  const [autos, setAutos] = useState(null);
+  useEffect(() => { listarRespaldos().then(setAutos); }, []);
+  const fmtFecha = (iso) => new Date(iso).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' });
 
   const handleImport = async (e) => {
     const file = e.target.files?.[0];
@@ -111,12 +115,91 @@ const RespaldoModal = ({ onClose }) => {
           </button>
           <input ref={fileRef} type="file" accept="application/json" style={{ display:'none' }} onChange={handleImport} />
         </div>
+        <div style={{ marginTop:18, borderTop:'1px solid #e5e7eb', paddingTop:14 }}>
+          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8 }}>
+            <span style={{ fontFamily:'Changa', fontWeight:'bold', fontSize:'0.85em', textTransform:'uppercase' }}>Respaldos automáticos</span>
+            <button className="btn btn-secondary" disabled={busy} style={{ fontSize:'0.7em', padding:'4px 10px' }} onClick={async () => {
+              setBusy(true);
+              try { await crearRespaldoAhora(); setAutos(await listarRespaldos()); setMsg({ ok:true, text:'Respaldo creado en la nube.' }); }
+              catch (err) { setMsg({ ok:false, text:`No se pudo crear: ${err.message}` }); }
+              setBusy(false);
+            }}>Crear ahora</button>
+          </div>
+          <p style={{ fontFamily:'Quantico', fontSize:'0.6em', color:'#6b7280', textTransform:'uppercase', margin:'0 0 8px' }}>
+            Cada domingo se guarda uno en la nube (se conservan los últimos 12). Descárgalo y usa "Importar respaldo" para restaurar. No incluye los archivos de fotos.
+          </p>
+          <div style={{ display:'flex', flexDirection:'column', gap:6, maxHeight:180, overflowY:'auto' }}>
+            {autos === null && <span style={{ fontFamily:'Quantico', fontSize:'0.65em' }}>Cargando...</span>}
+            {autos?.length === 0 && <span style={{ fontFamily:'Quantico', fontSize:'0.65em' }}>Aún no hay respaldos automáticos.</span>}
+            {autos?.map(r => (
+              <div key={r.id} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 10px', background:'#f3f4f6', borderRadius:8 }}>
+                <span style={{ fontFamily:'Quantico', fontSize:'0.7em' }}>{fmtFecha(r.creado)}</span>
+                <button className="btn btn-secondary" style={{ fontSize:'0.65em', padding:'3px 8px' }} onClick={async () => {
+                  try { await descargarRespaldo(r.id); } catch (err) { setMsg({ ok:false, text:`No se pudo descargar: ${err.message}` }); }
+                }}><Download size={12}/> Descargar</button>
+              </div>
+            ))}
+          </div>
+        </div>
         {msg && (
           <p style={{ marginTop:14, fontFamily:'Quantico', fontSize:'0.65em', textTransform:'uppercase', color: msg.ok ? '#166534' : '#dc2626' }}>
             {msg.text}
           </p>
         )}
       </div>
+    </div>
+  );
+};
+
+// ── Aviso de conexión / errores de guardado ─────────────────────────────────
+// Antes, si no había internet o Supabase rechazaba un cambio, el error sólo
+// quedaba en la consola y el usuario creía que todo se había guardado.
+const BannerConexion = ({ onReintentar }) => {
+  const [online, setOnline] = useState(() => navigator.onLine);
+  const [fallo, setFallo] = useState(null);
+  const [reintentando, setReintentando] = useState(false);
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    const err = (e) => setFallo(e.detail || {});
+    const ok = () => setFallo(null);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    window.addEventListener('sync-error', err);
+    window.addEventListener('sync-ok', ok);
+    return () => {
+      window.removeEventListener('online', on);
+      window.removeEventListener('offline', off);
+      window.removeEventListener('sync-error', err);
+      window.removeEventListener('sync-ok', ok);
+    };
+  }, []);
+  // Al volver la conexión, reenvía automáticamente lo que haya quedado pendiente.
+  const prevOnline = useRef(online);
+  useEffect(() => {
+    if (online && !prevOnline.current && fallo) onReintentar();
+    prevOnline.current = online;
+  }, [online, fallo, onReintentar]);
+
+  if (online && !fallo) return null;
+  const sinRed = !online;
+  return (
+    <div style={{
+      position:'fixed', bottom:0, left:0, right:0, zIndex:2500, display:'flex', alignItems:'center', justifyContent:'center',
+      gap:10, flexWrap:'wrap', padding:'10px 16px', background: sinRed ? '#f59e0b' : '#dc2626', color:'#fff',
+      fontFamily:'Quantico', fontSize:'0.72em', fontWeight:'bold', textTransform:'uppercase', boxShadow:'0 -2px 10px rgba(0,0,0,0.25)',
+    }}>
+      {sinRed ? <WifiOff size={15}/> : <AlertTriangle size={15}/>}
+      <span>{sinRed
+        ? 'Sin conexión: lo que hagas ahora puede no guardarse hasta que vuelva internet.'
+        : `No se pudo ${fallo.accion || 'guardar'} en ${(fallo.tabla || 'la nube').replace(/_/g, ' ')}. Tus datos siguen en pantalla.`}</span>
+      {!sinRed && (
+        <button className="btn btn-secondary" disabled={reintentando}
+          style={{ fontSize:'1em', padding:'4px 12px', background:'#fff', color:'#dc2626', borderColor:'#fff' }}
+          onClick={async () => { setReintentando(true); await onReintentar(); setReintentando(false); }}>
+          <RefreshCw size={13}/> Reintentar
+        </button>
+      )}
     </div>
   );
 };
@@ -137,6 +220,9 @@ const App = ({ session }) => {
   const [clientes, setClientes] = useState([]);
   const [fotosTrabajo, setFotosTrabajo] = useState([]);
   const [materiales, setMateriales] = useState([]);
+  // Meses cerrados (facturado / pagado) por empresa — {clave: {empresa, mes, estado, ...}}.
+  // Un mes cerrado queda congelado: sus trabajos no se recalculan si cambian los precios.
+  const [cierres, setCierres] = useState({});
   const [loaded, setLoaded] = useState(false);
   const skipSync = useRef({ trabajos: true, equiposNuevos: true, equiposRetirados: true, equiposMalos: true, clientes: true, materiales: true, empresas: true, preciosEmpresas: true, fotosTrabajo: true, fotosPendientes: true, otQueue: true });
   const [escanerReturn, setEscanerReturn] = useState('home');
@@ -236,6 +322,8 @@ const App = ({ session }) => {
         loadTable('fotos_pendientes'),
         loadTable('ot_queue'),
       ]);
+      const cier = await loadTable('cierres_mes');
+      setCierres(Object.fromEntries(cier.map(c => [c.id, c])));
       // Si Supabase ya tiene empresas guardadas, esas mandan (skip del eco de
       // sincronización). Si la tabla está vacía (proyecto recién conectado),
       // se deja el valor local/por-defecto y SÍ se sincroniza, para sembrar
@@ -369,6 +457,8 @@ const App = ({ session }) => {
     if (!loaded || !trabajos.length) return;
     const cambiados = [];
     const actualizados = trabajos.map(t => {
+      // Mes facturado/pagado: se respeta el valor con que se cobró.
+      if (cierres[claveCierre(t.empresa, t.mes)]) return t;
       const precios = preciosDe(t.empresa, preciosEmpresas);
       const nuevoUF = calcularUF(t.servicio, t.accesorios || [], precios);
       const nuevoUFStr = formatUF(nuevoUF);
@@ -428,11 +518,48 @@ const App = ({ session }) => {
         async () => { const d = await loadTable('materiales'); skipSync.current.materiales = true; setMateriales(d.map(norm)); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'empresas' },
         async () => { const d = await loadTable('empresas'); skipSync.current.empresas = true; setEmpresas(d.map(e => e.nombre)); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'cierres_mes' },
+        async () => { const d = await loadTable('cierres_mes'); setCierres(Object.fromEntries(d.map(c => [c.id, c]))); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'precios_empresa' },
         async () => { const d = await loadTable('precios_empresa'); skipSync.current.preciosEmpresas = true; setPreciosEmpresas(Object.fromEntries(d.map(p => [p.empresa, p]))); })
       .subscribe();
     return () => supabase.removeChannel(ch);
   }, [loaded]);
+
+  // Cierra (facturado/pagado) o reabre un mes de una empresa. Guarda una foto
+  // de los totales al momento del cierre como referencia.
+  const guardarCierre = async (empresa, mes, estado) => {
+    const id = claveCierre(empresa, mes);
+    if (!estado) {
+      const prev = cierres[id];
+      setCierres(c => { const n = { ...c }; delete n[id]; return n; });
+      if (await deleteFromTable('cierres_mes', id)) setCierres(c => ({ ...c, [id]: prev }));
+      return;
+    }
+    const delMes = trabajos.filter(t => t.empresa === empresa && t.mes === mes);
+    const ahora = new Date().toISOString();
+    const item = {
+      ...(cierres[id] || {}), id, empresa, mes, estado,
+      [estado === 'pagado' ? 'fechaPagado' : 'fechaFacturado']: ahora,
+      cantidad: delMes.length,
+      totalUF: delMes.reduce((a, t) => a + (parseFloat(t.valorUF) || 0), 0),
+      totalPesos: delMes.reduce((a, t) => a + (Number(t.valorPesos) || 0), 0),
+    };
+    setCierres(c => ({ ...c, [id]: item }));
+    await syncTable('cierres_mes', [item]);
+  };
+
+  // Reenvía todo el estado actual a Supabase (upsert, no borra nada): lo usa
+  // el aviso de conexión al tocar "Reintentar" o cuando vuelve internet.
+  const estadoRef = useRef({});
+  estadoRef.current = { trabajos, equiposNuevos, equiposRetirados, equiposMalos, clientes, materiales, fotosTrabajo, fotosPendientes, otQueue, cierres };
+  const reintentarSync = useRef(async () => {
+    const e = estadoRef.current;
+    const pares = [['trabajos', e.trabajos], ['equipos_nuevos', e.equiposNuevos], ['equipos_retirados', e.equiposRetirados],
+      ['equipos_malos', e.equiposMalos], ['clientes', e.clientes], ['materiales', e.materiales], ['fotos_trabajo', e.fotosTrabajo],
+      ['fotos_pendientes', e.fotosPendientes], ['ot_queue', e.otQueue], ['cierres_mes', Object.values(e.cierres)]];
+    for (const [tabla, items] of pares) { if (await syncTable(tabla, items)) return; }
+  }).current;
 
   // Avisa cuando Netlify publicó una versión nueva de la app. Usa
   // asset-manifest.json — lo genera react-scripts en cada build sin
@@ -486,6 +613,8 @@ const App = ({ session }) => {
         </div>
       )}
 
+      <BannerConexion onReintentar={reintentarSync} />
+
       {currentView !== 'home' && (
         <div style={{ position:'fixed', bottom:'10px', right:'15px', display:'flex', flexDirection:'column', gap:'8px', zIndex:1000 }}>
           <button onClick={() => setDarkMode(d => !d)} className="btn btn-secondary" style={{ boxShadow:'0 4px 12px rgba(0,0,0,0.2)', justifyContent:'center' }} title="Cambiar tema">
@@ -515,7 +644,8 @@ const App = ({ session }) => {
           equiposNuevos={equiposNuevos} setEquiposNuevos={setEquiposNuevos}
           equiposRetirados={equiposRetirados} setEquiposRetirados={setEquiposRetirados}
           clientes={clientes} setClientes={setClientes}
-          preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked} />
+          preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked}
+          cierres={cierres} guardarCierre={guardarCierre} admin={admin} />
       )}
 
       {currentView === 'valores' && (
@@ -566,6 +696,7 @@ const App = ({ session }) => {
           mesSeleccionado={mesSeleccionado} setMesSeleccionado={setMesSeleccionado} setOtQueue={setOtQueue}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
           setFotosPendientes={FEATURES.registroFotografico ? setFotosPendientes : undefined}
+          cierres={cierres}
           preciosEmpresas={preciosEmpresas} />
       )}
 

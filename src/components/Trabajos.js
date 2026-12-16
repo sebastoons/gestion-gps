@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Download, Plus, Home, Edit2, Trash2, AlertCircle, FileImage, ChevronDown } from 'lucide-react';
+import { Download, Plus, Home, Edit2, Trash2, AlertCircle, FileImage, ChevronDown, Lock, Unlock, CheckCircle } from 'lucide-react';
 import { exportTrabajosToExcel } from '../utils/excelExport';
 import { exportToVisualImage } from '../utils/visualExportUtils';
 import { formatFecha } from '../utils/dateUtils';
 import { deleteFromTable, syncTable, nextTrabajoId, agregarOActualizarCliente } from '../lib/supabase';
 import { ACCESORIOS, preciosDe, calcularUF, formatUF } from '../utils/pricing';
+import { cierreDe } from '../utils/cierres';
 
 const Trabajos = ({
   setCurrentView,
@@ -22,7 +23,9 @@ const Trabajos = ({
   clientes,
   setClientes,
   preciosEmpresas,
-  setPreciosEmpresas
+  setPreciosEmpresas,
+  cierres = {},
+  guardarCierre
 }) => {
   const [showForm, setShowForm] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
@@ -89,6 +92,17 @@ const Trabajos = ({
   // FILTRAR Y ORDENAR TRABAJOS POR EMPRESA Y MES — orden por ID numérico (no
   // alfabético: "U999" ordenado como texto queda antes que "U1000", porque
   // '1' < '9' en la segunda posición del string).
+  // Estado de cierre del mes abierto: null (abierto), 'facturado' o 'pagado'.
+  const cierre = cierreDe(cierres, empresaSeleccionada, mesSeleccionado);
+  const mesCerrado = !!cierre;
+  const fmtDia = (iso) => iso ? new Date(iso).toLocaleDateString('es-CL') : '';
+  const cambiarCierre = (estado) => {
+    if (!guardarCierre) return;
+    if (!estado && !window.confirm(`¿Reabrir ${empresaSeleccionada} — ${mesSeleccionado}?\n\nSus trabajos volverán a recalcularse si cambias los precios.`)) return;
+    if (estado === 'facturado' && !window.confirm(`¿Marcar ${empresaSeleccionada} — ${mesSeleccionado} como FACTURADO?\n\nEl mes queda congelado: sus valores no cambiarán aunque edites los precios.`)) return;
+    guardarCierre(empresaSeleccionada, mesSeleccionado, estado);
+  };
+
   const trabajosFiltrados = trabajos
     .filter(t => t.empresa === empresaSeleccionada && t.mes === mesSeleccionado)
     .sort((a, b) => {
@@ -335,8 +349,39 @@ const Trabajos = ({
             </div>
           </div>
 
+          <div style={{
+            display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, flexWrap:'wrap',
+            padding:'10px 14px', marginBottom:12, borderRadius:8, fontFamily:'Quantico', fontSize:'0.75em', fontWeight:'bold', textTransform:'uppercase',
+            background: cierre?.estado === 'pagado' ? '#dcfce7' : cierre ? '#fef3c7' : '#f3f4f6',
+            color: cierre?.estado === 'pagado' ? '#166534' : cierre ? '#92400e' : '#4b5563',
+          }}>
+            <span style={{ display:'flex', alignItems:'center', gap:6 }}>
+              {cierre ? <Lock size={15}/> : <Unlock size={15}/>}
+              {!cierre && 'Mes abierto'}
+              {cierre?.estado === 'facturado' && `Facturado el ${fmtDia(cierre.fechaFacturado)} · congelado`}
+              {cierre?.estado === 'pagado' && `Pagado el ${fmtDia(cierre.fechaPagado)} · congelado`}
+            </span>
+            <span style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
+              {!cierre && trabajosFiltrados.length > 0 && (
+                <button className="btn btn-primary" style={{ fontSize:'0.95em', padding:'4px 10px' }} onClick={() => cambiarCierre('facturado')}>
+                  <Lock size={13}/> Marcar facturado
+                </button>
+              )}
+              {cierre?.estado === 'facturado' && (
+                <button className="btn btn-success" style={{ fontSize:'0.95em', padding:'4px 10px' }} onClick={() => cambiarCierre('pagado')}>
+                  <CheckCircle size={13}/> Marcar pagado
+                </button>
+              )}
+              {cierre && (
+                <button className="btn btn-secondary" style={{ fontSize:'0.95em', padding:'4px 10px' }} onClick={() => cambiarCierre(null)}>
+                  <Unlock size={13}/> Reabrir
+                </button>
+              )}
+            </span>
+          </div>
+
           <div className="toolbar">
-            <button
+            {!mesCerrado && <button
               onClick={() => {
                 setShowForm(true);
                 setEditingItem(null);
@@ -349,7 +394,7 @@ const Trabajos = ({
               className="btn btn-primary"
             >
               <Plus size={20} /> Agregar
-            </button>
+            </button>}
             <button
               onClick={() => exportTrabajosToExcel(
                 trabajosFiltrados,
@@ -363,7 +408,7 @@ const Trabajos = ({
             <button onClick={handleExportVisualImage} className="btn btn-secondary">
               <FileImage size={20} /> Imagen
             </button>
-            <button
+            {!mesCerrado && <button
               onClick={() => {
                 if (!window.confirm(`¿Eliminar TODOS los trabajos de ${empresaSeleccionada} — ${mesSeleccionado}?\n\nEsta acción no se puede deshacer.`)) return;
                 deleteFromTable('trabajos', trabajosFiltrados.map(t => t.id));
@@ -372,7 +417,7 @@ const Trabajos = ({
               className="btn btn-danger"
             >
               <Trash2 size={20} /> Limpiar mes
-            </button>
+            </button>}
           </div>
 
           {showForm && (
@@ -688,7 +733,7 @@ const Trabajos = ({
                         <td className="right">{trabajo.valorUF}</td>
                         <td className="right">${Number(trabajo.valorPesos || 0).toLocaleString()}</td>
                         <td className="center">
-                          <div className="table-actions">
+                          {mesCerrado ? <Lock size={14} title="Mes cerrado" style={{ opacity:0.5 }}/> : <div className="table-actions">
                             <button
                               onClick={() => handleEdit(trabajo)}
                               className="action-btn edit"
@@ -703,7 +748,7 @@ const Trabajos = ({
                             >
                               <Trash2 size={18} />
                             </button>
-                          </div>
+                          </div>}
                         </td>
                       </tr>
                     ))
