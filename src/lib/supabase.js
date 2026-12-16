@@ -5,6 +5,15 @@ export const supabase = createClient(
   'sb_publishable_NekdeBITxpK5_jmQPEmsQA_ujT4f8_H'
 );
 
+// Avisa a la app (ver BannerConexion en App.js) cuando algo no se pudo
+// guardar, para que no quede sólo en la consola.
+const avisarError = (accion, tabla, error) => {
+  try { window.dispatchEvent(new CustomEvent('sync-error', { detail: { accion, tabla, mensaje: error?.message } })); } catch { /* sin window */ }
+};
+const avisarOk = () => {
+  try { window.dispatchEvent(new CustomEvent('sync-ok')); } catch { /* sin window */ }
+};
+
 export const loadTable = async (name) => {
   const { data, error } = await supabase.from(name).select('data');
   if (error) { console.error(`load ${name}:`, error); return []; }
@@ -16,7 +25,8 @@ export const syncTable = async (name, items) => {
   if (!Array.isArray(items) || !items.length) return null;
   const { error } = await supabase.from(name)
     .upsert(items.map(i => ({ id: i.id, data: i })), { onConflict: 'id' });
-  if (error) { console.error(`sync ${name}:`, error); return error; }
+  if (error) { console.error(`sync ${name}:`, error); avisarError('guardar', name, error); return error; }
+  avisarOk();
   return null;
 };
 
@@ -27,7 +37,7 @@ export const deleteFromTable = async (name, ids) => {
   const list = Array.isArray(ids) ? ids : [ids];
   if (!list.length) return null;
   const { error } = await supabase.from(name).delete().in('id', list);
-  if (error) { console.error(`delete ${name}:`, error); return error; }
+  if (error) { console.error(`delete ${name}:`, error); avisarError('borrar', name, error); return error; }
   return null;
 };
 
@@ -178,7 +188,38 @@ export const nextOtNumero = (empresa, otsActuales, todasLasEmpresas) =>
 export const BACKUP_TABLES = [
   'trabajos', 'equipos_nuevos', 'equipos_retirados', 'equipos_malos',
   'clientes', 'materiales', 'ordenes_trabajo', 'ot_counters',
+  'precios_empresa', 'fotos_trabajo', 'fotos_pendientes', 'ot_queue', 'cierres_mes',
 ];
+
+// Descarga un objeto como archivo JSON.
+const descargarJSON = (payload, nombre) => {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = nombre;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+// Respaldos automáticos: Supabase guarda uno cada domingo (y conserva los
+// últimos 12) en la tabla "respaldos". Sólo el admin puede leerlos o crear
+// uno al momento. El archivo descargado tiene el mismo formato que el
+// respaldo manual, así que se restaura con "Importar respaldo".
+export const listarRespaldos = async () => {
+  const { data, error } = await supabase.from('respaldos').select('id, creado').order('creado', { ascending: false });
+  if (error) { console.error('listar respaldos:', error); return []; }
+  return data;
+};
+export const crearRespaldoAhora = async () => {
+  const { data, error } = await supabase.rpc('crear_respaldo');
+  if (error) throw error;
+  return data;
+};
+export const descargarRespaldo = async (id) => {
+  const { data, error } = await supabase.from('respaldos').select('data').eq('id', id).single();
+  if (error) throw error;
+  descargarJSON(data.data, `servitrak_respaldo_auto_${id}.json`);
+};
 
 // Devuelve la lista de tablas que no se pudieron leer (vacía si todo salió
 // bien), para que quien llama pueda avisar si el respaldo quedó incompleto —
@@ -203,16 +244,7 @@ export const exportBackup = async () => {
     empresas: empresasList,
     tablas,
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const fecha = payload.exportedAt.slice(0, 10);
-  a.href = url;
-  a.download = `servitrak_respaldo_${fecha}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  descargarJSON(payload, `servitrak_respaldo_${payload.exportedAt.slice(0, 10)}.json`);
   return fallos;
 };
 
