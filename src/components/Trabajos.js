@@ -7,6 +7,7 @@ import { deleteFromTable, syncTable, nextTrabajoId, agregarOActualizarCliente } 
 import { ACCESORIOS, preciosDe, calcularUF, formatUF } from '../utils/pricing';
 
 const Trabajos = ({
+  admin = true,
   setCurrentView,
   trabajos,
   setTrabajos,
@@ -326,7 +327,9 @@ const Trabajos = ({
               <input
                 type="number"
                 value={valorUFMes}
-                onChange={(e) => setValorUFMes(Number(e.target.value) || 0)}
+                onChange={(e) => admin && setValorUFMes(Number(e.target.value) || 0)}
+                readOnly={!admin}
+                title={admin ? undefined : 'Sólo el administrador puede cambiar el valor UF'}
                 className="form-input"
                 placeholder="Ej: 40000"
                 min="0"

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Sun, Moon, Settings, DatabaseBackup, LayoutDashboard, Users, Camera } from 'lucide-react';
+import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Sun, Moon, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut } from 'lucide-react';
+import { FEATURES } from '../config/features';
 import '../styles/Home.css';
 
-const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo }) => {
+const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo, admin, nombreUsuario, onLogout }) => {
   return (
     <div className="home-container">
       <div className="home-content">
@@ -11,13 +12,21 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             {darkMode ? <Sun size={13} /> : <Moon size={13} />}
             {darkMode ? 'Modo claro' : 'Modo oscuro'}
           </button>
-          <button className="home-toggle" onClick={onManageEmpresas} style={{ gap:5 }}>
-            <Settings size={13} />
-            {empresas?.length === 1 ? empresas[0] : `${empresas?.length || 0} empresas`}
-          </button>
-          <button className="home-toggle" onClick={onRespaldo} style={{ gap:5 }}>
-            <DatabaseBackup size={13} />
-            Respaldo
+          {admin && (
+            <button className="home-toggle" onClick={onManageEmpresas} style={{ gap:5 }}>
+              <Settings size={13} />
+              {empresas?.length === 1 ? empresas[0] : `${empresas?.length || 0} empresas`}
+            </button>
+          )}
+          {admin && (
+            <button className="home-toggle" onClick={onRespaldo} style={{ gap:5 }}>
+              <DatabaseBackup size={13} />
+              Respaldo
+            </button>
+          )}
+          <button className="home-toggle" onClick={onLogout} style={{ gap:5 }} title="Cerrar sesión">
+            <LogOut size={13} />
+            {nombreUsuario} · {admin ? 'Admin' : 'Técnico'}
           </button>
         </div>
 
@@ -45,13 +54,13 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             <p className="card-description">Equipos y materiales por empresa</p>
           </button>
 
-          <button onClick={() => setCurrentView('valores')} className="home-card">
+          {admin && <button onClick={() => setCurrentView('valores')} className="home-card">
             <div className="card-icon-wrap orange">
               <DollarSign size={24} color="#fb923c" />
             </div>
             <h2 className="card-title">Valor de Trabajos</h2>
             <p className="card-description">Tabla de precios y servicios</p>
-          </button>
+          </button>}
 
           <button onClick={() => setCurrentView('validacion')} className="home-card">
             <div className="card-icon-wrap whatsapp">
@@ -85,13 +94,13 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             <p className="card-description">Directorio de clientes por empresa</p>
           </button>
 
-          <button onClick={() => setCurrentView('fotostrabajo')} className="home-card">
+          {FEATURES.registroFotografico && <button onClick={() => setCurrentView('fotostrabajo')} className="home-card">
             <div className="card-icon-wrap pink">
               <Camera size={24} color="#ec4899" />
             </div>
             <h2 className="card-title">Registro Fotográfico</h2>
             <p className="card-description">Fotos del vehículo y del GPS por trabajo</p>
-          </button>
+          </button>}
 
         </div>
       </div>
