@@ -78,6 +78,22 @@ Contacto: María Soto +56 9 8765 4321`, HOY);
     contactoTelefono: '56987654321', comuna: 'Maipú', region: 'Metropolitana', fecha: '2026-12-18', franja: 'PM' });
 });
 
+test('Mavi: el nombre junto al celular es el contacto', () => {
+  const r = leerCoordinacion(`Empresa: Autofin
+ID: 6751932
+Cliente: Daneska Cortina
+Cel.: +56 9 8468 5505 Patricio
+Veh.: CHERY TIGGO 2 PRO
+Patente: SWRZ83
+Dirección: Gran Avenida José Miguel Carrera 5903, San Miguel
+Fecha: 17-11-2026
+Hora:`, HOY);
+  expect(r).toMatchObject({ compania: 'Autofin', cliente: 'Daneska Cortina', contactoNombre: 'Patricio',
+    contactoTelefono: '56984685505', idExterno: '6751932', comuna: 'San Miguel', region: 'Metropolitana',
+    fecha: '2026-11-17', hora: '', franja: '' });
+  expect(r.vehiculos).toEqual([{ patente: 'SWRZ83', vehiculo: 'CHERY TIGGO 2 PRO', trabajo: '' }]);
+});
+
 test('UGPS no tiene compañía', () => {
   expect(leerCoordinacion(UGPS, HOY).compania).toBe('');
 });
