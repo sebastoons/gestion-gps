@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# Sistema de Gestión GPS (ServiTrak)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+App web para técnicos instaladores de GPS: trabajos del mes, validación por
+WhatsApp, órdenes de trabajo (OT) con firma, inventario, clientes, valores y
+dashboard por empresa. Se sincroniza en vivo entre dispositivos vía Supabase y
+se publica en Netlify desde la rama `main`.
 
-## Available Scripts
+## Tecnología
+- React (Create React App) + Tailwind
+- Supabase: base de datos, login (Auth), tiempo real y respaldos (pg_cron)
+- ExcelJS (Excel), html2canvas + jsPDF (PDF/imagen), html5-qrcode (escáner)
 
-In the project directory, you can run:
+## Comandos
+```bash
+npm install      # dependencias
+npm start        # desarrollo en http://localhost:3000
+npm test         # pruebas
+npm run build    # versión de producción (carpeta build/)
+```
 
-### `npm start`
+## Acceso y roles
+- Login con usuario y contraseña (Supabase Auth). El usuario se escribe sin
+  dominio: se convierte a `<usuario>@gestion-gps.app` (sin tildes, espacios = `.`).
+- El rol va en `app_metadata.rol` del usuario (`admin` o `tecnico`):
+  - **admin**: todo, incluido Gestionar empresas y Respaldo.
+  - **tecnico**: todo menos Gestionar empresas y Respaldo.
+- Las políticas RLS de la base de datos exigen sesión con rol; sin login no se
+  puede leer ni escribir nada.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Estructura
+```
+src/
+  App.js                 estado global, carga y sincronización con Supabase
+  components/            una pantalla por sección (Trabajos, OT, Validación...)
+  lib/supabase.js        cliente Supabase, IDs atómicos, respaldo
+  lib/sync.js            sube sólo lo que cambió y aplica eventos en vivo
+  lib/auth.js            login y roles
+  config/features.js     interruptores de secciones (ej. Registro Fotográfico)
+  utils/                 precios, fechas, cierres de mes, exportaciones
+supabase/                SQL aplicado en Supabase (seguridad, cierres, respaldos)
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Datos
+- Cada tabla guarda filas `{ id, data }` (data = JSON del registro).
+- **Cierre de mes**: un mes facturado/pagado queda congelado (tabla `cierres_mes`).
+- **Respaldos**: automático cada domingo en la tabla `respaldos` (últimos 12) y
+  manual desde la app (admin → Respaldo).
+- **Registro Fotográfico**: oculto (`FEATURES.registroFotografico = false`); su
+  código y datos se conservan.

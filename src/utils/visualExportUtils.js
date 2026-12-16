@@ -1,3 +1,4 @@
+import { cargarHtml2canvas, cargarJsPDF } from './pdfLibs';
 // Utilidad para exportar tabla visual como imagen o PDF
 // Replica exactamente el diseño de la app
 
@@ -74,10 +75,10 @@ export const exportToVisualPDF = async (elementId, filename, options = {}) => {
     };
 
     // Capturar el clon como canvas
-    const canvas = await window.html2canvas(clone, captureOptions);
+    const canvas = await (await cargarHtml2canvas())(clone, captureOptions);
 
     // Crear PDF en orientación horizontal (landscape)
-    const pdf = new window.jspdf.jsPDF({
+    const pdf = new (await cargarJsPDF())({
       orientation: 'landscape',
       unit: 'mm',
       format: 'a4'
@@ -181,7 +182,7 @@ export const exportToVisualImage = async (elementId, filename, options = {}) => 
     };
 
     // Capturar el clon como canvas
-    const canvas = await window.html2canvas(clone, captureOptions);
+    const canvas = await (await cargarHtml2canvas())(clone, captureOptions);
     
     // Convertir a imagen y descargar
     canvas.toBlob((blob) => {

@@ -20,6 +20,14 @@ export const loadTable = async (name) => {
   return data.map(r => r.data);
 };
 
+// Igual que loadTable pero lanza si falla (en vez de devolver una lista
+// vacía): para recargas donde una lista vacía por error borraría la vista.
+export const loadTableEstricto = async (name) => {
+  const { data, error } = await supabase.from(name).select('data');
+  if (error) throw error;
+  return data.map(r => r.data);
+};
+
 // Upsert: agrega o actualiza items por id. No borra nada (las bajas usan deleteFromTable).
 export const syncTable = async (name, items) => {
   if (!Array.isArray(items) || !items.length) return null;

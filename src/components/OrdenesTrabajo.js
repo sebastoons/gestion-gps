@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Plus, Download, Search, ChevronLeft, X, Trash2, Check, Home as HomeIcon, ChevronDown, ChevronUp, FileImage, Eye } from 'lucide-react';
+import { aplicarEvento } from '../lib/sync';
 import { supabase, loadTable, syncTable, deleteFromTable, nextOtNumero, agregarOActualizarCliente } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
 import '../styles/OrdenesTrabajo.css';
+import { cargarHtml2canvas, cargarJsPDF } from '../utils/pdfLibs';
 
 const REGIONES = [
   'Arica y Parinacota','Tarapacá','Antofagasta','Atacama','Coquimbo','Valparaíso',
@@ -291,10 +293,10 @@ const downloadPDF = async (elementId, filename) => {
   const el = document.getElementById(elementId);
   if (!el) return;
   try {
-    const canvas = await window.html2canvas(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
+    const canvas = await (await cargarHtml2canvas())(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
     const m=6, pageW=210;
     const contentW=pageW-m*2, contentH=(canvas.height*contentW)/canvas.width;
-    const pdf = new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[pageW, contentH+m*2]});
+    const pdf = new (await cargarJsPDF())({orientation:'portrait',unit:'mm',format:[pageW, contentH+m*2]});
     pdf.addImage(canvas.toDataURL('image/png',1.0),'PNG',m,m,contentW,contentH);
     pdf.save(`${filename}.pdf`);
   } catch(e){ console.error(e); alert('Error al generar PDF.'); }
@@ -304,7 +306,7 @@ const downloadImage = async (elementId, filename) => {
   const el = document.getElementById(elementId);
   if (!el) return;
   try {
-    const canvas = await window.html2canvas(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
+    const canvas = await (await cargarHtml2canvas())(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
     const a = document.createElement('a');
     a.href = canvas.toDataURL('image/jpeg', 0.92);
     a.download = `${filename}.jpg`;
@@ -338,15 +340,24 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
   // Realtime: refleja en vivo las OT creadas/editadas/borradas desde otro dispositivo
   useEffect(()=>{
     const ch = supabase.channel('ot_live_sync')
+      // Aplica sólo la OT que cambió (antes se volvía a descargar la tabla
+      // completa, con todas las firmas, en cada cambio).
       .on('postgres_changes', { event: '*', schema: 'public', table: 'ordenes_trabajo' },
-        async () => { const ots = await loadTable('ordenes_trabajo'); setOtsList(ots); })
+        (payload) => setOtsList(prev => aplicarEvento(prev, payload)))
       .subscribe();
     return () => supabase.removeChannel(ch);
   },[]);
 
-  const saveOTs = async (list) => {
-    setOtsList(list);
-    await syncTable('ordenes_trabajo', list);
+  // Guarda SÓLO las OT nuevas (antes se reenviaba la lista completa de OT,
+  // con todas sus firmas, en cada guardado — cada vez más lento y con riesgo
+  // de pisar cambios de otro dispositivo). Si falla, deshace el cambio local.
+  const saveOTs = async (nuevas) => {
+    setOtsList(prev => [...prev.filter(o => !nuevas.some(n => n.id === o.id)), ...nuevas]);
+    const err = await syncTable('ordenes_trabajo', nuevas);
+    if (err) {
+      setOtsList(prev => prev.filter(o => !nuevas.some(n => n.id === o.id)));
+      throw err;
+    }
   };
 
   // Canvas firma
@@ -392,7 +403,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       const newOTs=sessionOTs.map((ot,i)=>({...ot,id:`${sid}-${i}`,numero:numeros[i],
         sessionId:sid,empresa:emp,cliente:clienteData.nombre,correoCliente:clienteData.correo,
         firma,aceptacion,createdAt:new Date().toISOString(),emailEnviado:false}));
-      await saveOTs([...otsList,...newOTs]);
+      await saveOTs(newOTs);
       // El nombre oficial y el correo recién tipeados acá son justo el dato
       // de más calidad que existe sobre este cliente en toda la app — antes
       // quedaba sólo en esta OT y nunca llegaba al directorio de Clientes.
@@ -402,7 +413,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       setTimeout(()=>downloadPDF('ot-preview-wrap',`OT-${emp}-${new Date().toISOString().split('T')[0]}`),800);
     } catch (err) {
       console.error('Error al finalizar la sesión de OT:', err);
-      alert('❌ No se pudo generar el número de OT (revisa tu conexión) — nada se guardó, puedes reintentar.');
+      alert('❌ No se pudo guardar la OT (revisa tu conexión) — nada se guardó, puedes reintentar.');
     } finally {
       setFinalizando(false);
     }
