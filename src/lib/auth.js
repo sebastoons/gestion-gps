@@ -2,10 +2,12 @@ import { supabase } from './supabase';
 
 // Los usuarios se crean en Supabase (Authentication → Users) con correo
 // "<usuario>@gestion-gps.app". Así se puede entrar escribiendo sólo el
-// usuario (ej. "seba"); si se escribe un correo completo, se usa tal cual.
+// usuario: sin importar mayúsculas, tildes ni espacios ("Sebastián Parra" ->
+// "sebastian.parra"). Si se escribe un correo completo, se usa tal cual.
 export const DOMINIO_USUARIOS = 'gestion-gps.app';
 const aCorreo = (usuario) => {
-  const u = usuario.trim().toLowerCase();
+  const u = usuario.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .trim().toLowerCase().replace(/\s+/g, '.');
   return u.includes('@') ? u : `${u}@${DOMINIO_USUARIOS}`;
 };
 
