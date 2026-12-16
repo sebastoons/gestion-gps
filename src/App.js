@@ -11,6 +11,7 @@ import Clientes from './components/Clientes';
 import FotosTrabajo from './components/FotosTrabajo';
 import HistorialPatente from './components/HistorialPatente';
 import Agenda from './components/Agenda';
+import Ganancias from './components/Ganancias';
 import { totalAlertas } from './utils/stock';
 import { Sun, Moon, X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
 import { crearRegistro, aplicarEvento } from './lib/sync';
@@ -626,6 +627,11 @@ const App = ({ session }) => {
         <FotosTrabajo setCurrentView={setCurrentView} registros={fotosTrabajo} setRegistros={setFotosTrabajo} empresas={empresas}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
           pendientes={fotosPendientes} setPendientes={setFotosPendientes} />
+      )}
+
+      {currentView === 'ganancias' && (
+        <Ganancias setCurrentView={setCurrentView} trabajos={trabajos} empresas={empresas} preciosEmpresas={preciosEmpresas}
+          mesSeleccionado={mesSeleccionado} setMesSeleccionado={setMesSeleccionado} />
       )}
 
       {currentView === 'agenda' && (

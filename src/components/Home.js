@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Sun, Moon, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut, Car, CalendarDays } from 'lucide-react';
+import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Sun, Moon, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut, Car, CalendarDays, TrendingUp } from 'lucide-react';
 import { FEATURES } from '../config/features';
 import '../styles/Home.css';
 
@@ -104,6 +104,14 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             </div>
             <h2 className="card-title">Historial Patente</h2>
             <p className="card-description">Todo lo hecho a un vehículo</p>
+          </button>
+
+          <button onClick={() => setCurrentView('ganancias')} className="home-card">
+            <div className="card-icon-wrap purple">
+              <TrendingUp size={24} color="#a855f7" />
+            </div>
+            <h2 className="card-title">Ganancia Real</h2>
+            <p className="card-description">Ingresos menos gastos por mes</p>
           </button>
 
           <button onClick={() => setCurrentView('clientes')} className="home-card">

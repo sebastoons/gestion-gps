@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { rolDe, cerrarSesion } from '../lib/auth';
 import Login from './Login';
+import FirmaRemota from './FirmaRemota';
 
 // Muestra el login hasta que haya una sesión válida con rol asignado. La app
 // (y toda su carga/sincronización con Supabase) recién se monta después.
@@ -14,6 +15,9 @@ const AuthGate = ({ children }) => {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // Enlace de firma a distancia: página pública, no pide login.
+  const tokenFirma = new URLSearchParams(window.location.search).get('firmar');
+  if (tokenFirma) return <FirmaRemota token={tokenFirma} />;
   if (session === undefined) return null;
   if (!session) return <Login />;
   if (!rolDe(session)) {

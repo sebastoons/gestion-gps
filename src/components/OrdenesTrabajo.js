@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Plus, Download, Search, ChevronLeft, X, Trash2, Check, Home as HomeIcon, ChevronDown, ChevronUp, FileImage, Eye, Send, Mail } from 'lucide-react';
+import { Plus, Download, Search, ChevronLeft, X, Trash2, Check, Home as HomeIcon, ChevronDown, ChevronUp, FileImage, Eye, Send, Mail, Link2, Copy } from 'lucide-react';
 import { aplicarEvento } from '../lib/sync';
 import { supabase, loadTable, syncTable, deleteFromTable, nextOtNumero, agregarOActualizarCliente, subirPdfOT } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
@@ -169,7 +169,7 @@ const OTField = ({ l, v, full }) => (
 // la sección CLIENTE. "receptor" es quién físicamente recibe y firma la OT
 // (puede ser cualquiera presente en terreno, no necesariamente alguien de esa
 // empresa) — va sólo en RECEPCIÓN, junto a su correo y firma.
-const OTDoc = ({ ot, numero, empresa, nombreCliente, receptor, correo, firma, aceptacion }) => {
+export const OTDoc = ({ ot, numero, empresa, nombreCliente, receptor, correo, firma, aceptacion }) => {
   const esVF = ot.tipoServicio==='Visita Fallida';
   const cl = ot.checklist||{};
   const clBg = {NA:'#d1d5db',OK:'#16a34a',DETALLE:'#dc2626'};
@@ -304,6 +304,20 @@ const downloadPDF = async (elementId, filename) => {
   catch(e){ console.error(e); alert('Error al generar PDF.'); }
 };
 
+// ── Firma a distancia ───────────────────────────────────────────────────────
+// La OT se guarda sin firma y con un token; el cliente abre el enlace (sin
+// login), revisa la OT y firma desde su celular. El enlace vence en 7 días.
+const DIAS_ENLACE = 7;
+const enlaceFirma = (token) => `${window.location.origin}/?firmar=${token}`;
+const nuevoToken = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}${Math.random()}`).replace(/[^a-z0-9]/gi, '') + Math.random().toString(36).slice(2, 8);
+const venceEn = () => new Date(Date.now() + DIAS_ENLACE * 86400000).toISOString();
+const mensajeFirma = (numeros, empresa, token) =>
+  `Hola, te enviamos la Orden de Trabajo N° ${numeros} de ${empresa} para tu revisión y firma. Puedes firmarla desde tu celular aquí: ${enlaceFirma(token)}`;
+const abrirWhatsApp = (telefono, texto) => {
+  const num = normalizarFono(telefono || '');
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(texto)}`, '_blank');
+};
+
 // ── Envío de la OT por WhatsApp o correo ─────────────────────────────────────
 // El PDF se sube a la nube y se envía un enlace (WhatsApp y el correo no
 // permiten adjuntar archivos desde un enlace directo).
@@ -410,6 +424,41 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
   // Guarda SÓLO las OT nuevas (antes se reenviaba la lista completa de OT,
   // con todas sus firmas, en cada guardado — cada vez más lento y con riesgo
   // de pisar cambios de otro dispositivo). Si falla, deshace el cambio local.
+  // Cuando un cliente firma a distancia, se completan sus datos en Clientes
+  // (correo/teléfono/contacto) una sola vez.
+  useEffect(()=>{
+    const firmadas = otsList.filter(o => o.firmadaRemota && !o.clienteActualizado);
+    if (!firmadas.length) return;
+    (async () => {
+      const ref = { lista: clientes || [] };
+      const setLocal = (fn) => { setClientes(fn); ref.lista = fn(ref.lista); };
+      for (const o of firmadas) {
+        if (o.nombreCliente) await agregarOActualizarCliente({ nombreCliente: o.nombreCliente, empresa: o.empresa,
+          correo: o.correoCliente, telefono1: o.telefonoCliente, nombreContacto1: o.cliente }, ref.lista, setLocal);
+      }
+      const marcadas = firmadas.map(o => ({ ...o, clienteActualizado: true }));
+      setOtsList(prev => prev.map(o => marcadas.find(m => m.id === o.id) || o));
+      await syncTable('ordenes_trabajo', marcadas);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[otsList]);
+
+  // Reenvía (o vuelve a copiar) el enlace de firma; si venció, lo renueva.
+  const reenviarEnlace = async (ot) => {
+    const grupo = otsList.filter(o => o.tokenFirma === ot.tokenFirma && o.firmaPendiente);
+    let actual = grupo;
+    if (new Date(ot.firmaExpira) < new Date()) {
+      actual = grupo.map(o => ({ ...o, firmaExpira: venceEn() }));
+      setOtsList(prev => prev.map(o => actual.find(a => a.id === o.id) || o));
+      if (await syncTable('ordenes_trabajo', actual)) { alert('No se pudo renovar el enlace.'); return; }
+    }
+    const tel = window.prompt('WhatsApp del cliente (deja vacío para sólo copiar el enlace):', ot.telefonoCliente || '');
+    if (tel === null) return;
+    const texto = mensajeFirma(actual.map(o => o.numero).join(', '), ot.empresa, ot.tokenFirma);
+    if (tel.trim()) abrirWhatsApp(tel, texto);
+    else { await navigator.clipboard?.writeText(enlaceFirma(ot.tokenFirma)); alert('Enlace copiado.'); }
+  };
+
   const saveOTs = async (nuevas) => {
     setOtsList(prev => [...prev.filter(o => !nuevas.some(n => n.id === o.id)), ...nuevas]);
     const err = await syncTable('ordenes_trabajo', nuevas);
@@ -449,7 +498,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
 
   const [finalizando, setFinalizando] = useState(false);
 
-  const finalizeSession=async()=>{
+  const finalizeSession=async(remota=false)=>{
     const emp=sessionEmpresa;
     const sid=Date.now().toString();
     setFinalizando(true);
@@ -459,9 +508,11 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       // creando OTs casi al mismo tiempo emitan el mismo número.
       const numeros=[];
       for (let i=0;i<sessionOTs.length;i++) numeros.push(await nextOtNumero(emp, otsList, empresas));
+      const token = remota ? nuevoToken() : null;
       const newOTs=sessionOTs.map((ot,i)=>({...ot,id:`${sid}-${i}`,numero:numeros[i],
-        sessionId:sid,empresa:emp,cliente:clienteData.nombre,correoCliente:clienteData.correo,telefonoCliente:clienteData.telefono,
-        firma,aceptacion,createdAt:new Date().toISOString(),emailEnviado:false}));
+        sessionId:sid,empresa:emp,cliente:remota?'':clienteData.nombre,correoCliente:clienteData.correo,telefonoCliente:clienteData.telefono,
+        firma:remota?null:firma,aceptacion:remota?false:aceptacion,createdAt:new Date().toISOString(),emailEnviado:false,
+        ...(remota?{firmaPendiente:true,tokenFirma:token,firmaExpira:venceEn()}:{})}));
       await saveOTs(newOTs);
       // El nombre oficial y el correo recién tipeados acá son justo el dato
       // de más calidad que existe sobre este cliente en toda la app — antes
@@ -475,9 +526,10 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       const setLocal = (fn) => { setClientes(fn); ref.lista = fn(ref.lista); };
       for (const nombreCliente of nombresCliente) {
         await agregarOActualizarCliente({ nombreCliente, empresa: emp, correo: clienteData.correo,
-          nombreContacto1: clienteData.nombre, telefono1: clienteData.telefono }, ref.lista, setLocal);
+          nombreContacto1: remota ? '' : clienteData.nombre, telefono1: clienteData.telefono }, ref.lista, setLocal);
       }
       setSessionOTs(newOTs);
+      if (remota) { setStep('enlace'); return; }
       setStep('preview');
       setTimeout(()=>downloadPDF('ot-preview-wrap',`OT-${emp}-${new Date().toISOString().split('T')[0]}`),800);
     } catch (err) {
@@ -588,8 +640,9 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
                 {filteredOTs.map(ot=>(
                   <tr key={ot.id}>
                     <td style={{fontWeight:700}}>{ot.numero}</td><td>{ot.empresa}</td><td>{formatFecha(ot.fecha)}</td>
-                    <td>{ot.cliente}</td><td>{ot.ppu}</td><td>{ot.tipoServicio}</td><td>{ot.tecnico}</td>
+                    <td>{ot.firmaPendiente ? <span style={{color:'#d97706',fontWeight:700}}>⏳ Firma pendiente</span> : ot.cliente}</td><td>{ot.ppu}</td><td>{ot.tipoServicio}</td><td>{ot.tecnico}</td>
                     <td><div className="table-actions">
+                      {ot.firmaPendiente&&<button className="btn btn-success" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>reenviarEnlace(ot)}><Link2 size={11}/> Enlace</button>}
                       <button className="btn btn-secondary" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>setPreviewOT(ot)}><Eye size={11}/> Ver</button>
                       <button className="btn btn-primary" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>downloadHistoryItem(ot,'pdf')} disabled={downloading}><Download size={11}/> PDF</button>
                       <button className="btn btn-secondary" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>downloadHistoryItem(ot,'img')} disabled={downloading}><FileImage size={11}/> JPG</button>
@@ -875,9 +928,19 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
             )}
           </div>
 
+          <div className="form-container" style={{textAlign:'center'}}>
+            <p style={{fontFamily:'quantico',fontSize:'0.68em',textTransform:'uppercase',color:'#6b7280',margin:'0 0 8px'}}>
+              ¿El cliente no está o no puede firmar ahora?
+            </p>
+            <button className="btn btn-secondary" disabled={finalizando}
+              onClick={()=>{ if(window.confirm('Se guardará la OT sin firma y se generará un enlace para que el cliente la firme desde su celular (válido 7 días). ¿Continuar?')) finalizeSession(true); }}>
+              <Link2 size={14}/> Firma a distancia (enviar enlace)
+            </button>
+          </div>
+
           <div className="form-actions">
             <button className="btn btn-success" style={{fontSize:'0.85em',padding:'10px 24px'}}
-              onClick={finalizeSession} disabled={!clienteData.nombre||!aceptacion||finalizando}>
+              onClick={()=>finalizeSession(false)} disabled={!clienteData.nombre||!aceptacion||finalizando}>
               <Check size={15}/> {finalizando ? 'Generando...' : 'Finalizar y Descargar OT'}
             </button>
           </div>
@@ -894,6 +957,35 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
   // ── PREVIEW ───────────────────────────────────────────────────────────────
   const otDocProps = (ot) => ({ot, numero:ot.numero, empresa:sessionEmpresa,
     nombreCliente: ot.nombreCliente || '', receptor: clienteData.nombre, correo: clienteData.correo, firma, aceptacion});
+
+  if(step==='enlace'&&sessionOTs[0]) {
+    const token=sessionOTs[0].tokenFirma;
+    const texto=mensajeFirma(sessionOTs.map(o=>o.numero).join(', '),sessionEmpresa,token);
+    return (
+    <div className="page-container">
+      <div className="page-content">
+        <div className="page-card">
+          <div className="page-header"><h1 className="page-title">Enlace de firma — OT {sessionOTs.map(o=>o.numero).join(', ')}</h1></div>
+          <div className="form-container blue" style={{textAlign:'center'}}>
+            <p style={{fontFamily:'quantico',fontSize:'0.75em',textTransform:'uppercase'}}>La OT quedó guardada con <b>firma pendiente</b>. Envía este enlace al cliente (válido {DIAS_ENLACE} días):</p>
+            <div style={{fontFamily:'monospace',fontSize:'0.75em',wordBreak:'break-all',background:'#f3f4f6',color:'#111827',padding:10,borderRadius:8,margin:'10px 0'}}>{enlaceFirma(token)}</div>
+            <div className="form-grid" style={{maxWidth:320,margin:'0 auto 10px'}}>
+              <div><label className="filter-label">WhatsApp del cliente</label>
+                <input type="tel" inputMode="tel" className="form-input ot-input-compact" value={clienteData.telefono}
+                  onChange={e=>setClienteData(p=>({...p,telefono:e.target.value}))} placeholder="9 1234 5678"/></div>
+            </div>
+            <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
+              <button className="btn btn-success" style={{background:'#25d366',borderColor:'#25d366'}} disabled={!clienteData.telefono}
+                onClick={()=>abrirWhatsApp(clienteData.telefono,texto)}><Send size={14}/> Enviar por WhatsApp</button>
+              <button className="btn btn-secondary" onClick={async()=>{await navigator.clipboard?.writeText(texto);alert('Mensaje con enlace copiado.');}}><Copy size={14}/> Copiar</button>
+              <button className="btn btn-primary" onClick={()=>setStep('list')}><Check size={14}/> Ir al historial</button>
+            </div>
+            <p style={{fontFamily:'quantico',fontSize:'0.62em',color:'#6b7280',textTransform:'uppercase',marginTop:10}}>Cuando el cliente firme, la OT se actualiza sola en el historial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );}
 
   if(step==='preview') return (
     <div className="page-container">
