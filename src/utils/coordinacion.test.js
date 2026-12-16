@@ -103,3 +103,14 @@ test('arma el enlace de Google Calendar', () => {
   expect(url).toContain('dates=20261216T100000%2F20261216T120000');
   expect(new URL(url).searchParams.get('text')).toBe('UGPS · Industrias Floramatic SpA');
 });
+
+test('evento para la API de Google Calendar', () => {
+  const { eventoGoogle } = require('./coordinacion');
+  const conHora = eventoGoogle({ ...leerCoordinacion(UGPS, HOY), empresa: 'UGPS' });
+  expect(conHora.start).toEqual({ dateTime: '2026-12-16T10:00:00', timeZone: 'America/Santiago' });
+  expect(conHora.end.dateTime).toBe('2026-12-16T12:00:00');
+  expect(conHora.summary).toBe('UGPS · Industrias Floramatic SpA');
+  const sinHora = eventoGoogle({ ...leerCoordinacion(MAVI, HOY), empresa: 'MAVI GPS' });
+  expect(sinHora.start).toEqual({ date: '2026-12-17' });
+  expect(sinHora.end).toEqual({ date: '2026-12-18' });
+});
