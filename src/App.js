@@ -21,6 +21,7 @@ import { esAdmin, nombreDe, cerrarSesion } from './lib/auth';
 import { FEATURES } from './config/features';
 import { claveCierre } from './utils/cierres';
 import './styles/Common.css';
+import './styles/theme.css';
 
 // ── Gestión de empresas ───────────────────────────────────────────────────────
 const EmpresasModal = ({ empresas, setEmpresas, onRemove, onClose }) => {
@@ -41,11 +42,11 @@ const EmpresasModal = ({ empresas, setEmpresas, onRemove, onClose }) => {
       <div style={{ background:'white', borderRadius:12, padding:24, width:'100%', maxWidth:360, boxShadow:'0 20px 40px rgba(0,0,0,0.3)' }} className="dark-modal">
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
           <span style={{ fontFamily:'Changa', fontWeight:'bold', fontSize:'1em', textTransform:'uppercase' }}>Gestionar Empresas</span>
-          <button onClick={onClose} style={{ background:'none', border:'none', cursor:'pointer', color:'#6b7280' }}><X size={18}/></button>
+          <button onClick={onClose} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--muted)' }}><X size={18}/></button>
         </div>
         <div style={{ display:'flex', flexDirection:'column', gap:8, marginBottom:16 }}>
           {empresas.map(e => (
-            <div key={e} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'8px 12px', background:'#f3f4f6', borderRadius:8 }}>
+            <div key={e} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'8px 12px', background:'var(--surface-2)', borderRadius:8 }}>
               <span style={{ fontFamily:'Quantico', fontSize:'0.85em', fontWeight:'bold' }}>{e}</span>
               {empresas.length > 1 && (
                 <button onClick={() => onRemove(e)}
@@ -101,9 +102,9 @@ const RespaldoModal = ({ onClose }) => {
       <div style={{ background:'white', borderRadius:12, padding:24, width:'100%', maxWidth:380, boxShadow:'0 20px 40px rgba(0,0,0,0.3)' }} className="dark-modal">
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
           <span style={{ fontFamily:'Changa', fontWeight:'bold', fontSize:'1em', textTransform:'uppercase' }}>Respaldo de Datos</span>
-          <button onClick={onClose} style={{ background:'none', border:'none', cursor:'pointer', color:'#6b7280' }}><X size={18}/></button>
+          <button onClick={onClose} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--muted)' }}><X size={18}/></button>
         </div>
-        <p style={{ fontFamily:'Quantico', fontSize:'0.65em', color:'#6b7280', textTransform:'uppercase', marginBottom:16, lineHeight:1.5 }}>
+        <p style={{ fontFamily:'Quantico', fontSize:'0.65em', color:'var(--muted)', textTransform:'uppercase', marginBottom:16, lineHeight:1.5 }}>
           Tus datos se sincronizan automáticamente entre dispositivos vía Supabase. Exporta un archivo igual como respaldo extra o para migrar a otra cuenta.
         </p>
         <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
@@ -130,14 +131,14 @@ const RespaldoModal = ({ onClose }) => {
               setBusy(false);
             }}>Crear ahora</button>
           </div>
-          <p style={{ fontFamily:'Quantico', fontSize:'0.6em', color:'#6b7280', textTransform:'uppercase', margin:'0 0 8px' }}>
+          <p style={{ fontFamily:'Quantico', fontSize:'0.6em', color:'var(--muted)', textTransform:'uppercase', margin:'0 0 8px' }}>
             Cada domingo se guarda uno en la nube (se conservan los últimos 12). Descárgalo y usa "Importar respaldo" para restaurar. No incluye los archivos de fotos.
           </p>
           <div style={{ display:'flex', flexDirection:'column', gap:6, maxHeight:180, overflowY:'auto' }}>
             {autos === null && <span style={{ fontFamily:'Quantico', fontSize:'0.65em' }}>Cargando...</span>}
             {autos?.length === 0 && <span style={{ fontFamily:'Quantico', fontSize:'0.65em' }}>Aún no hay respaldos automáticos.</span>}
             {autos?.map(r => (
-              <div key={r.id} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 10px', background:'#f3f4f6', borderRadius:8 }}>
+              <div key={r.id} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 10px', background:'var(--surface-2)', borderRadius:8 }}>
                 <span style={{ fontFamily:'Quantico', fontSize:'0.7em' }}>{fmtFecha(r.creado)}</span>
                 <button className="btn btn-secondary" style={{ fontSize:'0.65em', padding:'3px 8px' }} onClick={async () => {
                   try { await descargarRespaldo(r.id); } catch (err) { setMsg({ ok:false, text:`No se pudo descargar: ${err.message}` }); }

@@ -182,9 +182,9 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
           {/* Calendario */}
           <div className="form-container" style={{ padding: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <button className="btn btn-secondary" style={chip} onClick={() => setMes(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}><ChevronLeft size={14} /></button>
+              <button className="btn btn-secondary cal-nav" style={chip} onClick={() => setMes(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}><ChevronLeft size={14} /></button>
               <span style={{ fontFamily: 'Changa', fontWeight: 'bold', textTransform: 'uppercase' }}>{MESES[mes.getMonth()]} {mes.getFullYear()}</span>
-              <button className="btn btn-secondary" style={chip} onClick={() => setMes(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}><ChevronRight size={14} /></button>
+              <button className="btn btn-secondary cal-nav" style={chip} onClick={() => setMes(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}><ChevronRight size={14} /></button>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, fontFamily: 'Quantico', fontSize: '0.75em', textAlign: 'center' }}>
               {DIAS.map((d, i) => <div key={i} style={{ color: '#9ca3af', fontWeight: 'bold' }}>{d}</div>)}
@@ -211,7 +211,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
               : <label style={{ cursor: 'pointer' }}><input type="checkbox" checked={verRealizadas} onChange={e => setVerRealizadas(e.target.checked)} /> Incluir realizadas</label>}
           </div>
 
-          {lista.length === 0 && <p style={{ textAlign: 'center', fontFamily: 'Quantico', fontSize: '0.8em', color: '#6b7280' }}>Sin visitas</p>}
+          {lista.length === 0 && <p style={{ textAlign: 'center', fontFamily: 'Quantico', fontSize: '0.8em', color: 'var(--muted)' }}>Sin visitas</p>}
 
           {Object.entries(grupos).map(([f, vs]) => (
             <div key={f} style={{ marginBottom: 12 }}>
@@ -220,8 +220,8 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
               {vs.map(v => (
                 <div key={v.id} className="form-container" style={{ margin: '0 0 8px', padding: '10px 14px', opacity: v.estado === 'realizada' ? 0.55 : 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontFamily: 'Changa', fontWeight: 'bold', fontSize: '0.9em', textTransform: 'uppercase' }}>
-                    <span>{v.hora || v.franja || 'Sin hora'} · {v.cliente}{v.compania && <span style={{ color: '#6b7280' }}> · {v.compania}</span>}</span>
-                    <span style={{ color: '#6b7280' }}>{v.empresa}{v.estado === 'realizada' && ' · ✓ realizada'}</span>
+                    <span>{v.hora || v.franja || 'Sin hora'} · {v.cliente}{v.compania && <span style={{ color: 'var(--muted)' }}> · {v.compania}</span>}</span>
+                    <span style={{ color: 'var(--muted)' }}>{v.empresa}{v.estado === 'realizada' && ' · ✓ realizada'}</span>
                   </div>
                   <div style={{ fontFamily: 'Quantico', fontSize: '0.75em', marginTop: 4, lineHeight: 1.6 }}>
                     {v.direccion && <div><MapPin size={12} style={{ verticalAlign: '-1px' }} /> <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.direccion)}`} target="_blank" rel="noreferrer">{v.direccion}</a></div>}
@@ -230,9 +230,9 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
                     {(v.vehiculos || []).length > 0 && <div><b>Vehículos:</b> {v.vehiculos.map(x => [x.patente, x.vehiculo].filter(Boolean).join(' ')).join(', ')}</div>}
                     {v.servicio && <div><b>Servicio:</b> {v.servicio}</div>}
                     {(v.tecnico || v.coordinador) && <div><b>Instala:</b> {v.tecnico || '-'} · <b>Coordinó:</b> {v.coordinador || '-'}</div>}
-                    {v.observaciones && <div style={{ color: '#6b7280' }}>{v.observaciones}</div>}
+                    {v.observaciones && <div style={{ color: 'var(--muted)' }}>{v.observaciones}</div>}
                   </div>
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+                  <div className="acciones-visita">
                     {calendarConfigurado()
                       ? <button className="btn btn-primary" style={chip} disabled={subiendoGcal === v.id} onClick={() => aGoogle(v)}>
                           <CalendarPlus size={13} /> {subiendoGcal === v.id ? 'Agregando...' : v.enGoogle ? 'En Google ✓ (actualizar)' : 'Agregar a Google Calendar'}

@@ -286,9 +286,9 @@ const Materiales = ({
 
           {/* Alerta de stock bajo (2 o menos) para la empresa seleccionada */}
           {(() => { const al = alertasStock(emp, equiposNuevos, materiales); return al.length > 0 && (
-            <div style={{background:'#fef3c7',border:'1px solid #fcd34d',borderRadius:8,padding:'10px 14px',marginBottom:12,display:'flex',gap:10,alignItems:'flex-start'}}>
+            <div style={{background:'var(--warn-bg)',border:'1px solid transparent',borderRadius:8,padding:'10px 14px',marginBottom:12,display:'flex',gap:10,alignItems:'flex-start'}}>
               <AlertTriangle size={18} color="#d97706" style={{flexShrink:0,marginTop:2}}/>
-              <div style={{fontFamily:'Quantico',fontSize:'0.75em',color:'#92400e',textTransform:'uppercase'}}>
+              <div style={{fontFamily:'Quantico',fontSize:'0.75em',color:'var(--warn-fg)',textTransform:'uppercase'}}>
                 <b>Stock bajo en {emp}:</b> {al.map(a => `${a.tipo} (${a.cantidad})`).join(' · ')}
               </div>
             </div>
@@ -296,7 +296,7 @@ const Materiales = ({
 
           {/* Banner de error de base de datos */}
           {dbError && (
-            <div style={{background:'#fef2f2',border:'1px solid #fca5a5',borderRadius:8,padding:'10px 14px',marginBottom:12,display:'flex',gap:10,alignItems:'flex-start'}}>
+            <div style={{background:'var(--danger-bg)',border:'1px solid transparent',borderRadius:8,padding:'10px 14px',marginBottom:12,display:'flex',gap:10,alignItems:'flex-start'}}>
               <AlertTriangle size={18} color="#dc2626" style={{flexShrink:0,marginTop:2}}/>
               <div>
                 <p style={{fontFamily:'Changa',fontWeight:'bold',color:'#dc2626',fontSize:'0.75em',textTransform:'uppercase',margin:0}}>
@@ -330,7 +330,7 @@ const Materiales = ({
                   borderRadius:10, padding:'8px 6px', textAlign:'center', cursor:'pointer',
                   transition:'all 0.15s',
                 }}>
-                  <div style={{fontFamily:'Quantico',fontSize:'0.46em',textTransform:'uppercase',color:active?card.color:'#6b7280',marginBottom:4,lineHeight:1.2}}>{card.label}</div>
+                  <div style={{fontFamily:'Quantico',fontSize:'0.46em',textTransform:'uppercase',color:active?card.color:'var(--muted)',marginBottom:4,lineHeight:1.2}}>{card.label}</div>
                   <div style={{fontFamily:'Changa',fontSize:'1.3em',fontWeight:'bold',color:n>0?card.color:'#9ca3af'}}>{n}</div>
                 </div>
               );

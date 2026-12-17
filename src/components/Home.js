@@ -31,7 +31,8 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
         </div>
 
         <div className="logo-container">
-          <img src="/logo.svg" alt="Logo GPS Management" className="app-logo" />
+          <img src="/logo_solo.svg" alt="ServiTrak" className="app-logo" />
+          <div className="home-brand">SERVITRAK</div>
         </div>
 
         <h1 className="home-title">Sistema de Gestión GPS</h1>

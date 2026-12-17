@@ -80,13 +80,13 @@ const HistorialPatente = ({ setCurrentView, trabajos, equiposRetirados, equiposM
           )}
 
           {clave.length >= 3 && (
-            <div style={{ fontFamily: 'Quantico', fontSize: '0.7em', textTransform: 'uppercase', marginBottom: 10, color: '#6b7280' }}>
+            <div style={{ fontFamily: 'Quantico', fontSize: '0.7em', textTransform: 'uppercase', marginBottom: 10, color: 'var(--muted)' }}>
               {resultados.length} registro(s){patentes.length === 1 && ` · Patente ${patentes[0]}`}{gpsActual && ` · GPS actual: ${gpsActual}`}
             </div>
           )}
 
           {clave.length >= 3 && resultados.length === 0 && (
-            <p style={{ fontFamily: 'Quantico', fontSize: '0.8em', textAlign: 'center', color: '#6b7280' }}>Sin registros para "{q.toUpperCase()}"</p>
+            <p style={{ fontFamily: 'Quantico', fontSize: '0.8em', textAlign: 'center', color: 'var(--muted)' }}>Sin registros para "{q.toUpperCase()}"</p>
           )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -94,12 +94,12 @@ const HistorialPatente = ({ setCurrentView, trabajos, equiposRetirados, equiposM
               <div key={i} className="form-container" style={{ margin: 0, padding: '10px 14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontFamily: 'Changa', fontWeight: 'bold', fontSize: '0.85em', textTransform: 'uppercase' }}>
                   <span><Car size={14} style={{ verticalAlign: '-2px' }} /> {r.tipo}</span>
-                  <span style={{ color: '#6b7280' }}>{r.fecha ? formatFecha(r.fecha) : 'Sin fecha'} · {r.empresa}</span>
+                  <span style={{ color: 'var(--muted)' }}>{r.fecha ? formatFecha(r.fecha) : 'Sin fecha'} · {r.empresa}</span>
                 </div>
                 <div style={{ fontFamily: 'Quantico', fontSize: '0.75em', marginTop: 4 }}>
                   {r.cliente && <div><b>Cliente:</b> {r.cliente}</div>}
                   {r.patentes.length > 0 && <div><b>Patente:</b> {r.patentes.join(' → ')}</div>}
-                  {r.detalle && <div style={{ color: '#6b7280' }}>{r.detalle}</div>}
+                  {r.detalle && <div style={{ color: 'var(--muted)' }}>{r.detalle}</div>}
                 </div>
               </div>
             ))}
