@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Home, FileImage, Table2, DollarSign, ListChecks, ChevronDown, Calendar } from 'lucide-react';
+import PestanasPanel from './PestanasPanel';
+import { FileImage, Table2, DollarSign, ListChecks, ChevronDown, Calendar } from 'lucide-react';
 import { exportToVisualImage } from '../utils/visualExportUtils';
 import { preciosDe } from '../utils/pricing';
 import '../styles/Dashboard.css';
@@ -151,10 +152,8 @@ const Dashboard = ({ setCurrentView, trabajos, empresas, mesSeleccionado, setMes
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Dashboard</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary">
-              <Home size={20} /> Inicio
-            </button>
           </div>
+          <PestanasPanel actual="dashboard" setCurrentView={setCurrentView} />
 
           {!hayDatos ? (
             <p className="empty-state">Aún no hay trabajos registrados para mostrar en el dashboard</p>

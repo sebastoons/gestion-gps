@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Home, ClipboardPaste, ChevronLeft, ChevronRight, CalendarPlus, MapPin, Phone, Check, Edit2, Trash2, X } from 'lucide-react';
+import { ClipboardPaste, ChevronLeft, ChevronRight, CalendarPlus, MapPin, Phone, Check, Edit2, Trash2, X } from 'lucide-react';
 import { supabase, loadTable, syncTable, deleteFromTable, agregarOActualizarCliente } from '../lib/supabase';
 import { aplicarEvento } from '../lib/sync';
 import { leerCoordinacion, enlaceGoogleCalendar } from '../utils/coordinacion';
@@ -119,7 +119,6 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Agenda</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary"><Home size={20} /> Inicio</button>
           </div>
 
           {!modo && (

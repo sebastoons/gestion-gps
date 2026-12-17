@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Home } from 'lucide-react';
+import {  } from 'lucide-react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { deleteFromTable, syncTable, nextTrabajoId, nextEquipoId, agregarOActualizarCliente } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
@@ -659,9 +659,6 @@ const ValidacionWhatsapp = ({
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Validación WhatsApp</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary">
-              <Home size={20} /> Inicio
-            </button>
           </div>
 
           <div className="form-container" style={{ borderLeft: '4px solid #25D366' }}>

@@ -406,45 +406,6 @@
 }
 
 /* Estados y badges para equipos */
-.status-badge-equipos {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 7px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.status-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.status-dot.green {
-  background-color: #16a34a;
-  box-shadow: 0 0 8px rgba(22, 163, 74, 0.5);
-}
-
-.status-dot.orange {
-  background-color: #ea580c;
-  box-shadow: 0 0 8px rgba(234, 88, 12, 0.5);
-}
-
-.status-dot.red {
-  background-color: #dc2626;
-  box-shadow: 0 0 8px rgba(220, 38, 38, 0.5);
-}
-
-.status-text {
-  font-family: 'Quantico';
-  font-size: 0.7em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: #1f2937;
-}
 
 /* Modal de Confirmación Personalizado */
 .modal-overlay {
@@ -601,49 +562,6 @@
 }
 
 /* Tabs */
-.tab-container {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 1.5rem;
-  overflow-x: auto;
-  flex-direction: column;
-}
-
-.tab-button {
-  padding: 6px;
-  border-radius: 0.5rem;
-  font-weight: 500;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  background-color: #e5e7eb;
-  color: #1f2937;
-  white-space: nowrap;
-  font-family: 'Changa';
-  text-transform: uppercase;
-  font-size: 0.8em;
-}
-
-.tab-button:hover {
-  background-color: #d1d5db;
-}
-
-.tab-button.active {
-  color: white;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-}
-
-.tab-button.active.green {
-  background-color: #4ab672;
-}
-
-.tab-button.active.blue {
-  background-color: #507bda;
-}
-
-.tab-button.active.red {
-  background-color: #d25959;
-}
 
 /* Resumen/Totales */
 .summary-container {
@@ -1001,11 +919,6 @@
 .dark .summary-total-value    { color: #f1f5f9; }
 
 /* Tabs */
-.dark .tab-button             { background: #1e293b; color: #94a3b8; }
-.dark .tab-button:hover       { background: #334155; color: #e2e8f0; }
-.dark .tab-button.active.green { background: #166534; }
-.dark .tab-button.active.blue  { background: #1d4ed8; }
-.dark .tab-button.active.red   { background: #991b1b; }
 
 /* Search */
 .dark .search-input           { background: #0f172a; color: #e2e8f0; border-color: #334155; }
@@ -1017,8 +930,6 @@
 .dark .checkbox-text          { color: #fca5a5; }
 
 /* Status badges */
-.dark .status-badge-equipos   { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08); }
-.dark .status-text            { color: #e2e8f0; }
 
 /* Modal */
 .dark .modal-container        { background: #1a2744; box-shadow: 0 25px 60px rgba(0,0,0,0.6); }

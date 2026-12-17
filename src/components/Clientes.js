@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Plus, Edit2, Trash2, Home, Search } from 'lucide-react';
+import { Download, Plus, Edit2, Trash2, Search } from 'lucide-react';
 import { exportToCSV } from '../utils/exportUtils';
 import { deleteFromTable, nextClienteId } from '../lib/supabase';
 
@@ -169,9 +169,6 @@ const Clientes = ({
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Gestión de Clientes</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary">
-              <Home size={20} /> Inicio
-            </button>
           </div>
 
           <div className="filter-container">

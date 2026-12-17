@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Home, Search, Car } from 'lucide-react';
+import { Search, Car } from 'lucide-react';
 import { loadTable } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
 
@@ -62,7 +62,6 @@ const HistorialPatente = ({ setCurrentView, trabajos, equiposRetirados, equiposM
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Historial por Patente</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary"><Home size={20} /> Inicio</button>
           </div>
 
           <div style={{ position: 'relative', marginBottom: 14 }}>

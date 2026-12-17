@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Sun, Moon, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut, Car, CalendarDays, TrendingUp } from 'lucide-react';
+import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut, Car, CalendarDays } from 'lucide-react';
 import { FEATURES } from '../config/features';
 import '../styles/Home.css';
 
@@ -8,10 +8,6 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
     <div className="home-container">
       <div className="home-content">
         <div className="home-topbar">
-          <button className="home-toggle" onClick={() => setDarkMode(d => !d)}>
-            {darkMode ? <Sun size={13} /> : <Moon size={13} />}
-            {darkMode ? 'Modo claro' : 'Modo oscuro'}
-          </button>
           {admin && (
             <button className="home-toggle" onClick={onManageEmpresas} style={{ gap:5 }}>
               <Settings size={13} />
@@ -88,7 +84,7 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
               <LayoutDashboard size={24} color="#a855f7" />
             </div>
             <h2 className="card-title">Dashboard</h2>
-            <p className="card-description">Totales por empresa, mes y general</p>
+            <p className="card-description">Totales y ganancia real por mes</p>
           </button>
 
           <button onClick={() => setCurrentView('agenda')} className="home-card">
@@ -105,14 +101,6 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             </div>
             <h2 className="card-title">Historial Patente</h2>
             <p className="card-description">Todo lo hecho a un vehículo</p>
-          </button>
-
-          <button onClick={() => setCurrentView('ganancias')} className="home-card">
-            <div className="card-icon-wrap purple">
-              <TrendingUp size={24} color="#a855f7" />
-            </div>
-            <h2 className="card-title">Ganancia Real</h2>
-            <p className="card-description">Ingresos menos gastos por mes</p>
           </button>
 
           <button onClick={() => setCurrentView('clientes')} className="home-card">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Download, Plus, Home, Edit2, Trash2, AlertCircle, FileImage, ChevronDown, Lock, Unlock, CheckCircle } from 'lucide-react';
+import { Download, Plus, Edit2, Trash2, AlertCircle, FileImage, ChevronDown, Lock, Unlock, CheckCircle } from 'lucide-react';
 import { exportTrabajosToExcel } from '../utils/excelExport';
 import { exportToVisualImage } from '../utils/visualExportUtils';
 import { formatFecha } from '../utils/dateUtils';
@@ -289,9 +289,6 @@ const Trabajos = ({
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Trabajos del Mes</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary">
-              <Home size={20} /> Inicio
-            </button>
           </div>
 
           <div className="filter-container three-cols">
