@@ -12,8 +12,9 @@ import FotosTrabajo from './components/FotosTrabajo';
 import HistorialPatente from './components/HistorialPatente';
 import Agenda from './components/Agenda';
 import Ganancias from './components/Ganancias';
+import BarraNavegacion from './components/BarraNavegacion';
 import { totalAlertas } from './utils/stock';
-import { Sun, Moon, X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
+import { X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
 import { crearRegistro, aplicarEvento } from './lib/sync';
 import { supabase, loadTable as loadTableBase, loadTableEstricto, syncTable, deleteFromTable, exportBackup, importBackup, listarRespaldos, crearRespaldoAhora, descargarRespaldo } from './lib/supabase';
 import { preciosDe, calcularUF, formatUF } from './utils/pricing';
@@ -285,14 +286,31 @@ const App = ({ session }) => {
   const [actualizacionDisponible, setActualizacionDisponible] = useState(false);
   const versionActual = useRef(null);
   const [darkMode, setDarkMode] = useState(() => {
-    const s = localStorage.getItem('theme');
-    return s !== null ? s === 'dark' : true;
+    // 'tema_v2': con el diseño claro técnico la app parte en modo claro
+    const s = localStorage.getItem('tema_v2');
+    return s !== null ? s === 'dark' : false;
   });
 
   useEffect(() => {
     document.body.classList.toggle('dark', darkMode);
-    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+    localStorage.setItem('tema_v2', darkMode ? 'dark' : 'light');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', darkMode ? '#0b1220' : '#0f172a');
   }, [darkMode]);
+
+  // Botón "atrás" del celular: vuelve a Inicio en vez de cerrar la app
+  useEffect(() => {
+    const actual = window.history.state && window.history.state.view;
+    if (actual === currentView) return;
+    if (currentView === 'home' || (actual && actual !== 'home')) window.history.replaceState({ view: currentView }, '');
+    else window.history.pushState({ view: currentView }, '');
+  }, [currentView]);
+
+  useEffect(() => {
+    const alVolver = (e) => setCurrentView((e.state && e.state.view) || 'home');
+    window.addEventListener('popstate', alVolver);
+    return () => window.removeEventListener('popstate', alVolver);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('empresas', JSON.stringify(empresas));
@@ -579,13 +597,9 @@ const App = ({ session }) => {
 
       <BannerConexion onReintentar={reintentarSync} />
 
-      {currentView !== 'home' && (
-        <div style={{ position:'fixed', bottom:'10px', right:'15px', display:'flex', flexDirection:'column', gap:'8px', zIndex:1000 }}>
-          <button onClick={() => setDarkMode(d => !d)} className="btn btn-secondary" style={{ boxShadow:'0 4px 12px rgba(0,0,0,0.2)', justifyContent:'center' }} title="Cambiar tema">
-            {darkMode ? <Sun size={13} /> : <Moon size={13} />}
-            {darkMode ? 'Claro' : 'Oscuro'}
-          </button>
-        </div>
+      {currentView !== 'escaner' && (
+        <BarraNavegacion currentView={currentView} setCurrentView={setCurrentView}
+          darkMode={darkMode} setDarkMode={setDarkMode} />
       )}
 
       {admin && showEmpresasModal && (
