@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Home, Plus, Trash2, Camera, Download, Edit2, X, AlertTriangle, QrCode } from 'lucide-react';
+import { Plus, Trash2, Camera, Download, Edit2, X, AlertTriangle, QrCode } from 'lucide-react';
 import { deleteFromTable, nextEquipoId } from '../lib/supabase';
 import { exportToCSV } from '../utils/exportUtils';
 import { formatFecha } from '../utils/dateUtils';
@@ -279,9 +279,6 @@ const Materiales = ({
               <img src="/logo_solo.svg" alt="Logo" className="page-logo"/>
               <h2 className="page-title">Inventario GPS</h2>
             </div>
-            <button onClick={()=>setCurrentView('home')} className="btn btn-secondary">
-              <Home size={20}/> Inicio
-            </button>
           </div>
 
           {/* Alerta de stock bajo (2 o menos) para la empresa seleccionada */}

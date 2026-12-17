@@ -1,17 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Home as HomeIcon, RefreshCw, Check, AlertCircle } from 'lucide-react';
-import { Html5Qrcode, Html5QrcodeSupportedFormats } from 'html5-qrcode';
+import { iniciarLector } from '../lib/camara';
 import { nextEquipoId } from '../lib/supabase';
 
-const FORMATS = [
-  Html5QrcodeSupportedFormats.QR_CODE,
-  Html5QrcodeSupportedFormats.CODE_128,
-  Html5QrcodeSupportedFormats.CODE_39,
-  Html5QrcodeSupportedFormats.CODE_93,
-  Html5QrcodeSupportedFormats.EAN_13,
-  Html5QrcodeSupportedFormats.DATA_MATRIX,
-  Html5QrcodeSupportedFormats.ITF,
-];
 
 const TIPO_COLOR = {
   Nuevo:    { border: '#16a34a', bg: '#dcfce7', text: '#166534' },
@@ -51,36 +42,22 @@ const EscanerGPS = ({
     let cancelled = false;
     let qr = null;
 
-    const tryStart = async (constraints) => {
-      qr = new Html5Qrcode(id, { formatsToSupport: FORMATS, verbose: false });
-      qrRef.current = qr;
-      await qr.start(
-        constraints,
-        { fps: 12, qrbox: { width: 240, height: 80 } },
-        (text) => {
-          if (cancelled) return;
-          qr.stop().then(() => {
-            qrRef.current = null;
-            setForm(f => ({ ...f, imei: text.trim() }));
-            setPhase('confirm');
-          }).catch(() => {
-            setForm(f => ({ ...f, imei: text.trim() }));
-            setPhase('confirm');
-          });
-        },
-        () => {}
-      );
+    const alLeer = (text) => {
+      if (cancelled || !qr) return;
+      qr.stop().catch(() => {}).finally(() => {
+        qrRef.current = null;
+        setForm(f => ({ ...f, imei: text.trim() }));
+        setPhase('confirm');
+      });
     };
 
     (async () => {
       try {
-        await tryStart({ facingMode: { exact: 'environment' } });
+        qr = await iniciarLector(id, { fps: 12, qrbox: { width: 240, height: 80 } }, alLeer);
+        if (cancelled) { qr.stop().catch(() => {}); return; }
+        qrRef.current = qr;
       } catch {
-        try {
-          await tryStart({ facingMode: 'environment' });
-        } catch {
-          if (!cancelled) setCamError('Sin acceso a cámara. Usa ingreso manual.');
-        }
+        if (!cancelled) setCamError('Sin acceso a cámara. Usa ingreso manual.');
       }
     })();
 

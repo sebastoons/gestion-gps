@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Home, Plus, Trash2, Search, Camera, X, Eye, Image as ImageIcon } from 'lucide-react';
+import { Plus, Trash2, Search, Camera, X, Eye, Image as ImageIcon } from 'lucide-react';
 import { deleteFromTable, nextFotoTrabajoId, subirFotoTrabajo, eliminarFotoTrabajo, MAX_FOTO_BYTES } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
 import '../styles/FotosTrabajo.css';
@@ -225,9 +225,6 @@ const FotosTrabajo = ({ setCurrentView, registros, setRegistros, empresas, empre
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Registro Fotográfico</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary">
-              <Home size={20} /> Inicio
-            </button>
           </div>
 
           {pendientes && pendientes.length > 0 && (

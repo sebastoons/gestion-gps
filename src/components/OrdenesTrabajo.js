@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Plus, Download, Search, ChevronLeft, X, Trash2, Check, Home as HomeIcon, ChevronDown, ChevronUp, FileImage, Eye, Send, Mail, Link2, Copy } from 'lucide-react';
+import { Plus, Download, Search, ChevronLeft, X, Trash2, Check, ChevronDown, ChevronUp, FileImage, Eye, Send, Mail, Link2, Copy } from 'lucide-react';
 import { aplicarEvento } from '../lib/sync';
 import { supabase, loadTable, syncTable, deleteFromTable, nextOtNumero, agregarOActualizarCliente, subirPdfOT } from '../lib/supabase';
 import { formatFecha } from '../utils/dateUtils';
@@ -602,7 +602,6 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
         <div className="page-card">
           <div className="page-header">
             <div className="page-header-left">
-              <button className="btn btn-secondary" onClick={()=>setCurrentView('home')}><ChevronLeft size={14}/> Inicio</button>
               <img src="/logo.svg" alt="Logo" className="page-logo"/>
             </div>
             <h1 className="page-title">Órdenes de Trabajo</h1>
@@ -998,7 +997,6 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
             {sessionOTs[0]&&<BotonesEnvio elementId="ot-preview-wrap" enviando={enviando} setEnviando={setEnviando}
               datos={{numero:sessionOTs.map(o=>o.numero).join(', '),empresa:sessionEmpresa,nombreCliente:sessionOTs[0].nombreCliente,telefono:clienteData.telefono,correo:clienteData.correo}}/>}
             <button className="btn btn-success" onClick={()=>setStep('list')}><Check size={14}/> Historial</button>
-            <button className="btn btn-secondary" onClick={()=>setCurrentView('home')}><HomeIcon size={14}/> Inicio</button>
           </div>
 
           {/* Preview — naturally responsive */}

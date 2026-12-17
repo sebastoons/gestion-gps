@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Home, Plus, Trash2, X, Check } from 'lucide-react';
+import PestanasPanel from './PestanasPanel';
+import { Plus, Trash2, X, Check } from 'lucide-react';
 import { supabase, loadTable, syncTable, deleteFromTable } from '../lib/supabase';
 import { aplicarEvento } from '../lib/sync';
 import { preciosDe } from '../utils/pricing';
@@ -84,8 +85,8 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="page-title">Ganancia Real</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn btn-secondary"><Home size={20} /> Inicio</button>
           </div>
+          <PestanasPanel actual="ganancias" setCurrentView={setCurrentView} />
 
           <div style={{ display: 'flex', gap: 8, alignItems: 'end', marginBottom: 12, flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: 160 }}>

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Home, Edit2, Save, X, FileText, Camera } from 'lucide-react';
+import { Edit2, Save, X, FileText, Camera } from 'lucide-react';
 import { SERVICIOS, ACCESORIOS, preciosDe } from '../utils/pricing';
 import '../styles/ValoresTrabajos.css';
 import { cargarHtml2canvas, cargarJsPDF } from '../utils/pdfLibs';
@@ -166,9 +166,6 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
               <img src="/logo_solo.svg" alt="Logo" className="page-logo" />
               <h2 className="valores-title">Valores Trabajos</h2>
             </div>
-            <button onClick={() => setCurrentView('home')} className="btn-valores btn-secondary">
-              <Home size={12} />Inicio
-            </button>
           </div>
 
           <div className="filter-container" style={{ marginBottom:'1rem' }}>
