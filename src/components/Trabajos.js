@@ -352,8 +352,8 @@ const Trabajos = ({
           <div style={{
             display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, flexWrap:'wrap',
             padding:'10px 14px', marginBottom:12, borderRadius:8, fontFamily:'Quantico', fontSize:'0.75em', fontWeight:'bold', textTransform:'uppercase',
-            background: cierre?.estado === 'pagado' ? '#dcfce7' : cierre ? '#fef3c7' : '#f3f4f6',
-            color: cierre?.estado === 'pagado' ? '#166534' : cierre ? '#92400e' : '#4b5563',
+            background: cierre?.estado === 'pagado' ? 'var(--ok-bg)' : cierre ? 'var(--warn-bg)' : 'var(--surface-2)',
+            color: cierre?.estado === 'pagado' ? 'var(--ok-fg)' : cierre ? 'var(--warn-fg)' : 'var(--muted)',
           }}>
             <span style={{ display:'flex', alignItems:'center', gap:6 }}>
               {cierre ? <Lock size={15}/> : <Unlock size={15}/>}
@@ -678,12 +678,12 @@ const Trabajos = ({
               <h2 style={{ fontFamily: 'Russo One', fontSize: '1.5em', color: '#1f2937', marginBottom: '10px' }}>
                 TRABAJOS DEL MES
               </h2>
-              <div style={{ fontFamily: 'Changa', fontSize: '1.1em', color: '#4b5563' }}>
+              <div style={{ fontFamily: 'Changa', fontSize: '1.1em', color: 'var(--muted)' }}>
                 {empresaSeleccionada} - {mesSeleccionado}
               </div>
             </div>
 
-            <div style={{ marginBottom: '1rem', fontSize: '0.55em', color: '#6b7280', fontFamily: 'Quantico', textTransform: 'uppercase' }}>
+            <div style={{ marginBottom: '1rem', fontSize: '0.55em', color: 'var(--muted)', fontFamily: 'Quantico', textTransform: 'uppercase' }}>
               Mostrando {trabajosFiltrados.length} trabajos
             </div>
 

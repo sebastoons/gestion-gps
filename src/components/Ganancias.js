@@ -69,7 +69,7 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
 
   const kpi = (label, valor, color) => (
     <div className="form-container" style={{ margin: 0, padding: '10px 12px', textAlign: 'center' }}>
-      <div style={{ fontFamily: 'Quantico', fontSize: '0.65em', textTransform: 'uppercase', color: '#6b7280' }}>{label}</div>
+      <div style={{ fontFamily: 'Quantico', fontSize: '0.65em', textTransform: 'uppercase', color: 'var(--muted)' }}>{label}</div>
       <div style={{ fontFamily: 'Russo One', fontSize: '1.15em', color }}>{valor}</div>
     </div>
   );
@@ -124,7 +124,7 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
             {kpi('Ganancia real', pesos(ganancia), ganancia >= 0 ? '#16a34a' : '#dc2626')}
             {kpi('Margen', `${margen}%`, ganancia >= 0 ? '#16a34a' : '#dc2626')}
           </div>
-          <p style={{ fontFamily: 'Quantico', fontSize: '0.6em', color: '#6b7280', textTransform: 'uppercase', margin: '0 0 12px' }}>
+          <p style={{ fontFamily: 'Quantico', fontSize: '0.6em', color: 'var(--muted)', textTransform: 'uppercase', margin: '0 0 12px' }}>
             Ingresos netos = valor de los trabajos + km (sin IVA ni retención), igual que el subtotal del Dashboard.
           </p>
 
