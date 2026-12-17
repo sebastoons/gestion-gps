@@ -29,7 +29,7 @@
   --radius: 4px;
   --radius-sm: 4px;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
-  --tap: 40px;
+  --tap: 34px;
 }
 
 body.dark {
@@ -79,12 +79,12 @@ body .page-title {
   color: var(--text) !important; margin: 0 !important;
   background: none !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important;
 }
-body .page-header .btn { flex-shrink: 0; min-height: 38px; padding: 6px 12px; }
+body .page-header .btn { flex-shrink: 0; min-height: 32px; padding: 4px 10px; }
 
 /* ── Botones ─────────────────────────────────────────────────────────── */
 body .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: var(--tap); padding: 8px 14px; border-radius: 6px;
+  min-height: var(--tap); padding: 5px 10px; border-radius: 6px;
 
   border: 1px solid transparent; box-shadow: none; transition: transform .08s ease, filter .15s ease, background .15s ease;
   text-decoration: none; cursor: pointer;
@@ -108,7 +108,7 @@ body .form-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: 
 @media (max-width: 480px) { body .form-actions .btn { flex: 1 1 140px; } }
 
 body .action-btn {
-  min-width: 36px; min-height: 36px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; min-height: 30px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
   background: var(--surface-2) !important; border: 1px solid var(--border) !important; color: var(--text) !important;
 }
 body .action-btn.delete { color: var(--danger) !important; }
@@ -135,7 +135,7 @@ body .filter-label {
 }
 /* 16px evita que el iPhone haga zoom al tocar un campo */
 body .form-input, body .form-select, body textarea.form-input {
-  width: 100%; min-height: var(--tap); padding: 10px 12px;
+  width: 100%; min-height: var(--tap); padding: 6px 10px;
   color: var(--text) !important; background: var(--surface-2) !important;
   border: 1px solid var(--border) !important; border-radius: var(--radius-sm) !important; box-shadow: none !important;
 }
@@ -167,7 +167,7 @@ body .home-topbar {
 }
 body .home-topbar::-webkit-scrollbar { display: none; }
 body .home-toggle {
-  flex-shrink: 0; white-space: nowrap; min-height: 36px; padding: 6px 12px; border-radius: 6px;
+  flex-shrink: 0; white-space: nowrap; min-height: 32px; padding: 4px 10px; border-radius: 6px;
   background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important;
 
 }
@@ -225,7 +225,7 @@ body .data-table th, body .data-table td { padding: 10px 12px !important; border
 /* Agenda: flechas del calendario compactas y acciones de la visita en grilla */
 body .cal-nav { width: 40px !important; min-width: 40px; flex: 0 0 40px !important; padding: 0 !important; }
 body .acciones-visita { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
-body .acciones-visita .btn { width: 100%; min-height: 38px; padding: 6px 8px !important; white-space: nowrap; }
+body .acciones-visita .btn { width: 100%; min-height: 32px; padding: 6px 8px !important; white-space: nowrap; }
 body .acciones-visita .btn:first-child { grid-column: 1 / -1; }
 /* Enlaces legibles en ambos temas (dirección, teléfono, WhatsApp) */
 body a:not(.btn):not(.otd *) { color: var(--primary); text-underline-offset: 2px; }
@@ -255,7 +255,7 @@ body .barra-nav {
 }
 body .barra-nav-item {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 50px; background: none; border: none; border-radius: 4px; cursor: pointer;
+  min-height: 44px; background: none; border: none; border-radius: 4px; cursor: pointer;
   color: #94a3b8; font-size: 0.62em; text-transform: uppercase; font-weight: 700;
 }
 body .barra-nav-item.activo { color: #2dd4bf; background: rgba(45, 212, 191, 0.12); }
