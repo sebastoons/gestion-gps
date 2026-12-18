@@ -12,9 +12,13 @@ export const ultimoDiaMes = (mesLabel) => {
 
 // ufs: [{fecha:'YYYY-MM-DD', valor}] ordenadas por fecha descendente.
 // Devuelve {valor, fecha, definitivo} o null si aún no hay datos.
+// La UF oficial rige desde este mes: los meses anteriores conservan el valor
+// con que ya se calcularon (no se tocan meses ya cobrados).
+export const UF_OFICIAL_DESDE = '2026-12-01';
+
 export const ufDelMes = (ufs, mesLabel) => {
   const fin = ultimoDiaMes(mesLabel);
-  if (!fin || !ufs?.length) return null;
+  if (!fin || fin < UF_OFICIAL_DESDE || !ufs?.length) return null;
   const exacta = ufs.find(u => u.fecha === fin);
   if (exacta) return { valor: +exacta.valor, fecha: fin, definitivo: true };
   // Aún no se publica la del último día: se usa la más reciente anterior (provisional)
