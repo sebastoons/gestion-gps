@@ -5,9 +5,10 @@ import { exportToVisualImage } from '../utils/visualExportUtils';
 import { formatFecha } from '../utils/dateUtils';
 import { deleteFromTable, syncTable, nextTrabajoId, agregarOActualizarCliente } from '../lib/supabase';
 import { ACCESORIOS, preciosDe, calcularUF, formatUF } from '../utils/pricing';
+import { ufDelMes, fmtUF, fmtFecha } from '../utils/uf';
 import { cierreDe } from '../utils/cierres';
 
-const Trabajos = ({
+const Trabajos = ({ ufs = [],
   setCurrentView,
   trabajos,
   setTrabajos,
@@ -36,7 +37,8 @@ const Trabajos = ({
   // Precios de ESTA empresa (valor UF, valor km, servicios, accesorios) —
   // cada empresa tiene los suyos, editables desde "Valor de Trabajos".
   const precios = preciosDe(empresaSeleccionada, preciosEmpresas);
-  const valorUFMes = precios.valorUF;
+  const ufOficial = ufDelMes(ufs, mesSeleccionado);
+  const valorUFMes = ufOficial?.valor || precios.valorUF;
   const setValorUFMes = (valor) => setPreciosEmpresas(prev => ({
     ...prev,
     [empresaSeleccionada]: { ...preciosDe(empresaSeleccionada, prev), valorUF: valor },
@@ -66,7 +68,7 @@ const Trabajos = ({
 
   useEffect(() => {
     const totalUF = calcularUF(formData.servicio, formData.accesorios, precios);
-    const totalPesos = Math.round(totalUF * precios.valorUF);
+    const totalPesos = Math.round(totalUF * valorUFMes);
     const valorUFFormateado = formatUF(totalUF);
 
     setFormData(prev => ({
@@ -77,7 +79,7 @@ const Trabajos = ({
     // "precios" se recalcula cada render (nuevo objeto), así que se depende
     // de empresaSeleccionada/preciosEmpresas — lo que realmente cambia.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formData.servicio, formData.accesorios, empresaSeleccionada, preciosEmpresas]);
+  }, [formData.servicio, formData.accesorios, empresaSeleccionada, preciosEmpresas, valorUFMes]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -331,18 +333,18 @@ const Trabajos = ({
                   color: '#16a34a',
                   fontWeight: 'bold'
                 }}>
-                  ⟳ Auto-actualiza tabla
+                  {ufOficial ? '● UF oficial · igual para todos' : '⟳ Auto-actualiza tabla'}
                 </span>
               </label>
-              <input
-                type="number"
-                value={valorUFMes}
-                onChange={(e) => setValorUFMes(Number(e.target.value) || 0)}
-                className="form-input"
-                placeholder="Ej: 40000"
-                min="0"
-                step="1"
-              />
+              {ufOficial ? (
+                <div className="form-input uf-oficial" title="UF oficial del Banco Central, igual para toda la app">
+                  <b>{fmtUF(ufOficial.valor)}</b>
+                  <span>{ufOficial.definitivo ? `UF al ${fmtFecha(ufOficial.fecha)} · cierre de mes` : `Provisional (${fmtFecha(ufOficial.fecha)}) · se ajusta al último día del mes`}</span>
+                </div>
+              ) : (
+                <input type="number" value={valorUFMes} onChange={(e) => setValorUFMes(Number(e.target.value) || 0)}
+                  className="form-input" placeholder="Ej: 40000" min="0" step="1" />
+              )}
             </div>
           </div>
 

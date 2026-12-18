@@ -174,3 +174,10 @@ export const enlaceGoogleCalendar = (v) => {
   const p = new URLSearchParams({ action: 'TEMPLATE', text: titulo, dates: fechas, details: detalle, location: lugar, ctz: 'America/Santiago' });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 };
+
+// Empresa probable de una coordinación: con compañía (financiera) es Mavi;
+// si no, la empresa cuyo nombre aparece en el texto (ej. UGPS).
+export const empresaDeCoordinacion = (texto, r, empresas = []) =>
+  empresas.find(e => r?.compania && /mavi/i.test(e))
+  || empresas.find(e => (texto || '').toUpperCase().includes(e.toUpperCase().split(' ')[0]))
+  || null;
