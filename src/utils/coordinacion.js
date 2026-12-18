@@ -152,8 +152,12 @@ const horaFin = (hora) => { const [hh, mm] = hora.split(':').map(Number); return
 export const eventoGoogle = (v) => {
   const { titulo, lugar, detalle } = textoEvento(v);
   const tz = 'America/Santiago';
-  const cuando = v.hora
-    ? { start: { dateTime: `${v.fecha}T${v.hora}:00`, timeZone: tz }, end: { dateTime: `${v.fecha}T${horaFin(v.hora)}:00`, timeZone: tz } }
+  // Hora válida HH:MM (si no, el evento queda de día completo). Se envía con
+  // PUT, que reemplaza el evento: al editar no se mezclan "date" y "dateTime".
+  const m = /^(\d{1,2}):(\d{2})/.exec(v.hora || '');
+  const hora = m ? `${m[1].padStart(2, '0')}:${m[2]}` : '';
+  const cuando = hora
+    ? { start: { dateTime: `${v.fecha}T${hora}:00`, timeZone: tz }, end: { dateTime: `${v.fecha}T${horaFin(hora)}:00`, timeZone: tz } }
     : { start: { date: v.fecha }, end: { date: diaSiguiente(v.fecha) } };
   return { summary: titulo, location: lugar, description: detalle, ...cuando,
     reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] } };
