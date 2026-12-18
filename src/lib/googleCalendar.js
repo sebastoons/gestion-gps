@@ -52,7 +52,10 @@ const obtenerToken = () => {
   if (!cliente) return Promise.reject(new Error('Google no está listo, intenta de nuevo en unos segundos.'));
   return new Promise((resolve, reject) => {
     pendiente = { resolve, reject };
-    cliente.requestAccessToken({ prompt: '' });
+    // Si antes faltó la casilla del calendario, se vuelve a mostrar la pantalla de permisos completa
+    const pedirTodo = localStorage.getItem(CLAVE + '_consent') === '1';
+    localStorage.removeItem(CLAVE + '_consent');
+    cliente.requestAccessToken({ prompt: pedirTodo ? 'consent' : '' });
   });
 };
 
@@ -66,6 +69,17 @@ export const guardarEnGoogle = async (visita) => {
   // Si el evento se borró en Google (404/410), se crea uno nuevo.
   if (!r || r.status === 404 || r.status === 410) r = await llamar(API, 'POST');
   if (r.status === 401) { localStorage.removeItem(CLAVE); throw new Error('El permiso de Google venció. Toca de nuevo el botón.'); }
-  if (!r.ok) throw new Error(`Google respondió ${r.status}`);
+  if (!r.ok) {
+    let motivo = '', texto = '';
+    try { const e = (await r.json()).error || {}; texto = e.message || ''; motivo = JSON.stringify(e); } catch (_) {}
+    if (r.status === 403 && /SCOPE_INSUFFICIENT|insufficient/i.test(motivo)) {
+      localStorage.removeItem(CLAVE); localStorage.setItem(CLAVE + '_consent', '1');
+      throw new Error('No se dio permiso al calendario. Toca de nuevo el botón y, en la pantalla de Google, MARCA la casilla "Ver, editar... eventos" antes de Continuar.');
+    }
+    if (r.status === 403 && /SERVICE_DISABLED|accessNotConfigured|has not been used|disabled/i.test(motivo)) {
+      throw new Error('Falta habilitar "Google Calendar API" en console.cloud.google.com (proyecto ServiTrak → APIs y servicios → Biblioteca). Habilítala, espera 5 minutos y prueba de nuevo.');
+    }
+    throw new Error(`Google respondió ${r.status}${texto ? ': ' + texto : ''}`);
+  }
   return (await r.json()).id;
 };
