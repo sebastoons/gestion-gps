@@ -1,6 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 
-export const supabase = createClient(
+import { clienteDemo } from '../demo/clienteDemo';
+
+// Modo demo (REACT_APP_DEMO=true al compilar): datos de ejemplo en el
+// navegador, sin conexión a la base real.
+export const DEMO = process.env.REACT_APP_DEMO === 'true';
+
+export const supabase = DEMO ? clienteDemo : createClient(
   'https://nqrlapfucxanwkegdyac.supabase.co',
   'sb_publishable_NekdeBITxpK5_jmQPEmsQA_ujT4f8_H'
 );

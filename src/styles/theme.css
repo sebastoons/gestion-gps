@@ -286,3 +286,8 @@ body .aviso-copiado { display: flex; align-items: center; gap: 8px; flex-wrap: w
 body .aviso-copiado .txt { flex: 1 1 180px; min-width: 0; color: var(--text); font-size: 0.8em; }
 body .aviso-copiado .txt small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body .aviso-copiado .btn { min-height: 32px; }
+
+/* Modo demo */
+body .demo-banner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 10px;
+  background: #f59e0b; color: #1f2937; font-family: 'Quantico', sans-serif; font-size: 0.7em; font-weight: 700; text-transform: uppercase; }
+body .demo-banner button { border: 1px solid #1f2937; background: transparent; color: #1f2937; border-radius: 4px; padding: 2px 8px; font: inherit; cursor: pointer; }

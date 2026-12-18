@@ -16,7 +16,8 @@ import BarraNavegacion from './components/BarraNavegacion';
 import { totalAlertas } from './utils/stock';
 import { X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
 import { crearRegistro, aplicarEvento } from './lib/sync';
-import { supabase, loadTable as loadTableBase, loadTableEstricto, syncTable, deleteFromTable, exportBackup, importBackup, listarRespaldos, crearRespaldoAhora, descargarRespaldo } from './lib/supabase';
+import { reiniciarDemo } from './demo/clienteDemo';
+import { DEMO, supabase, loadTable as loadTableBase, loadTableEstricto, syncTable, deleteFromTable, exportBackup, importBackup, listarRespaldos, crearRespaldoAhora, descargarRespaldo } from './lib/supabase';
 import { preciosDe, calcularUF, formatUF } from './utils/pricing';
 import { esAdmin, nombreDe, cerrarSesion } from './lib/auth';
 import { FEATURES } from './config/features';
@@ -598,6 +599,13 @@ const App = ({ session }) => {
             style={{ fontSize:'1em', padding:'4px 12px', background:'#fff', color:'#3b82f6', borderColor:'#fff' }}>
             Recargar ahora
           </button>
+        </div>
+      )}
+
+      {DEMO && (
+        <div className="demo-banner">
+          <span>MODO DEMO · datos de ejemplo</span>
+          <button onClick={reiniciarDemo}>Reiniciar</button>
         </div>
       )}
 
