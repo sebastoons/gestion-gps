@@ -65,7 +65,8 @@ export const guardarEnGoogle = async (visita) => {
   const llamar = (url, method) => fetch(url, {
     method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(eventoGoogle(visita)),
   });
-  let r = visita.googleEventId ? await llamar(`${API}/${visita.googleEventId}`, 'PATCH') : null;
+  // PUT reemplaza el evento completo: así los cambios de fecha/hora quedan limpios
+  let r = visita.googleEventId ? await llamar(`${API}/${visita.googleEventId}`, 'PUT') : null;
   // Si el evento se borró en Google (404/410), se crea uno nuevo.
   if (!r || r.status === 404 || r.status === 410) r = await llamar(API, 'POST');
   if (r.status === 401) { localStorage.removeItem(CLAVE); throw new Error('El permiso de Google venció. Toca de nuevo el botón.'); }
