@@ -1,10 +1,11 @@
 import React, { useState, useRef } from 'react';
 import { Edit2, Save, X, FileText, Camera } from 'lucide-react';
 import { SERVICIOS, ACCESORIOS, preciosDe } from '../utils/pricing';
+import { ufDelMes, fmtUF } from '../utils/uf';
 import '../styles/ValoresTrabajos.css';
 import { cargarHtml2canvas, cargarJsPDF } from '../utils/pdfLibs';
 
-const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmpresaSeleccionada, preciosEmpresas, setPreciosEmpresas }) => {
+const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmpresaSeleccionada, preciosEmpresas, setPreciosEmpresas, ufs = [] }) => {
   const [isEditing, setIsEditing] = useState(false);
   const exportRef = useRef(null);
 
@@ -57,7 +58,11 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
   // cada servicio y accesorio) — cada empresa tiene los suyos, antes eran un
   // solo valor compartido por toda la app.
   const precios = preciosDe(empresaSeleccionada, preciosEmpresas);
-  const displayPrecios = isEditing ? editedPrecios : precios;
+  // UF oficial del mes en curso (se cobra con la del último día del mes)
+  const mesActual = (() => { const d = new Date(); return `${['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][d.getMonth()]} ${d.getFullYear()}`; })();
+  const ufOficial = ufDelMes(ufs, mesActual);
+  const base = isEditing ? editedPrecios : precios;
+  const displayPrecios = ufOficial ? { ...base, valorUF: ufOficial.valor } : base;
 
   const startEdit = () => {
     setEditedInfo({...infoAdicional});
@@ -209,6 +214,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
 
           {isEditing && (
             <div style={{ display:'flex', gap:12, flexWrap:'wrap', marginTop:'1rem' }}>
+              {!ufOficial && (
               <div className="valores-uf-input">
                 <label className="valores-label">Valor UF Actual ($)</label>
                 <input
@@ -218,6 +224,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
                   className="valores-input"
                 />
               </div>
+              )}
               <div className="valores-uf-input">
                 <label className="valores-label">Valor por KM recorrido ($)</label>
                 <input
@@ -394,7 +401,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
           </div>
 
           <div className="valores-footer">
-            <p>Empresa: {empresaSeleccionada} · Valor UF considerado: ${displayPrecios.valorUF.toLocaleString()}</p>
+            <p>Empresa: {empresaSeleccionada} · Valor UF considerado: {ufOficial ? `${fmtUF(ufOficial.valor)} (oficial${ufOficial.definitivo ? ', cierre de mes' : ', provisional'})` : `$${displayPrecios.valorUF.toLocaleString()}`}</p>
             <p>Documento generado el {new Date().toLocaleDateString('es-CL')}</p>
             <p className="valores-footer-italic">Precios sujetos a cambios según variación de la UF</p>
           </div>

@@ -21,6 +21,8 @@ import { preciosDe, calcularUF, formatUF } from './utils/pricing';
 import { esAdmin, nombreDe, cerrarSesion } from './lib/auth';
 import { FEATURES } from './config/features';
 import { claveCierre } from './utils/cierres';
+import { cargarUF } from './lib/uf';
+import { ufDelMes } from './utils/uf';
 import './styles/Common.css';
 import './styles/theme.css';
 
@@ -282,6 +284,9 @@ const App = ({ session }) => {
   // más a la cola, nunca se pisan — así se pueden validar varios vehículos
   // seguidos y resolver cada ticket por separado más tarde.
   const [otQueue, setOtQueue] = useState([]);
+  // UF oficial compartida (cada mes se cobra con la UF de su último día)
+  const [ufs, setUfs] = useState([]);
+  useEffect(() => { cargarUF().then(setUfs); }, []);
   const [fotosPendientes, setFotosPendientes] = useState([]);
   const [actualizacionDisponible, setActualizacionDisponible] = useState(false);
   const versionActual = useRef(null);
@@ -444,7 +449,8 @@ const App = ({ session }) => {
       const precios = preciosDe(t.empresa, preciosEmpresas);
       const nuevoUF = calcularUF(t.servicio, t.accesorios || [], precios);
       const nuevoUFStr = formatUF(nuevoUF);
-      const nuevoPesos = Math.round(nuevoUF * precios.valorUF).toString();
+      const valorUF = ufDelMes(ufs, t.mes)?.valor || precios.valorUF;
+      const nuevoPesos = Math.round(nuevoUF * valorUF).toString();
       if (nuevoUFStr !== t.valorUF || nuevoPesos !== t.valorPesos) {
         hubo = true;
         return { ...t, valorUF: nuevoUFStr, valorPesos: nuevoPesos };
@@ -453,7 +459,7 @@ const App = ({ session }) => {
     });
     if (hubo) setTrabajos(actualizados);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [preciosEmpresas, loaded]);
+  }, [preciosEmpresas, loaded, ufs]);
 
   useEffect(() => {
     if (!loaded) return;
@@ -624,13 +630,13 @@ const App = ({ session }) => {
           equiposRetirados={equiposRetirados} setEquiposRetirados={setEquiposRetirados}
           clientes={clientes} setClientes={setClientes}
           preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked}
-          cierres={cierres} guardarCierre={guardarCierre} admin={admin} />
+          cierres={cierres} guardarCierre={guardarCierre} admin={admin} ufs={ufs} />
       )}
 
       {currentView === 'valores' && (
         <ValoresTrabajos setCurrentView={setCurrentView} empresas={empresas}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
-          preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked} />
+          preciosEmpresas={preciosEmpresas} setPreciosEmpresas={setPreciosEmpresasTracked} ufs={ufs} />
       )}
 
       {currentView === 'clientes' && (
@@ -690,7 +696,7 @@ const App = ({ session }) => {
           mesSeleccionado={mesSeleccionado} setMesSeleccionado={setMesSeleccionado} setOtQueue={setOtQueue}
           empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
           setFotosPendientes={FEATURES.registroFotografico ? setFotosPendientes : undefined}
-          cierres={cierres}
+          cierres={cierres} ufs={ufs}
           preciosEmpresas={preciosEmpresas} />
       )}
 

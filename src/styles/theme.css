@@ -274,3 +274,15 @@ body .pestanas-panel button {
   background: transparent; color: var(--muted); font-family: 'Quantico', sans-serif; font-size: 0.7em; font-weight: 700; text-transform: uppercase;
 }
 body .pestanas-panel button.activa { background: var(--primary); color: #fff; }
+
+/* UF oficial (solo lectura) */
+body .uf-oficial { display: flex; flex-direction: column; justify-content: center; gap: 2px; background: var(--primary-soft) !important; border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important; }
+body .uf-oficial b { color: var(--text); }
+body .uf-oficial span { color: var(--muted); font-size: 0.8em; }
+
+/* Aviso: coordinación copiada detectada */
+body .aviso-copiado { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 12px;
+  background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border)); border-radius: var(--radius); }
+body .aviso-copiado .txt { flex: 1 1 180px; min-width: 0; color: var(--text); font-size: 0.8em; }
+body .aviso-copiado .txt small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .aviso-copiado .btn { min-height: 32px; }

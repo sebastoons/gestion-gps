@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ClipboardPaste, ChevronLeft, ChevronRight, CalendarPlus, MapPin, Phone, Check, Edit2, Trash2, X } from 'lucide-react';
 import { supabase, loadTable, syncTable, deleteFromTable, agregarOActualizarCliente } from '../lib/supabase';
 import { aplicarEvento } from '../lib/sync';
-import { leerCoordinacion, enlaceGoogleCalendar } from '../utils/coordinacion';
+import { leerCoordinacion, enlaceGoogleCalendar, empresaDeCoordinacion } from '../utils/coordinacion';
+import AvisoCopiado from './AvisoCopiado';
 import { calendarConfigurado, prepararGoogle, guardarEnGoogle } from '../lib/googleCalendar';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -54,8 +55,8 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
     return () => supabase.removeChannel(ch);
   }, []);
 
-  const leer = () => {
-    const r = leerCoordinacion(texto);
+  const leer = (t = texto) => {
+    const r = leerCoordinacion(t);
     setForm({ ...VACIO, ...r, vehiculosTexto: aTexto(r.vehiculos) });
     setEditId(null);
     setModo('form');
@@ -121,6 +122,8 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
             </div>
           </div>
 
+          {!modo && <AvisoCopiado etiqueta="Crear visita" onUsar={(t) => { setEmpresa(empresaDeCoordinacion(t, leerCoordinacion(t), empresas) || empresaSeleccionada); setTexto(t); leer(t); }} />}
+
           {!modo && (
             <div className="toolbar">
               <button className="btn btn-primary" onClick={() => { setEmpresa(empresaSeleccionada); setModo('pegar'); }}>
@@ -141,7 +144,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
                 placeholder="Pega aquí el texto del PDF o del mensaje de coordinación" />
               <div className="form-actions">
                 <button className="btn btn-secondary" onClick={() => setModo(null)}><X size={14} /> Cancelar</button>
-                <button className="btn btn-primary" disabled={!texto.trim()} onClick={leer}>Leer datos</button>
+                <button className="btn btn-primary" disabled={!texto.trim()} onClick={() => leer()}>Leer datos</button>
               </div>
             </div>
           )}

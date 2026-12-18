@@ -5,6 +5,9 @@ import { deleteFromTable, syncTable, nextTrabajoId, nextEquipoId, agregarOActual
 import { formatFecha } from '../utils/dateUtils';
 import { cierreDe } from '../utils/cierres';
 import { ACCESORIOS, preciosDe, calcularUF, formatUF } from '../utils/pricing';
+import { ufDelMes } from '../utils/uf';
+import AvisoCopiado from './AvisoCopiado';
+import { leerCoordinacion, empresaDeCoordinacion } from '../utils/coordinacion';
 
 // Mismo listado (y mismos nombres exactos) que usa Trabajos.js — antes cada
 // pantalla tenía su propia lista de periféricos con nombres distintos para
@@ -141,6 +144,7 @@ const ValidacionWhatsapp = ({
   empresaSeleccionada, setEmpresaSeleccionada,
   setFotosPendientes,
   preciosEmpresas,
+  ufs = [],
 }) => {
   const [form, setForm] = useState(() => ({ ...VACIO, empresa: empresaSeleccionada || empresas?.[0] || '' }));
   const [ultimoRegistro, setUltimoRegistro] = useState(null);
@@ -151,6 +155,31 @@ const ValidacionWhatsapp = ({
 
   const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
+
+  // Autocompletar desde una coordinación copiada (mismo lector de la Agenda)
+  const autocompletar = (texto) => {
+    const r = leerCoordinacion(texto);
+    const v = r.vehiculos[0] || {};
+    const palabras = (v.vehiculo || '').trim().split(/\s+/).filter(Boolean);
+    const marca = MARCAS_VAL.find(m => m.toUpperCase() === (palabras[0] || '').toUpperCase()) || '';
+    const sv = (r.servicio || '').toLowerCase();
+    const servicio = /reinstal/.test(sv) ? 'Reinstalación' : /desinstal|retiro/.test(sv) ? 'Desinstalación'
+      : /mantenc|revisi/.test(sv) ? 'Mantención' : /instal/.test(sv) ? 'Instalación' : null;
+    const empresa = empresaDeCoordinacion(texto, r, empresas || []);
+    setForm(p => ({
+      ...p,
+      cliente: r.cliente || p.cliente,
+      compania: r.compania || p.compania,
+      fecha: r.fecha || p.fecha,
+      ppuVinIn: v.patente || p.ppuVinIn,
+      marca: marca || p.marca,
+      modelo: (marca ? palabras.slice(1).join(' ') : palabras.join(' ')) || p.modelo,
+      idProveedor: r.idExterno || p.idProveedor,
+      ...(servicio ? { servicio } : {}),
+      ...(empresa ? { empresa } : {}),
+    }));
+  };
+
   // Reordena dentro de los campos actualmente visibles (algunos, como
   // "Destino GPS OUT", sólo se muestran según el servicio elegido), sin
   // perder la posición relativa de los que están ocultos.
@@ -350,7 +379,7 @@ const ValidacionWhatsapp = ({
     // empresa tiene los suyos, editables desde "Valor de Trabajos". Antes el
     // valor UF estaba fijo en 39000 acá, distinto del resto de la app.
     const precios = preciosDe(emp, preciosEmpresas);
-    const valorUFMes = precios.valorUF;
+    const valorUFMes = ufDelMes(ufs, mes)?.valor || precios.valorUF;
 
     if (form.servicio === 'Reinstalación') {
       const id1 = await nextTrabajoId(emp, trabajos, empresas);
@@ -660,6 +689,8 @@ const ValidacionWhatsapp = ({
               <h2 className="page-title">Validación WhatsApp</h2>
             </div>
           </div>
+
+          <AvisoCopiado onUsar={autocompletar} />
 
           <div className="form-container" style={{ borderLeft: '4px solid #25D366' }}>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:12, flexWrap:'wrap', gap:8 }}>
