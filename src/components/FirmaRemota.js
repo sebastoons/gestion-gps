@@ -52,22 +52,22 @@ const FirmaRemota = ({ token }) => {
   const input = { width: '100%', padding: '10px 12px', border: '1px solid #d1d5db', borderRadius: 8, fontFamily: 'Quantico', fontSize: '0.9em', boxSizing: 'border-box', marginBottom: 8 };
   return (
     <div style={caja}>
-      <h2 style={{ fontFamily: 'Changa', textAlign: 'center', textTransform: 'uppercase' }}>Revisa y firma tu Orden de Trabajo</h2>
+      <h2 className="firma-remota-1">Revisa y firma tu Orden de Trabajo</h2>
       {ots.map(ot => (
-        <div key={ot.id} style={{ marginBottom: 16, background: '#f8fafc' }}>
+        <div className="firma-remota-2" key={ot.id}>
           <OTDoc ot={ot} numero={ot.numero} empresa={ot.empresa} nombreCliente={ot.nombreCliente}
             receptor={datos.nombre} correo={datos.correo} firma={firma} aceptacion={acepta} />
         </div>
       ))}
-      <div style={{ background: 'white', color: '#111827', borderRadius: 12, padding: 16, boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }}>
+      <div className="firma-remota-3">
         <input style={input} placeholder="Tu nombre *" value={datos.nombre} onChange={e => setDatos(d => ({ ...d, nombre: e.target.value }))} />
         <input style={input} placeholder="Correo (opcional)" type="email" value={datos.correo} onChange={e => setDatos(d => ({ ...d, correo: e.target.value }))} />
         <input style={input} placeholder="WhatsApp (opcional)" inputMode="tel" value={datos.telefono} onChange={e => setDatos(d => ({ ...d, telefono: e.target.value }))} />
-        <div style={{ fontSize: '0.75em', textTransform: 'uppercase', margin: '6px 0' }}>Firma aquí:</div>
-        <canvas ref={canvasRef} width={400} height={200} style={{ width: '100%', border: '1px dashed #9ca3af', borderRadius: 8, touchAction: 'none', background: '#fff' }}
+        <div className="firma-remota-4">Firma aquí:</div>
+        <canvas className="firma-remota-5" ref={canvasRef} width={400} height={200}
           onMouseDown={inicio} onMouseMove={mover} onMouseUp={fin} onMouseLeave={fin} onTouchStart={inicio} onTouchMove={mover} onTouchEnd={fin} />
         <button onClick={limpiar} style={{ ...input, width: 'auto', cursor: 'pointer', background: '#f3f4f6' }}><X size={12} /> Limpiar firma</button>
-        <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.72em', lineHeight: 1.5, margin: '8px 0' }}>
+        <label className="firma-remota-6">
           <input type="checkbox" checked={acepta} onChange={e => setAcepta(e.target.checked)} />
           Declaro haber recibido el vehículo en las condiciones técnicas descritas en la presente orden, conforme a las actividades realizadas, sin observaciones ni reclamos respecto a la intervención efectuada.
         </label>

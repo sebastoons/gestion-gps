@@ -95,31 +95,18 @@ const PerifeDropdown = ({ selected, onChange }) => {
   }, []);
   const toggle = p => onChange(selected.includes(p) ? selected.filter(x => x !== p) : [...selected, p]);
   return (
-    <div ref={ref} style={{ position: 'relative' }}>
-      <div onClick={() => setOpen(!open)} className="perifedrop-trigger" style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '6px 10px', border: '1px solid #d1d5db', borderRadius: 8,
-        cursor: 'pointer', background: 'white', minHeight: 36, gap: 6, fontSize: '0.8em'
-      }}>
+    <div className="validacion-whatsapp-1" ref={ref}>
+      <div onClick={() => setOpen(!open)} className="perifedrop-trigger validacion-whatsapp-2">
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: selected.length ? '#111' : '#9ca3af' }}>
           {selected.length === 0 ? 'Seleccionar...' : selected.join(', ')}
         </span>
         <ChevronDown size={13} style={{ flexShrink: 0 }} />
       </div>
       {open && (
-        <div className="perifedrop-menu" style={{
-          position: 'absolute', top: 'calc(100% + 2px)', left: 0, right: 0, zIndex: 100,
-          background: 'white', border: '1px solid #d1d5db', borderRadius: 8,
-          boxShadow: '0 4px 12px rgba(0,0,0,0.12)', padding: 6
-        }}>
+        <div className="perifedrop-menu validacion-whatsapp-4">
           {PERIFERICOS.map(p => (
-            <label key={p} style={{
-              display: 'flex', alignItems: 'center', gap: 8, padding: '5px 6px',
-              fontSize: '0.75em', textTransform: 'uppercase', cursor: 'pointer',
-              borderRadius: 4, fontFamily: 'Quantico'
-            }}>
-              <input type="checkbox" checked={selected.includes(p)} onChange={() => toggle(p)}
-                style={{ accentColor: '#507cdd' }} />
+            <label className="validacion-whatsapp-5" key={p}>
+              <input className="validacion-whatsapp-6" type="checkbox" checked={selected.includes(p)} onChange={() => toggle(p)} />
               {p}
             </label>
           ))}
@@ -554,18 +541,17 @@ const ValidacionWhatsapp = ({
     ppuVinIn: (
       <>
         <label style={lbl}>PPU/VIN IN</label>
-        <input className="form-input" value={form.ppuVinIn} onChange={e => set('ppuVinIn', e.target.value.toUpperCase())} style={{ textTransform:'uppercase' }} />
+        <input className="form-input validacion-whatsapp-7" value={form.ppuVinIn} onChange={e => set('ppuVinIn', e.target.value.toUpperCase())} />
       </>
     ),
     ppuVinOut: (
       <>
         <label style={{ ...lbl, display:'flex', alignItems:'center', gap:6, cursor:'pointer' }}>
-          <input type="checkbox" checked={showPpuOut} onChange={e => setShowPpuOut(e.target.checked)}
-            style={{ width:16, height:16, accentColor:'#3b82f6', cursor:'pointer' }} />
+          <input className="validacion-whatsapp-8" type="checkbox" checked={showPpuOut} onChange={e => setShowPpuOut(e.target.checked)} />
           PPU/VIN OUT
         </label>
         {showPpuOut && (
-          <input className="form-input" value={form.ppuVinOut} onChange={e => set('ppuVinOut', e.target.value.toUpperCase())} style={{ textTransform:'uppercase' }} />
+          <input className="form-input validacion-whatsapp-7" value={form.ppuVinOut} onChange={e => set('ppuVinOut', e.target.value.toUpperCase())} />
         )}
       </>
     ),
@@ -605,7 +591,7 @@ const ValidacionWhatsapp = ({
     gpsIn: (
       <>
         <label style={lbl}>GPS IN (IMEI)</label>
-        <div style={{ position:'relative' }}>
+        <div className="validacion-whatsapp-1">
           <input className="form-input" type="tel" inputMode="numeric" pattern="[0-9]*"
             value={form.gpsIn} onChange={e => set('gpsIn', e.target.value)}
             style={{ paddingRight: gpsInEstado ? '72px' : undefined }} />
@@ -616,12 +602,11 @@ const ValidacionWhatsapp = ({
     gpsOut: (
       <>
         <label style={{ ...lbl, display:'flex', alignItems:'center', gap:6, cursor:'pointer' }}>
-          <input type="checkbox" checked={showGpsOut} onChange={e => setShowGpsOut(e.target.checked)}
-            style={{ width:16, height:16, accentColor:'#3b82f6', cursor:'pointer' }} />
+          <input className="validacion-whatsapp-8" type="checkbox" checked={showGpsOut} onChange={e => setShowGpsOut(e.target.checked)} />
           GPS OUT
         </label>
         {showGpsOut && (
-          <div style={{ position:'relative' }}>
+          <div className="validacion-whatsapp-1">
             <input className="form-input" type="tel" inputMode="numeric" pattern="[0-9]*"
               value={form.gpsOut} onChange={e => set('gpsOut', e.target.value)}
               style={{ paddingRight: gpsOutEstado ? '72px' : undefined }} />
@@ -657,8 +642,8 @@ const ValidacionWhatsapp = ({
     detalles: (
       <>
         <label style={lbl}>DETALLES</label>
-        <textarea className="form-input" rows={2} value={form.detalles}
-          onChange={e => set('detalles', e.target.value)} style={{ resize:'vertical' }} />
+        <textarea className="form-input validacion-whatsapp-9" rows={2} value={form.detalles}
+          onChange={e => set('detalles', e.target.value)} />
       </>
     ),
     trabajo: (
@@ -692,14 +677,13 @@ const ValidacionWhatsapp = ({
 
           <AvisoCopiado onUsar={autocompletar} />
 
-          <div className="form-container" style={{ borderLeft: '4px solid #25D366' }}>
-            <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:12, flexWrap:'wrap', gap:8 }}>
+          <div className="form-container validacion-whatsapp-10">
+            <div className="validacion-whatsapp-11">
               <span style={{ ...lbl, marginBottom:0, color: modoOrden ? '#3b82f6' : undefined }}>
                 {modoOrden ? 'Usa las flechas para mover cada campo' : ''}
               </span>
               <button type="button" onClick={() => setModoOrden(o => !o)}
-                className={modoOrden ? 'btn btn-primary' : 'btn btn-secondary'}
-                style={{ fontSize:'0.7em', display:'flex', alignItems:'center', gap:6 }}>
+                className={(modoOrden ? 'btn btn-primary' : 'btn btn-secondary') + ' validacion-whatsapp-12'}>
                 {modoOrden ? '✓ Listo' : '↕ Reordenar Campos'}
               </button>
             </div>
@@ -713,7 +697,7 @@ const ValidacionWhatsapp = ({
                   borderRadius: modoOrden ? 8 : undefined, padding: modoOrden ? 6 : undefined,
                 }}>
                   {modoOrden && (
-                    <div style={{ display:'flex', flexDirection:'column', flexShrink:0 }}>
+                    <div className="validacion-whatsapp-13">
                       <button type="button" onClick={() => moverCampo(k, -1, camposVisibles)} disabled={i === 0}
                         className="btn btn-secondary" style={{ padding:2, lineHeight:0, opacity: i === 0 ? 0.3 : 1 }}
                         title="Mover arriba">
@@ -726,19 +710,19 @@ const ValidacionWhatsapp = ({
                       </button>
                     </div>
                   )}
-                  <div style={{ flex:1, minWidth:0 }}>
+                  <div className="validacion-whatsapp-14">
                     {nodosCampos[k]}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="val-preview" style={{ marginTop:15, padding:12, backgroundColor:'#f0fdf4', border:'1px solid #86efac', borderRadius:8, fontFamily:'monospace', fontSize:'0.8em', whiteSpace:'pre-wrap', color:'#166534', lineHeight:1.6 }}>
+            <div className="val-preview validacion-whatsapp-15">
               {generarMensaje()}
             </div>
 
             <div className="form-actions">
-              <button onClick={handleEnviar} className="btn btn-success" style={{ backgroundColor:'#25D366', borderColor:'#25D366' }}>
+              <button onClick={handleEnviar} className="btn btn-success validacion-whatsapp-16">
                 ✉ Enviar WhatsApp
               </button>
               <button onClick={handleCopiar} className="btn btn-primary">
@@ -747,12 +731,12 @@ const ValidacionWhatsapp = ({
             </div>
 
             {ultimoRegistro && (
-              <div className="val-preview" style={{ marginTop:12, padding:'8px 12px', backgroundColor:'#f0fdf4', border:'1px solid #86efac', borderRadius:8, fontFamily:'Quantico', fontSize:'0.65em', color:'#166534', textTransform:'uppercase', display:'flex', alignItems:'center', gap:10, flexWrap:'wrap' }}>
-                <span style={{ flex:1 }}>
+              <div className="val-preview validacion-whatsapp-17">
+                <span className="validacion-whatsapp-18">
                   ✓ Registrado en Trabajos del Mes — {ultimoRegistro.empresa} · {ultimoRegistro.mes}
                 </span>
                 {(ultimoRegistro.mes !== mesSeleccionado || ultimoRegistro.empresa !== empresaSeleccionada) && (
-                  <button className="btn btn-primary" style={{ fontSize:'0.7em', padding:'4px 10px', textTransform:'uppercase' }}
+                  <button className="btn btn-primary validacion-whatsapp-19"
                     onClick={() => {
                       if (setEmpresaSeleccionada) setEmpresaSeleccionada(ultimoRegistro.empresa);
                       if (setMesSeleccionado) setMesSeleccionado(ultimoRegistro.mes);

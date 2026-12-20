@@ -69,8 +69,8 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
   };
 
   const kpi = (label, valor, color) => (
-    <div className="form-container" style={{ margin: 0, padding: '10px 12px', textAlign: 'center' }}>
-      <div style={{ fontFamily: 'Quantico', fontSize: '0.65em', textTransform: 'uppercase', color: 'var(--muted)' }}>{label}</div>
+    <div className="form-container ganancias-1">
+      <div className="ganancias-2">{label}</div>
       <div style={{ fontFamily: 'Russo One', fontSize: '1.15em', color }}>{valor}</div>
     </div>
   );
@@ -88,8 +88,8 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
           </div>
           <PestanasPanel actual="ganancias" setCurrentView={setCurrentView} />
 
-          <div style={{ display: 'flex', gap: 8, alignItems: 'end', marginBottom: 12, flexWrap: 'wrap' }}>
-            <div style={{ flex: 1, minWidth: 160 }}>
+          <div className="ganancias-3">
+            <div className="ganancias-4">
               <label className="filter-label">Mes</label>
               <select className="form-select" value={mesSeleccionado} onChange={e => setMesSeleccionado(e.target.value)}>
                 {meses.map(m => <option key={m}>{m}</option>)}
@@ -119,17 +119,17 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8, marginBottom: 12 }}>
+          <div className="ganancias-5">
             {kpi('Ingresos netos', pesos(r.ingresos), '#3b82f6')}
             {kpi('Gastos', pesos(r.gastos), '#dc2626')}
             {kpi('Ganancia real', pesos(ganancia), ganancia >= 0 ? '#16a34a' : '#dc2626')}
             {kpi('Margen', `${margen}%`, ganancia >= 0 ? '#16a34a' : '#dc2626')}
           </div>
-          <p style={{ fontFamily: 'Quantico', fontSize: '0.6em', color: 'var(--muted)', textTransform: 'uppercase', margin: '0 0 12px' }}>
+          <p className="ganancias-6">
             Ingresos netos = valor de los trabajos + km (sin IVA ni retención), igual que el subtotal del Dashboard.
           </p>
 
-          <div className="form-container" style={{ padding: '10px 14px' }}>
+          <div className="form-container ganancias-7">
             <div className="form-title">Por empresa</div>
             {Object.entries(r.porEmpresa).length === 0 && <div style={fila}>Sin datos</div>}
             {Object.entries(r.porEmpresa).map(([e, v]) => (
@@ -141,12 +141,12 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
           </div>
 
           {Object.keys(r.porCategoria).length > 0 && (
-            <div className="form-container" style={{ padding: '10px 14px' }}>
+            <div className="form-container ganancias-7">
               <div className="form-title">Gastos por categoría</div>
               {Object.entries(r.porCategoria).sort((a, b) => b[1] - a[1]).map(([c, v]) => (
-                <div key={c} style={{ fontFamily: 'Quantico', fontSize: '0.72em', margin: '6px 0' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{c}</span><b>{pesos(v)}</b></div>
-                  <div style={{ height: 6, borderRadius: 3, background: 'rgba(156,163,175,0.25)' }}>
+                <div className="ganancias-8" key={c}>
+                  <div className="ganancias-9"><span>{c}</span><b>{pesos(v)}</b></div>
+                  <div className="ganancias-10">
                     <div style={{ width: `${(v / maxCat) * 100}%`, height: '100%', borderRadius: 3, background: '#dc2626' }} />
                   </div>
                 </div>
@@ -154,7 +154,7 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
             </div>
           )}
 
-          <div className="form-container" style={{ padding: '10px 14px' }}>
+          <div className="form-container ganancias-7">
             <div className="form-title">Últimos meses</div>
             {ultimos.map(m => { const x = porMes[m] || { ingresos: 0, gastos: 0 }; const g = x.ingresos - x.gastos; return (
               <div key={m} style={{ ...fila, fontWeight: m === mesSeleccionado ? 'bold' : 'normal' }}>
@@ -162,13 +162,13 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
               </div>); })}
           </div>
 
-          <div className="form-container" style={{ padding: '10px 14px' }}>
+          <div className="form-container ganancias-7">
             <div className="form-title">Gastos de {mesSeleccionado}</div>
             {gastosMes.length === 0 && <div style={fila}>Sin gastos registrados</div>}
             {gastosMes.map(g => (
               <div key={g.id} style={{ ...fila, alignItems: 'center' }}>
                 <span>{formatFecha(g.fecha)} · {g.categoria}{g.empresa ? ` · ${g.empresa}` : ''}{g.detalle ? ` · ${g.detalle}` : ''}</span>
-                <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}><b>{pesos(g.monto)}</b>
+                <span className="ganancias-11"><b>{pesos(g.monto)}</b>
                   <button className="action-btn delete" title="Eliminar" onClick={() => eliminar(g)}><Trash2 size={15} /></button></span>
               </div>
             ))}

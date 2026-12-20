@@ -173,7 +173,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
             </div>
           </div>
 
-          <div className="filter-container" style={{ marginBottom:'1rem' }}>
+          <div className="filter-container valores-trabajos-1">
             <div>
               <label className="filter-label">Empresa</label>
               <select
@@ -213,7 +213,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
           </div>
 
           {isEditing && (
-            <div style={{ display:'flex', gap:12, flexWrap:'wrap', marginTop:'1rem' }}>
+            <div className="valores-trabajos-2">
               {!ufOficial && (
               <div className="valores-uf-input">
                 <label className="valores-label">Valor UF Actual ($)</label>
@@ -330,7 +330,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
                     if (fila.tipo === 'seccion') {
                       return (
                         <tr key={`sec-${i}`}>
-                          <td colSpan={2} style={{ fontWeight:'bold', background:'rgba(59,130,246,0.08)' }}>{fila.label}</td>
+                          <td className="valores-trabajos-3" colSpan={2}>{fila.label}</td>
                         </tr>
                       );
                     }
@@ -358,7 +358,7 @@ const ValoresTrabajos = ({ setCurrentView, empresas, empresaSeleccionada, setEmp
                 </tbody>
               </table>
             </div>
-            <p style={{ fontFamily:'Quantico', fontSize:'0.6em', color:'#6b7280', textTransform:'uppercase', marginTop:10 }}>
+            <p className="valores-trabajos-4">
               "ON BATT" en una Instalación reemplaza el valor de Instalación (no se suma aparte).
             </p>
           </div>

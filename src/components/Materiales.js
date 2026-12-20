@@ -261,12 +261,10 @@ const Materiales = ({
   const allSelected  = curData.length > 0 && selectedRows.size === curData.length;
 
   const ChkAll = () => (
-    <input type="checkbox" checked={allSelected} onChange={toggleAll}
-      style={{cursor:'pointer',width:16,height:16}}/>
+    <input className="materiales-1" type="checkbox" checked={allSelected} onChange={toggleAll}/>
   );
   const ChkRow = ({id}) => (
-    <input type="checkbox" checked={selectedRows.has(id)} onChange={()=>toggleRow(id)}
-      style={{cursor:'pointer',width:16,height:16}}/>
+    <input className="materiales-1" type="checkbox" checked={selectedRows.has(id)} onChange={()=>toggleRow(id)}/>
   );
 
   return (
@@ -283,9 +281,9 @@ const Materiales = ({
 
           {/* Alerta de stock bajo (2 o menos) para la empresa seleccionada */}
           {(() => { const al = alertasStock(emp, equiposNuevos, materiales); return al.length > 0 && (
-            <div style={{background:'var(--warn-bg)',border:'1px solid transparent',borderRadius:8,padding:'10px 14px',marginBottom:12,display:'flex',gap:10,alignItems:'flex-start'}}>
+            <div className="materiales-2">
               <AlertTriangle size={18} color="#d97706" style={{flexShrink:0,marginTop:2}}/>
-              <div style={{fontFamily:'Quantico',fontSize:'0.75em',color:'var(--warn-fg)',textTransform:'uppercase'}}>
+              <div className="materiales-4">
                 <b>Stock bajo en {emp}:</b> {al.map(a => `${a.tipo} (${a.cantidad})`).join(' · ')}
               </div>
             </div>
@@ -293,13 +291,13 @@ const Materiales = ({
 
           {/* Banner de error de base de datos */}
           {dbError && (
-            <div style={{background:'var(--danger-bg)',border:'1px solid transparent',borderRadius:8,padding:'10px 14px',marginBottom:12,display:'flex',gap:10,alignItems:'flex-start'}}>
+            <div className="materiales-5">
               <AlertTriangle size={18} color="#dc2626" style={{flexShrink:0,marginTop:2}}/>
               <div>
-                <p style={{fontFamily:'Changa',fontWeight:'bold',color:'#dc2626',fontSize:'0.75em',textTransform:'uppercase',margin:0}}>
+                <p className="materiales-6">
                   Error de almacenamiento — los materiales no se están guardando
                 </p>
-                <p style={{fontFamily:'Quantico',color:'#7f1d1d',fontSize:'0.6em',textTransform:'uppercase',margin:'4px 0 0'}}>
+                <p className="materiales-7">
                   No se pudo guardar en el almacenamiento local del dispositivo. Es posible que el espacio disponible esté lleno — libera espacio o exporta un respaldo y limpia datos antiguos desde Inicio → Respaldo.
                 </p>
               </div>
@@ -316,7 +314,7 @@ const Materiales = ({
           </div>
 
           {/* Grilla unificada de contadores */}
-          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(96px,1fr))',gap:8,marginBottom:16}}>
+          <div className="materiales-8">
             {CARDS.map(card=>{
               const n = countOf(card.key);
               const active = selectedType === card.key;
@@ -356,7 +354,7 @@ const Materiales = ({
           {/* Formulario */}
           {showForm && (
             <div className="form-container" style={{borderLeft:`4px solid ${CARDS.find(c=>c.key===formType)?.color||'#3b82f6'}`}}>
-              <div style={{marginBottom:12}}>
+              <div className="materiales-9">
                 <label className="filter-label">¿Qué agregar?</label>
                 <select value={formType} onChange={e=>handleFormTypeChange(e.target.value)} className="form-select" disabled={!!editingId}>
                   {CARDS.map(c=><option key={c.key} value={c.key}>{c.label}</option>)}
@@ -366,9 +364,9 @@ const Materiales = ({
               {formType==='nuevos' && (
                 <div className="form-grid">
                   <input type="date" value={formN.fechaRecepcion} onChange={e=>setFormN(f=>({...f,fechaRecepcion:e.target.value}))} className="form-input"/>
-                  <div style={{display:'flex',gap:'0.5rem'}}>
-                    <input type="text" placeholder="IMEI *" value={formN.imei} onChange={e=>setFormN(f=>({...f,imei:e.target.value}))} className="form-input" style={{flex:1}}/>
-                    <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-primary" style={{padding:'0.5rem',minWidth:'auto'}}><Camera size={20}/></button>
+                  <div className="materiales-10">
+                    <input type="text" placeholder="IMEI *" value={formN.imei} onChange={e=>setFormN(f=>({...f,imei:e.target.value}))} className="form-input materiales-11"/>
+                    <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-primary materiales-12"><Camera size={20}/></button>
                   </div>
                   <select value={formN.estado} onChange={e=>setFormN(f=>({...f,estado:e.target.value}))} className="form-select">
                     <option value="disponible">Disponible</option>
@@ -383,18 +381,18 @@ const Materiales = ({
                 <div className="form-grid three-cols">
                   <input type="date" value={formR.fecha} onChange={e=>setFormR(f=>({...f,fecha:e.target.value}))} className="form-input"/>
                   <input type="text" placeholder="Cliente *" value={formR.cliente} onChange={e=>setFormR(f=>({...f,cliente:e.target.value}))} className="form-input"/>
-                  <div style={{display:'flex',gap:'0.5rem'}}>
-                    <input type="text" placeholder="IMEI *" value={formR.imei} onChange={e=>setFormR(f=>({...f,imei:e.target.value}))} className="form-input" style={{flex:1}}/>
-                    <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-primary" style={{padding:'0.5rem',minWidth:'auto'}}><Camera size={20}/></button>
+                  <div className="materiales-10">
+                    <input type="text" placeholder="IMEI *" value={formR.imei} onChange={e=>setFormR(f=>({...f,imei:e.target.value}))} className="form-input materiales-11"/>
+                    <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-primary materiales-12"><Camera size={20}/></button>
                   </div>
                 </div>
               )}
 
               {formType==='malos' && (
                 <div className="form-grid">
-                  <div style={{display:'flex',gap:'0.5rem'}}>
-                    <input type="text" placeholder="IMEI *" value={formMl.imei} onChange={e=>setFormMl(f=>({...f,imei:e.target.value}))} className="form-input" style={{flex:1}}/>
-                    <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-danger" style={{padding:'0.5rem',minWidth:'auto'}}><Camera size={20}/></button>
+                  <div className="materiales-10">
+                    <input type="text" placeholder="IMEI *" value={formMl.imei} onChange={e=>setFormMl(f=>({...f,imei:e.target.value}))} className="form-input materiales-11"/>
+                    <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-danger materiales-12"><Camera size={20}/></button>
                   </div>
                   <div className="checkbox-container">
                     <label className="checkbox-label">
@@ -419,9 +417,9 @@ const Materiales = ({
                   {parseInt(formMat.cantidad)===1 && (
                     <div>
                       <label className="filter-label">Serial (opcional)</label>
-                      <div style={{display:'flex',gap:'0.5rem'}}>
-                        <input type="text" placeholder="N/A" value={formMat.serial} onChange={e=>setFormMat(f=>({...f,serial:e.target.value}))} className="form-input" style={{flex:1}}/>
-                        <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-primary" style={{padding:'0.5rem',minWidth:'auto'}}><Camera size={20}/></button>
+                      <div className="materiales-10">
+                        <input type="text" placeholder="N/A" value={formMat.serial} onChange={e=>setFormMat(f=>({...f,serial:e.target.value}))} className="form-input materiales-11"/>
+                        <button type="button" onClick={()=>setShowScanner(true)} className="btn btn-primary materiales-12"><Camera size={20}/></button>
                       </div>
                     </div>
                   )}
@@ -438,7 +436,7 @@ const Materiales = ({
           )}
 
           {!selectedType && !showForm && (
-            <p style={{textAlign:'center',fontFamily:'Quantico',fontSize:'0.6em',textTransform:'uppercase',color:'#9ca3af',padding:'24px 0'}}>
+            <p className="materiales-13">
               Toca una tarjeta para ver el detalle
             </p>
           )}
@@ -447,14 +445,14 @@ const Materiales = ({
           {selectedType==='nuevos' && (
             <div className="table-container"><table className="data-table">
               <thead className="green"><tr>
-                <th style={{width:36,textAlign:'center'}}><ChkAll/></th>
+                <th className="materiales-14"><ChkAll/></th>
                 <th>ID</th><th>Fecha</th><th>IMEI</th><th>Cliente</th><th className="center">Acc.</th>
               </tr></thead>
               <tbody>
                 {filtN.length===0
                   ? <tr><td colSpan="6" className="empty-state">Sin equipos nuevos para {emp}</td></tr>
                   : filtN.map(e=><tr key={e.id} style={{background:selectedRows.has(e.id)?'rgba(99,102,241,0.08)':''}}>
-                      <td style={{textAlign:'center'}}><ChkRow id={e.id}/></td>
+                      <td className="materiales-15"><ChkRow id={e.id}/></td>
                       <td>{e.id}</td><td>{formatFecha(e.fechaRecepcion)}</td><td className="text-mono">{e.imei}</td><td>{e.nombreCliente||'-'}</td>
                       <td className="center"><div className="table-actions">
                         <button onClick={()=>handleEdit(e,'nuevos')} className="action-btn edit"><Edit2 size={18}/></button>
@@ -469,14 +467,14 @@ const Materiales = ({
           {selectedType==='retirados' && (
             <div className="table-container"><table className="data-table">
               <thead className="blue"><tr>
-                <th style={{width:36,textAlign:'center'}}><ChkAll/></th>
+                <th className="materiales-14"><ChkAll/></th>
                 <th>ID</th><th>Fecha</th><th>Cliente</th><th>IMEI</th><th className="center">Acc.</th>
               </tr></thead>
               <tbody>
                 {filtR.length===0
                   ? <tr><td colSpan="6" className="empty-state">Sin equipos retirados para {emp}</td></tr>
                   : filtR.map(e=><tr key={e.id} style={{background:selectedRows.has(e.id)?'rgba(99,102,241,0.08)':''}}>
-                      <td style={{textAlign:'center'}}><ChkRow id={e.id}/></td>
+                      <td className="materiales-15"><ChkRow id={e.id}/></td>
                       <td>{e.id}</td><td>{formatFecha(e.fecha)}</td><td>{e.cliente}</td><td className="text-mono">{e.imei}</td>
                       <td className="center"><div className="table-actions">
                         <button onClick={()=>handleEdit(e,'retirados')} className="action-btn edit"><Edit2 size={18}/></button>
@@ -491,14 +489,14 @@ const Materiales = ({
           {selectedType==='malos' && (
             <div className="table-container"><table className="data-table">
               <thead className="red"><tr>
-                <th style={{width:36,textAlign:'center'}}><ChkAll/></th>
+                <th className="materiales-14"><ChkAll/></th>
                 <th>ID</th><th>IMEI</th><th>Cliente</th><th className="center">Acc.</th>
               </tr></thead>
               <tbody>
                 {filtMl.length===0
                   ? <tr><td colSpan="5" className="empty-state">Sin equipos malos para {emp}</td></tr>
                   : filtMl.map(e=><tr key={e.id} style={{background:selectedRows.has(e.id)?'rgba(99,102,241,0.08)':''}}>
-                      <td style={{textAlign:'center'}}><ChkRow id={e.id}/></td>
+                      <td className="materiales-15"><ChkRow id={e.id}/></td>
                       <td>{e.id}</td><td className="text-mono">{e.imei}</td><td>{e.nombreCliente||'-'}</td>
                       <td className="center"><div className="table-actions">
                         <button onClick={()=>handleEdit(e,'malos')} className="action-btn edit"><Edit2 size={18}/></button>
@@ -513,14 +511,14 @@ const Materiales = ({
           {selectedType && CARDS.find(c=>c.key===selectedType)?.cat==='material' && (
             <div className="table-container"><table className="data-table">
               <thead className="green"><tr>
-                <th style={{width:36,textAlign:'center'}}><ChkAll/></th>
+                <th className="materiales-14"><ChkAll/></th>
                 <th>Tipo</th><th>Serial</th><th>Fecha</th><th className="center">Acc.</th>
               </tr></thead>
               <tbody>
                 {filtMat.filter(m=>m.tipo===selectedType).length===0
                   ? <tr><td colSpan="5" className="empty-state">Sin {selectedType} para {emp}</td></tr>
                   : filtMat.filter(m=>m.tipo===selectedType).map(m=><tr key={m.id} style={{background:selectedRows.has(m.id)?'rgba(99,102,241,0.08)':''}}>
-                      <td style={{textAlign:'center'}}><ChkRow id={m.id}/></td>
+                      <td className="materiales-15"><ChkRow id={m.id}/></td>
                       <td>{m.tipo}</td><td className="text-mono">{m.serial||'-'}</td><td>{formatFecha(m.fecha)}</td>
                       <td className="center"><div className="table-actions">
                         <button onClick={()=>setDeleteId(m.id)} className="action-btn delete"><Trash2 size={18}/></button>

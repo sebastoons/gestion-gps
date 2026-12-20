@@ -55,11 +55,11 @@ export default function AvisoCopiado({ onUsar, etiqueta = 'Autocompletar' }) {
     );
   }
   return (
-    <div style={{ marginBottom: 12 }}>
-      <button className="btn btn-secondary" style={{ width: '100%' }} onClick={() => revisar(true)}>
+    <div className="aviso-copiado-1">
+      <button className="btn btn-secondary aviso-copiado-2" onClick={() => revisar(true)}>
         <ClipboardPaste size={14} /> Pegar coordinación copiada
       </button>
-      {error && <p style={{ color: 'var(--danger)', fontSize: '0.75em', margin: '6px 0 0' }}>{error}</p>}
+      {error && <p className="aviso-copiado-3">{error}</p>}
     </div>
   );
 }

@@ -316,7 +316,7 @@ const Dashboard = ({ setCurrentView, trabajos, empresas, mesSeleccionado, setMes
 
                 {/* ── Tabla de datos ── */}
                 {verTabla && (
-                  <div className="table-container" style={{ marginTop: 16 }}>
+                  <div className="table-container dashboard-1">
                     <table className="data-table">
                       <thead>
                         <tr>

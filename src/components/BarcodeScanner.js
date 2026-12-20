@@ -70,13 +70,13 @@ const BarcodeScanner = ({ onScanSuccess, onClose }) => {
           </button>
         </div>
 
-        <p style={{ fontFamily:'Quantico', fontSize:'0.6em', textTransform:'uppercase', color:'#6b7280', textAlign:'center', margin:'0 0 8px' }}>
+        <p className="barcode-scanner-1">
           Centra el código de barras dentro del recuadro
         </p>
 
         {/* Scanner + frame overlay */}
-        <div style={{ position:'relative' }}>
-          <div id={scannerId} className="barcode-scanner-inner" style={{ pointerEvents:'none' }}></div>
+        <div className="barcode-scanner-2">
+          <div id={scannerId} className="barcode-scanner-inner barcode-scanner-3"></div>
           <div className="scan-frame-overlay">
             <div className="scan-frame-box">
               <span className="sc-corner sc-tl" />

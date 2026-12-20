@@ -22,7 +22,7 @@ const AuthGate = ({ children }) => {
   if (!session) return <Login />;
   if (!rolDe(session)) {
     return (
-      <div style={{ minHeight:'100vh', display:'flex', flexDirection:'column', gap:12, alignItems:'center', justifyContent:'center', fontFamily:'Quantico', textTransform:'uppercase', textAlign:'center', padding:16 }}>
+      <div className="auth-gate-1">
         <span>Este usuario no tiene un rol asignado. Contacta al administrador.</span>
         <button className="btn btn-secondary" onClick={cerrarSesion}>Cerrar sesión</button>
       </div>

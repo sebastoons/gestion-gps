@@ -116,10 +116,8 @@ const FotosUpload = ({ fotos, onChange, onUploadingChange, carpeta }) => {
           </button>
         </div>
       )}
-      <input ref={inputCamaraRef} type="file" accept="image/*" capture="environment" multiple
-        style={{display:'none'}} onChange={handleFiles}/>
-      <input ref={inputGaleriaRef} type="file" accept="image/*" multiple
-        style={{display:'none'}} onChange={handleFiles}/>
+      <input className="fotos-trabajo-1" ref={inputCamaraRef} type="file" accept="image/*" capture="environment" multiple onChange={handleFiles}/>
+      <input className="fotos-trabajo-1" ref={inputGaleriaRef} type="file" accept="image/*" multiple onChange={handleFiles}/>
     </div>
   );
 };
@@ -299,30 +297,30 @@ const FotosTrabajo = ({ setCurrentView, registros, setRegistros, empresas, empre
                   <label className="filter-label">Cliente</label>
                   <input className="form-input" value={formData.cliente} onChange={e => setFormData({...formData, cliente: e.target.value})} />
                 </div>
-                <div style={{ gridColumn: 'span 2' }}>
+                <div className="fotos-trabajo-2">
                   <label className="filter-label">Dónde fue instalado (dirección, comuna, etc.)</label>
                   <input className="form-input" value={formData.ubicacion} onChange={e => setFormData({...formData, ubicacion: e.target.value})} />
                 </div>
               </div>
 
-              <div style={{ marginTop: 14 }}>
+              <div className="fotos-trabajo-3">
                 <label className="filter-label">Fotos del Vehículo (máx. {MAX_FOTOS}, 5MB c/u)</label>
                 <FotosUpload fotos={formData.fotosVehiculo} carpeta="vehiculo"
                   onChange={upd => setFormData(f => ({...f, fotosVehiculo: typeof upd === 'function' ? upd(f.fotosVehiculo) : upd}))}
                   onUploadingChange={setSubiendoVehiculo} />
               </div>
 
-              <div style={{ marginTop: 14 }}>
+              <div className="fotos-trabajo-3">
                 <label className="filter-label">Fotos del GPS (máx. {MAX_FOTOS}, 5MB c/u)</label>
                 <FotosUpload fotos={formData.fotosGps} carpeta="gps"
                   onChange={upd => setFormData(f => ({...f, fotosGps: typeof upd === 'function' ? upd(f.fotosGps) : upd}))}
                   onUploadingChange={setSubiendoGps} />
               </div>
 
-              <div style={{ marginTop: 14 }}>
+              <div className="fotos-trabajo-3">
                 <label className="filter-label">Observaciones</label>
-                <textarea className="form-input" rows={2} value={formData.observaciones}
-                  onChange={e => setFormData({...formData, observaciones: e.target.value})} style={{ resize: 'vertical' }} />
+                <textarea className="form-input fotos-trabajo-4" rows={2} value={formData.observaciones}
+                  onChange={e => setFormData({...formData, observaciones: e.target.value})} />
               </div>
 
               <div className="form-actions">
@@ -336,7 +334,7 @@ const FotosTrabajo = ({ setCurrentView, registros, setRegistros, empresas, empre
             </div>
           )}
 
-          <div style={{ marginBottom: '1rem', fontSize: '0.55em', color: '#6b7280', fontFamily: 'Quantico', textTransform: 'uppercase' }}>
+          <div className="fotos-trabajo-5">
             Mostrando {registrosFiltrados.length} de {registrosEmpresa.length} registros — {empresaSeleccionada}
           </div>
 
@@ -381,9 +379,9 @@ const FotosTrabajo = ({ setCurrentView, registros, setRegistros, empresas, empre
       {verItem && (
         <div className="modal-overlay" onClick={() => setVerItem(null)}>
           <div className="ft-detalle-modal" onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <span style={{ fontFamily: 'Changa', fontWeight: 'bold', textTransform: 'uppercase' }}>{verItem.ppu} — {verItem.cliente || 'Sin cliente'}</span>
-              <button onClick={() => setVerItem(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280' }}><X size={20}/></button>
+            <div className="fotos-trabajo-6">
+              <span className="fotos-trabajo-7">{verItem.ppu} — {verItem.cliente || 'Sin cliente'}</span>
+              <button className="fotos-trabajo-8" onClick={() => setVerItem(null)}><X size={20}/></button>
             </div>
             <p className="ft-detalle-info">
               {formatFecha(verItem.fecha)} · {verItem.servicio} · {[verItem.marca, verItem.modelo, verItem.anio].filter(Boolean).join(' ')}
