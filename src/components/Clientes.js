@@ -337,7 +337,7 @@ const Clientes = ({
             </div>
           )}
 
-          <div style={{ marginBottom: '1rem', fontSize: '0.55em', color: '#6b7280', fontFamily: 'Quantico', textTransform: 'uppercase' }}>
+          <div className="clientes-1">
             Mostrando {clientesFiltrados.length} de {clientesEmpresa.length} clientes — {empresaSeleccionada}
           </div>
 

@@ -9,18 +9,18 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
       <div className="home-content">
         <div className="home-topbar">
           {admin && (
-            <button className="home-toggle" onClick={onManageEmpresas} style={{ gap:5 }}>
+            <button className="home-toggle home-1" onClick={onManageEmpresas}>
               <Settings size={13} />
               {empresas?.length === 1 ? empresas[0] : `${empresas?.length || 0} empresas`}
             </button>
           )}
           {admin && (
-            <button className="home-toggle" onClick={onRespaldo} style={{ gap:5 }}>
+            <button className="home-toggle home-1" onClick={onRespaldo}>
               <DatabaseBackup size={13} />
               Respaldo
             </button>
           )}
-          <button className="home-toggle" onClick={onLogout} style={{ gap:5 }} title="Cerrar sesión">
+          <button className="home-toggle home-1" onClick={onLogout} title="Cerrar sesión">
             <LogOut size={13} />
             {nombreUsuario} · {admin ? 'Admin' : 'Técnico'}
           </button>
@@ -43,10 +43,9 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
             <p className="card-description">Gestiona trabajos realizados por empresa</p>
           </button>
 
-          <button onClick={() => setCurrentView('materiales')} className="home-card" style={{ position:'relative' }}>
+          <button onClick={() => setCurrentView('materiales')} className="home-card home-2">
             {alertasStock > 0 && (
-              <span title="Stock bajo" style={{ position:'absolute', top:8, right:8, background:'#dc2626', color:'#fff', borderRadius:999,
-                fontFamily:'Quantico', fontSize:'0.65em', fontWeight:'bold', padding:'2px 8px' }}>⚠ {alertasStock} stock bajo</span>
+              <span className="home-3" title="Stock bajo">⚠ {alertasStock} stock bajo</span>
             )}
             <div className="card-icon-wrap teal">
               <Archive size={24} color="#2dd4bf" />

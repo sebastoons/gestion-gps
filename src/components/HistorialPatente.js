@@ -64,41 +64,41 @@ const HistorialPatente = ({ setCurrentView, trabajos, equiposRetirados, equiposM
             </div>
           </div>
 
-          <div style={{ position: 'relative', marginBottom: 14 }}>
+          <div className="historial-patente-1">
             <Search size={16} style={{ position: 'absolute', left: 12, top: 12, color: '#9ca3af' }} />
-            <input className="form-input" style={{ paddingLeft: 36, textTransform: 'uppercase' }} autoFocus
+            <input className="form-input historial-patente-3" autoFocus
               value={q} onChange={e => setQ(e.target.value)} placeholder="Patente o IMEI (mín. 3 caracteres)" />
           </div>
 
           {clave.length >= 3 && patentes.length > 1 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+            <div className="historial-patente-4">
               {patentes.map(p => (
-                <button key={p} className="btn btn-secondary" style={{ fontSize: '0.7em', padding: '4px 10px' }} onClick={() => setQ(p)}>{p}</button>
+                <button key={p} className="btn btn-secondary historial-patente-5" onClick={() => setQ(p)}>{p}</button>
               ))}
             </div>
           )}
 
           {clave.length >= 3 && (
-            <div style={{ fontFamily: 'Quantico', fontSize: '0.7em', textTransform: 'uppercase', marginBottom: 10, color: 'var(--muted)' }}>
+            <div className="historial-patente-6">
               {resultados.length} registro(s){patentes.length === 1 && ` · Patente ${patentes[0]}`}{gpsActual && ` · GPS actual: ${gpsActual}`}
             </div>
           )}
 
           {clave.length >= 3 && resultados.length === 0 && (
-            <p style={{ fontFamily: 'Quantico', fontSize: '0.8em', textAlign: 'center', color: 'var(--muted)' }}>Sin registros para "{q.toUpperCase()}"</p>
+            <p className="historial-patente-7">Sin registros para "{q.toUpperCase()}"</p>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="historial-patente-8">
             {resultados.map((r, i) => (
-              <div key={i} className="form-container" style={{ margin: 0, padding: '10px 14px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontFamily: 'Changa', fontWeight: 'bold', fontSize: '0.85em', textTransform: 'uppercase' }}>
+              <div key={i} className="form-container historial-patente-9">
+                <div className="historial-patente-10">
                   <span><Car size={14} style={{ verticalAlign: '-2px' }} /> {r.tipo}</span>
-                  <span style={{ color: 'var(--muted)' }}>{r.fecha ? formatFecha(r.fecha) : 'Sin fecha'} · {r.empresa}</span>
+                  <span className="historial-patente-12">{r.fecha ? formatFecha(r.fecha) : 'Sin fecha'} · {r.empresa}</span>
                 </div>
-                <div style={{ fontFamily: 'Quantico', fontSize: '0.75em', marginTop: 4 }}>
+                <div className="historial-patente-13">
                   {r.cliente && <div><b>Cliente:</b> {r.cliente}</div>}
                   {r.patentes.length > 0 && <div><b>Patente:</b> {r.patentes.join(' → ')}</div>}
-                  {r.detalle && <div style={{ color: 'var(--muted)' }}>{r.detalle}</div>}
+                  {r.detalle && <div className="historial-patente-12">{r.detalle}</div>}
                 </div>
               </div>
             ))}

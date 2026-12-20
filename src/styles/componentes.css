@@ -1,0 +1,1098 @@
+/* ════════════════════════════════════════════════════════════════════════
+   componentes.css — Estilos propios de cada pantalla (antes escritos dentro
+   del código como style={{...}}). Agrupados por archivo: el nombre de la
+   clase indica el componente (ej. validacion-whatsapp-3 → ValidacionWhatsapp.js).
+   Edita aquí para cambiar su aspecto. "html body .x.x" sólo da prioridad
+   (igual que tenía el estilo escrito en el código).
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Agenda.js ─────────────────────────────── */
+html body .agenda-1.agenda-1 {
+  margin-bottom: 10px;
+}
+html body .agenda-2.agenda-2 {
+  padding: 12px;
+}
+html body .agenda-3.agenda-3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+html body .agenda-4.agenda-4 {
+  font-family: Changa;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+html body .agenda-5.agenda-5 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  font-family: Quantico;
+  font-size: 0.75em;
+  text-align: center;
+}
+html body .agenda-6.agenda-6 {
+  color: #9ca3af;
+  font-weight: bold;
+}
+html body .agenda-7.agenda-7 {
+  font-size: 0.75em;
+  font-weight: bold;
+}
+html body .agenda-8.agenda-8 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0 10px;
+  font-family: Quantico;
+  font-size: 0.7em;
+  text-transform: uppercase;
+}
+html body .agenda-9.agenda-9 {
+  cursor: pointer;
+}
+html body .agenda-10.agenda-10 {
+  text-align: center;
+  font-family: Quantico;
+  font-size: 0.8em;
+  color: var(--muted);
+}
+html body .agenda-11.agenda-11 {
+  margin-bottom: 12px;
+}
+html body .agenda-12.agenda-12 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: Changa;
+  font-weight: bold;
+  font-size: 0.9em;
+  text-transform: uppercase;
+}
+html body .agenda-13.agenda-13 {
+  color: var(--muted);
+}
+html body .agenda-14.agenda-14 {
+  font-family: Quantico;
+  font-size: 0.75em;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+html body .agenda-15.agenda-15 {
+  vertical-align: -1px;
+}
+
+/* ── AuthGate.js ─────────────────────────────── */
+html body .auth-gate-1.auth-gate-1 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  font-family: Quantico;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 16px;
+}
+
+/* ── AvisoCopiado.js ─────────────────────────────── */
+html body .aviso-copiado-1.aviso-copiado-1 {
+  margin-bottom: 12px;
+}
+html body .aviso-copiado-2.aviso-copiado-2 {
+  width: 100%;
+}
+html body .aviso-copiado-3.aviso-copiado-3 {
+  color: var(--danger);
+  font-size: 0.75em;
+  margin: 6px 0 0;
+}
+
+/* ── BarcodeScanner.js ─────────────────────────────── */
+html body .barcode-scanner-1.barcode-scanner-1 {
+  font-family: Quantico;
+  font-size: 0.6em;
+  text-transform: uppercase;
+  color: #6b7280;
+  text-align: center;
+  margin: 0 0 8px;
+}
+html body .barcode-scanner-2.barcode-scanner-2 {
+  position: relative;
+}
+html body .barcode-scanner-3.barcode-scanner-3 {
+  pointer-events: none;
+}
+
+/* ── Clientes.js ─────────────────────────────── */
+html body .clientes-1.clientes-1 {
+  margin-bottom: 1rem;
+  font-size: 0.55em;
+  color: #6b7280;
+  font-family: Quantico;
+  text-transform: uppercase;
+}
+
+/* ── Dashboard.js ─────────────────────────────── */
+html body .dashboard-1.dashboard-1 {
+  margin-top: 16px;
+}
+
+/* ── EscanerGPS.js ─────────────────────────────── */
+html body .escaner-gps-1.escaner-gps-1 {
+  font-family: Quantico;
+  font-size: 0.65em;
+  color: #6b7280;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-align: center;
+}
+html body .escaner-gps-2.escaner-gps-2 {
+  width: 100%;
+}
+html body .escaner-gps-3.escaner-gps-3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 10px auto;
+  max-width: 340px;
+}
+html body .escaner-gps-4.escaner-gps-4 {
+  font-family: Quantico;
+  font-size: 0.6em;
+  color: #dc2626;
+  text-transform: uppercase;
+}
+html body .escaner-gps-5.escaner-gps-5 {
+  margin: 12px auto;
+  max-width: 340px;
+}
+html body .escaner-gps-6.escaner-gps-6 {
+  display: flex;
+  gap: 8px;
+}
+html body .escaner-gps-7.escaner-gps-7 {
+  max-width: 360px;
+  margin: 0 auto;
+}
+html body .escaner-gps-8.escaner-gps-8 {
+  background: #f0fdf4;
+  border: 2px solid #86efac;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+html body .escaner-gps-9.escaner-gps-9 {
+  font-family: Quantico;
+  font-size: 0.6em;
+  color: #374151;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+html body .escaner-gps-10.escaner-gps-10 {
+  font-family: Quantico;
+  font-size: 1em;
+  font-weight: bold;
+  color: #065f46;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+html body .escaner-gps-11.escaner-gps-11 {
+  text-align: center;
+  font-weight: bold;
+}
+html body .escaner-gps-12.escaner-gps-12 {
+  display: grid;
+  gap: 10px;
+}
+html body .escaner-gps-13.escaner-gps-13 {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+}
+html body .escaner-gps-14.escaner-gps-14 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+html body .escaner-gps-15.escaner-gps-15 {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+html body .escaner-gps-16.escaner-gps-16 {
+  text-align: center;
+  padding: 40px 20px;
+}
+html body .escaner-gps-17.escaner-gps-17 {
+  width: 72px;
+  height: 72px;
+  background: #dcfce7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+html body .escaner-gps-18.escaner-gps-18 {
+  font-family: Changa;
+  font-size: 1.2em;
+  text-transform: uppercase;
+  color: #065f46;
+  font-weight: bold;
+  margin: 0;
+}
+html body .escaner-gps-19.escaner-gps-19 {
+  font-family: Quantico;
+  font-size: 0.65em;
+  color: #6b7280;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+html body .escaner-gps-20.escaner-gps-20 {
+  font-family: Quantico;
+  font-size: 0.6em;
+  color: #9ca3af;
+  margin-top: 12px;
+}
+
+/* ── FirmaRemota.js ─────────────────────────────── */
+html body .firma-remota-1.firma-remota-1 {
+  font-family: Changa;
+  text-align: center;
+  text-transform: uppercase;
+}
+html body .firma-remota-2.firma-remota-2 {
+  margin-bottom: 16px;
+  background: #f8fafc;
+}
+html body .firma-remota-3.firma-remota-3 {
+  background: white;
+  color: #111827;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+html body .firma-remota-4.firma-remota-4 {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  margin: 6px 0;
+}
+html body .firma-remota-5.firma-remota-5 {
+  width: 100%;
+  border: 1px dashed #9ca3af;
+  border-radius: 8px;
+  touch-action: none;
+  background: #fff;
+}
+html body .firma-remota-6.firma-remota-6 {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.72em;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+/* ── FotosTrabajo.js ─────────────────────────────── */
+html body .fotos-trabajo-1.fotos-trabajo-1 {
+  display: none;
+}
+html body .fotos-trabajo-2.fotos-trabajo-2 {
+  grid-column: span 2;
+}
+html body .fotos-trabajo-3.fotos-trabajo-3 {
+  margin-top: 14px;
+}
+html body .fotos-trabajo-4.fotos-trabajo-4 {
+  resize: vertical;
+}
+html body .fotos-trabajo-5.fotos-trabajo-5 {
+  margin-bottom: 1rem;
+  font-size: 0.55em;
+  color: #6b7280;
+  font-family: Quantico;
+  text-transform: uppercase;
+}
+html body .fotos-trabajo-6.fotos-trabajo-6 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+html body .fotos-trabajo-7.fotos-trabajo-7 {
+  font-family: Changa;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+html body .fotos-trabajo-8.fotos-trabajo-8 {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+/* ── Ganancias.js ─────────────────────────────── */
+html body .ganancias-1.ganancias-1 {
+  margin: 0;
+  padding: 10px 12px;
+  text-align: center;
+}
+html body .ganancias-2.ganancias-2 {
+  font-family: Quantico;
+  font-size: 0.65em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+html body .ganancias-3.ganancias-3 {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+html body .ganancias-4.ganancias-4 {
+  flex: 1;
+  min-width: 160px;
+}
+html body .ganancias-5.ganancias-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+html body .ganancias-6.ganancias-6 {
+  font-family: Quantico;
+  font-size: 0.6em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+html body .ganancias-7.ganancias-7 {
+  padding: 10px 14px;
+}
+html body .ganancias-8.ganancias-8 {
+  font-family: Quantico;
+  font-size: 0.72em;
+  margin: 6px 0;
+}
+html body .ganancias-9.ganancias-9 {
+  display: flex;
+  justify-content: space-between;
+}
+html body .ganancias-10.ganancias-10 {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(156,163,175,0.25);
+}
+html body .ganancias-11.ganancias-11 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── HistorialPatente.js ─────────────────────────────── */
+html body .historial-patente-1.historial-patente-1 {
+  position: relative;
+  margin-bottom: 14px;
+}
+html body .historial-patente-2.historial-patente-2 {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #9ca3af;
+}
+html body .historial-patente-3.historial-patente-3 {
+  padding-left: 36px;
+  text-transform: uppercase;
+}
+html body .historial-patente-4.historial-patente-4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+html body .historial-patente-5.historial-patente-5 {
+  font-size: 0.7em;
+  padding: 4px 10px;
+}
+html body .historial-patente-6.historial-patente-6 {
+  font-family: Quantico;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+html body .historial-patente-7.historial-patente-7 {
+  font-family: Quantico;
+  font-size: 0.8em;
+  text-align: center;
+  color: var(--muted);
+}
+html body .historial-patente-8.historial-patente-8 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html body .historial-patente-9.historial-patente-9 {
+  margin: 0;
+  padding: 10px 14px;
+}
+html body .historial-patente-10.historial-patente-10 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: Changa;
+  font-weight: bold;
+  font-size: 0.85em;
+  text-transform: uppercase;
+}
+html body .historial-patente-11.historial-patente-11 {
+  vertical-align: -2px;
+}
+html body .historial-patente-12.historial-patente-12 {
+  color: var(--muted);
+}
+html body .historial-patente-13.historial-patente-13 {
+  font-family: Quantico;
+  font-size: 0.75em;
+  margin-top: 4px;
+}
+
+/* ── Home.js ─────────────────────────────── */
+html body .home-1.home-1 {
+  gap: 5px;
+}
+html body .home-2.home-2 {
+  position: relative;
+}
+html body .home-3.home-3 {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #dc2626;
+  color: #fff;
+  border-radius: 999px;
+  font-family: Quantico;
+  font-size: 0.65em;
+  font-weight: bold;
+  padding: 2px 8px;
+}
+
+/* ── Login.js ─────────────────────────────── */
+html body .login-1.login-1 {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+html body .login-2.login-2 {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+html body .login-3.login-3 {
+  height: 70px;
+  margin: 0 auto 4px;
+}
+html body .login-4.login-4 {
+  font-family: Changa;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+html body .login-5.login-5 {
+  justify-content: center;
+}
+html body .login-6.login-6 {
+  font-family: Quantico;
+  font-size: 0.7em;
+  color: #dc2626;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Materiales.js ─────────────────────────────── */
+html body .materiales-1.materiales-1 {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+html body .materiales-2.materiales-2 {
+  background: var(--warn-bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+html body .materiales-3.materiales-3 {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+html body .materiales-4.materiales-4 {
+  font-family: Quantico;
+  font-size: 0.75em;
+  color: var(--warn-fg);
+  text-transform: uppercase;
+}
+html body .materiales-5.materiales-5 {
+  background: var(--danger-bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+html body .materiales-6.materiales-6 {
+  font-family: Changa;
+  font-weight: bold;
+  color: #dc2626;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  margin: 0;
+}
+html body .materiales-7.materiales-7 {
+  font-family: Quantico;
+  color: #7f1d1d;
+  font-size: 0.6em;
+  text-transform: uppercase;
+  margin: 4px 0 0;
+}
+html body .materiales-8.materiales-8 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(96px,1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+html body .materiales-9.materiales-9 {
+  margin-bottom: 12px;
+}
+html body .materiales-10.materiales-10 {
+  display: flex;
+  gap: 0.5rem;
+}
+html body .materiales-11.materiales-11 {
+  flex: 1;
+}
+html body .materiales-12.materiales-12 {
+  padding: 0.5rem;
+  min-width: auto;
+}
+html body .materiales-13.materiales-13 {
+  text-align: center;
+  font-family: Quantico;
+  font-size: 0.6em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  padding: 24px 0;
+}
+html body .materiales-14.materiales-14 {
+  width: 36px;
+  text-align: center;
+}
+html body .materiales-15.materiales-15 {
+  text-align: center;
+}
+
+/* ── OrdenesTrabajo.js ─────────────────────────────── */
+html body .ordenes-trabajo-1.ordenes-trabajo-1 {
+  position: relative;
+}
+html body .ordenes-trabajo-2.ordenes-trabajo-2 {
+  flex-shrink: 0;
+}
+html body .ordenes-trabajo-3.ordenes-trabajo-3 {
+  background: #25d366;
+  border-color: #25d366;
+}
+html body .ordenes-trabajo-4.ordenes-trabajo-4 {
+  position: relative;
+  flex: 1;
+}
+html body .ordenes-trabajo-5.ordenes-trabajo-5 {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+html body .ordenes-trabajo-6.ordenes-trabajo-6 {
+  padding-left: 28px;
+}
+html body .ordenes-trabajo-7.ordenes-trabajo-7 {
+  max-width: 160px;
+}
+html body .ordenes-trabajo-8.ordenes-trabajo-8 {
+  font-weight: 700;
+}
+html body .ordenes-trabajo-9.ordenes-trabajo-9 {
+  color: #d97706;
+  font-weight: 700;
+}
+html body .ordenes-trabajo-10.ordenes-trabajo-10 {
+  font-size: 0.6em;
+  padding: 3px 7px;
+}
+html body .ordenes-trabajo-11.ordenes-trabajo-11 {
+  font-size: 0.6em;
+  color: #9ca3af;
+  margin-top: 8px;
+  font-family: quantico;
+  text-align: center;
+}
+html body .ordenes-trabajo-12.ordenes-trabajo-12 {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 420px;
+  background: #f8fafc;
+}
+html body .ordenes-trabajo-13.ordenes-trabajo-13 {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 12px;
+  max-width: 440px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+html body .ordenes-trabajo-14.ordenes-trabajo-14 {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+html body .ordenes-trabajo-15.ordenes-trabajo-15 {
+  font-size: 0.65em;
+}
+html body .ordenes-trabajo-16.ordenes-trabajo-16 {
+  font-size: 0.65em;
+  display: flex;
+  gap: 8px;
+}
+html body .ordenes-trabajo-17.ordenes-trabajo-17 {
+  font-family: Quantico;
+  font-size: 0.55em;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+html body .ordenes-trabajo-18.ordenes-trabajo-18 {
+  grid-column: span 2;
+}
+html body .ordenes-trabajo-19.ordenes-trabajo-19 {
+  font-family: quantico;
+  font-size: 0.6em;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+html body .ordenes-trabajo-20.ordenes-trabajo-20 {
+  resize: vertical;
+}
+html body .ordenes-trabajo-21.ordenes-trabajo-21 {
+  font-size: 0.85em;
+  padding: 8px 20px;
+}
+html body .ordenes-trabajo-22.ordenes-trabajo-22 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html body .ordenes-trabajo-23.ordenes-trabajo-23 {
+  font-size: 0.85em;
+  padding: 10px 20px;
+}
+html body .ordenes-trabajo-24.ordenes-trabajo-24 {
+  display: flex;
+  justify-content: center;
+}
+html body .ordenes-trabajo-25.ordenes-trabajo-25 {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+html body .ordenes-trabajo-26.ordenes-trabajo-26 {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+html body .ordenes-trabajo-27.ordenes-trabajo-27 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+html body .ordenes-trabajo-28.ordenes-trabajo-28 {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font-family: quantico;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  color: #92400e;
+}
+html body .ordenes-trabajo-29.ordenes-trabajo-29 {
+  font-family: quantico;
+  font-size: 0.7em;
+  color: #374151;
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+html body .ordenes-trabajo-30.ordenes-trabajo-30 {
+  text-align: center;
+}
+html body .ordenes-trabajo-31.ordenes-trabajo-31 {
+  font-family: quantico;
+  font-size: 0.68em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin: 0 0 8px;
+}
+html body .ordenes-trabajo-32.ordenes-trabajo-32 {
+  font-size: 0.85em;
+  padding: 10px 24px;
+}
+html body .ordenes-trabajo-33.ordenes-trabajo-33 {
+  text-align: center;
+  font-family: quantico;
+  font-size: 0.6em;
+  color: #ef4444;
+  margin-top: 6px;
+}
+html body .ordenes-trabajo-34.ordenes-trabajo-34 {
+  font-family: quantico;
+  font-size: 0.75em;
+  text-transform: uppercase;
+}
+html body .ordenes-trabajo-35.ordenes-trabajo-35 {
+  max-width: 320px;
+  margin: 0 auto 10px;
+}
+html body .ordenes-trabajo-36.ordenes-trabajo-36 {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+html body .ordenes-trabajo-37.ordenes-trabajo-37 {
+  font-family: quantico;
+  font-size: 0.62em;
+  color: #6b7280;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+html body .ordenes-trabajo-38.ordenes-trabajo-38 {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+html body .ordenes-trabajo-39.ordenes-trabajo-39 {
+  width: 100%;
+  background: #f8fafc;
+}
+html body .ordenes-trabajo-40.ordenes-trabajo-40 {
+  margin: 16px 0;
+  border: 2px dashed #d1d5db;
+}
+html body .ordenes-trabajo-41.ordenes-trabajo-41 {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 420px;
+  background: #f8fafc;
+}
+
+/* ── Trabajos.js ─────────────────────────────── */
+html body .trabajos-1.trabajos-1 {
+  margin-left: 8px;
+  font-size: 0.85em;
+  color: #16a34a;
+  font-weight: bold;
+}
+html body .trabajos-2.trabajos-2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html body .trabajos-3.trabajos-3 {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+html body .trabajos-4.trabajos-4 {
+  font-size: 0.95em;
+  padding: 4px 10px;
+}
+html body .trabajos-5.trabajos-5 {
+  margin-bottom: 12px;
+}
+html body .trabajos-6.trabajos-6 {
+  display: block;
+  font-family: Quantico;
+  font-size: 0.6em;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #1e40af;
+  margin-bottom: 4px;
+}
+html body .trabajos-7.trabajos-7 {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+html body .trabajos-8.trabajos-8 {
+  color: #3b82f6;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+html body .trabajos-9.trabajos-9 {
+  font-family: Quantico;
+  font-size: 0.65em;
+  color: #1e40af;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+html body .trabajos-10.trabajos-10 {
+  position: relative;
+}
+html body .trabajos-11.trabajos-11 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  text-align: left;
+}
+html body .trabajos-12.trabajos-12 {
+  flex: 1;
+}
+html body .trabajos-13.trabajos-13 {
+  text-transform: uppercase;
+}
+html body .trabajos-14.trabajos-14 {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+html body .trabajos-15.trabajos-15 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+html body .trabajos-16.trabajos-16 {
+  font-family: Russo One;
+  font-size: 1.5em;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+html body .trabajos-17.trabajos-17 {
+  font-family: Changa;
+  font-size: 1.1em;
+  color: var(--muted);
+}
+html body .trabajos-18.trabajos-18 {
+  margin-bottom: 1rem;
+  font-size: 0.55em;
+  color: var(--muted);
+  font-family: Quantico;
+  text-transform: uppercase;
+}
+html body .trabajos-19.trabajos-19 {
+  font-size: 0.55em;
+}
+html body .trabajos-20.trabajos-20 {
+  opacity: 0.5;
+}
+html body .trabajos-21.trabajos-21 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+html body .trabajos-22.trabajos-22 {
+  margin: 0;
+}
+html body .trabajos-23.trabajos-23 {
+  display: flex;
+  gap: 4px;
+}
+
+/* ── ValidacionWhatsapp.js ─────────────────────────────── */
+html body .validacion-whatsapp-1.validacion-whatsapp-1 {
+  position: relative;
+}
+html body .validacion-whatsapp-2.validacion-whatsapp-2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+  min-height: 36px;
+  gap: 6px;
+  font-size: 0.8em;
+}
+html body .validacion-whatsapp-3.validacion-whatsapp-3 {
+  flex-shrink: 0;
+}
+html body .validacion-whatsapp-4.validacion-whatsapp-4 {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  padding: 6px;
+}
+html body .validacion-whatsapp-5.validacion-whatsapp-5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: Quantico;
+}
+html body .validacion-whatsapp-6.validacion-whatsapp-6 {
+  accent-color: #507cdd;
+}
+html body .validacion-whatsapp-7.validacion-whatsapp-7 {
+  text-transform: uppercase;
+}
+html body .validacion-whatsapp-8.validacion-whatsapp-8 {
+  width: 16px;
+  height: 16px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+html body .validacion-whatsapp-9.validacion-whatsapp-9 {
+  resize: vertical;
+}
+html body .validacion-whatsapp-10.validacion-whatsapp-10 {
+  border-left: 4px solid #25D366;
+}
+html body .validacion-whatsapp-11.validacion-whatsapp-11 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html body .validacion-whatsapp-12.validacion-whatsapp-12 {
+  font-size: 0.7em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html body .validacion-whatsapp-13.validacion-whatsapp-13 {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+html body .validacion-whatsapp-14.validacion-whatsapp-14 {
+  flex: 1;
+  min-width: 0;
+}
+html body .validacion-whatsapp-15.validacion-whatsapp-15 {
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 0.8em;
+  white-space: pre-wrap;
+  color: #166534;
+  line-height: 1.6;
+}
+html body .validacion-whatsapp-16.validacion-whatsapp-16 {
+  background-color: #25D366;
+  border-color: #25D366;
+}
+html body .validacion-whatsapp-17.validacion-whatsapp-17 {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  font-family: Quantico;
+  font-size: 0.65em;
+  color: #166534;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+html body .validacion-whatsapp-18.validacion-whatsapp-18 {
+  flex: 1;
+}
+html body .validacion-whatsapp-19.validacion-whatsapp-19 {
+  font-size: 0.7em;
+  padding: 4px 10px;
+  text-transform: uppercase;
+}
+
+/* ── ValoresTrabajos.js ─────────────────────────────── */
+html body .valores-trabajos-1.valores-trabajos-1 {
+  margin-bottom: 1rem;
+}
+html body .valores-trabajos-2.valores-trabajos-2 {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+html body .valores-trabajos-3.valores-trabajos-3 {
+  font-weight: bold;
+  background: rgba(59,130,246,0.08);
+}
+html body .valores-trabajos-4.valores-trabajos-4 {
+  font-family: Quantico;
+  font-size: 0.6em;
+  color: #6b7280;
+  text-transform: uppercase;
+  margin-top: 10px;
+}

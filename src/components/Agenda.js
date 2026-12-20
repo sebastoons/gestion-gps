@@ -136,7 +136,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
             <div className="form-container blue">
               <div className="form-title">Nueva visita</div>
               <label className="filter-label">Empresa</label>
-              <select className="form-select" value={empresa} onChange={e => setEmpresa(e.target.value)} style={{ marginBottom: 10 }}>
+              <select className="form-select agenda-1" value={empresa} onChange={e => setEmpresa(e.target.value)}>
                 {empresas.map(e => <option key={e}>{e}</option>)}
               </select>
               <label className="filter-label">Texto de la coordinación</label>
@@ -182,14 +182,14 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
           )}
 
           {/* Calendario */}
-          <div className="form-container" style={{ padding: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+          <div className="form-container agenda-2">
+            <div className="agenda-3">
               <button className="btn btn-secondary cal-nav" style={chip} onClick={() => setMes(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}><ChevronLeft size={14} /></button>
-              <span style={{ fontFamily: 'Changa', fontWeight: 'bold', textTransform: 'uppercase' }}>{MESES[mes.getMonth()]} {mes.getFullYear()}</span>
+              <span className="agenda-4">{MESES[mes.getMonth()]} {mes.getFullYear()}</span>
               <button className="btn btn-secondary cal-nav" style={chip} onClick={() => setMes(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}><ChevronRight size={14} /></button>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, fontFamily: 'Quantico', fontSize: '0.75em', textAlign: 'center' }}>
-              {DIAS.map((d, i) => <div key={i} style={{ color: '#9ca3af', fontWeight: 'bold' }}>{d}</div>)}
+            <div className="agenda-5">
+              {DIAS.map((d, i) => <div className="agenda-6" key={i}>{d}</div>)}
               {celdas.map((c, i) => {
                 if (!c) return <div key={i} />;
                 const n = (porDia[c] || []).filter(v => v.estado !== 'realizada').length;
@@ -200,39 +200,39 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
                     border: c === hoy ? '2px solid #3b82f6' : '1px solid transparent',
                     background: sel ? '#3b82f6' : n ? 'rgba(59,130,246,0.15)' : 'transparent', color: sel ? '#fff' : 'inherit',
                   }}>
-                    {+c.slice(8)}{n > 0 && <div style={{ fontSize: '0.75em', fontWeight: 'bold' }}>● {n}</div>}
+                    {+c.slice(8)}{n > 0 && <div className="agenda-7">● {n}</div>}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '6px 0 10px', fontFamily: 'Quantico', fontSize: '0.7em', textTransform: 'uppercase' }}>
+          <div className="agenda-8">
             <span>{dia ? fechaLarga(dia) : 'Próximas visitas'}</span>
             {dia ? <button className="btn btn-secondary" style={chip} onClick={() => setDia(null)}>Ver próximas</button>
-              : <label style={{ cursor: 'pointer' }}><input type="checkbox" checked={verRealizadas} onChange={e => setVerRealizadas(e.target.checked)} /> Incluir realizadas</label>}
+              : <label className="agenda-9"><input type="checkbox" checked={verRealizadas} onChange={e => setVerRealizadas(e.target.checked)} /> Incluir realizadas</label>}
           </div>
 
-          {lista.length === 0 && <p style={{ textAlign: 'center', fontFamily: 'Quantico', fontSize: '0.8em', color: 'var(--muted)' }}>Sin visitas</p>}
+          {lista.length === 0 && <p className="agenda-10">Sin visitas</p>}
 
           {Object.entries(grupos).map(([f, vs]) => (
-            <div key={f} style={{ marginBottom: 12 }}>
+            <div className="agenda-11" key={f}>
               {!dia && <div style={{ fontFamily: 'Changa', fontWeight: 'bold', fontSize: '0.8em', textTransform: 'uppercase', color: f === hoy ? '#3b82f6' : '#6b7280', margin: '4px 0' }}>
                 {f === hoy ? 'Hoy · ' : ''}{fechaLarga(f)}</div>}
               {vs.map(v => (
                 <div key={v.id} className="form-container" style={{ margin: '0 0 8px', padding: '10px 14px', opacity: v.estado === 'realizada' ? 0.55 : 1 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', fontFamily: 'Changa', fontWeight: 'bold', fontSize: '0.9em', textTransform: 'uppercase' }}>
-                    <span>{v.hora || v.franja || 'Sin hora'} · {v.cliente}{v.compania && <span style={{ color: 'var(--muted)' }}> · {v.compania}</span>}</span>
-                    <span style={{ color: 'var(--muted)' }}>{v.empresa}{v.estado === 'realizada' && ' · ✓ realizada'}</span>
+                  <div className="agenda-12">
+                    <span>{v.hora || v.franja || 'Sin hora'} · {v.cliente}{v.compania && <span className="agenda-13"> · {v.compania}</span>}</span>
+                    <span className="agenda-13">{v.empresa}{v.estado === 'realizada' && ' · ✓ realizada'}</span>
                   </div>
-                  <div style={{ fontFamily: 'Quantico', fontSize: '0.75em', marginTop: 4, lineHeight: 1.6 }}>
+                  <div className="agenda-14">
                     {v.direccion && <div><MapPin size={12} style={{ verticalAlign: '-1px' }} /> <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.direccion)}`} target="_blank" rel="noreferrer">{v.direccion}</a></div>}
                     {(v.contactoNombre || v.contactoTelefono) && <div><Phone size={12} style={{ verticalAlign: '-1px' }} /> {v.contactoNombre}
                       {v.contactoTelefono && <> · <a href={`tel:+${v.contactoTelefono}`}>+{v.contactoTelefono}</a> · <a href={`https://wa.me/${v.contactoTelefono}`} target="_blank" rel="noreferrer">WhatsApp</a></>}</div>}
                     {(v.vehiculos || []).length > 0 && <div><b>Vehículos:</b> {v.vehiculos.map(x => [x.patente, x.vehiculo].filter(Boolean).join(' ')).join(', ')}</div>}
                     {v.servicio && <div><b>Servicio:</b> {v.servicio}</div>}
                     {(v.tecnico || v.coordinador) && <div><b>Instala:</b> {v.tecnico || '-'} · <b>Coordinó:</b> {v.coordinador || '-'}</div>}
-                    {v.observaciones && <div style={{ color: 'var(--muted)' }}>{v.observaciones}</div>}
+                    {v.observaciones && <div className="agenda-13">{v.observaciones}</div>}
                   </div>
                   <div className="acciones-visita">
                     {calendarConfigurado()

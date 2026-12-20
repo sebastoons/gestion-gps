@@ -26,6 +26,7 @@ import { cargarUF } from './lib/uf';
 import { ufDelMes } from './utils/uf';
 import './styles/Common.css';
 import './styles/theme.css';
+import './styles/componentes.css';
 
 // ── Gestión de empresas ───────────────────────────────────────────────────────
 const EmpresasModal = ({ empresas, setEmpresas, onRemove, onClose }) => {

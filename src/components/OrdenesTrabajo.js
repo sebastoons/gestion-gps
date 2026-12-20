@@ -113,7 +113,7 @@ const AccesoriosDropdown = ({ selected, onChange }) => {
   },[]);
   const toggle = acc => onChange(selected.includes(acc)?selected.filter(a=>a!==acc):[...selected,acc]);
   return (
-    <div ref={ref} style={{position:'relative'}}>
+    <div className="ordenes-trabajo-1" ref={ref}>
       <div className="acc-trigger" onClick={()=>setOpen(!open)}>
         <span>{selected.length===0?'Seleccionar accesorios...':selected.join(', ')}</span>
         <ChevronDown size={13} style={{flexShrink:0}}/>
@@ -364,7 +364,7 @@ const BotonesEnvio = ({ elementId, datos, enviando, setEnviando, preparar, alTer
   };
   return (
     <>
-      <button className="btn btn-success" disabled={enviando} style={{ background:'#25d366', borderColor:'#25d366' }} onClick={() => enviar('whatsapp')}>
+      <button className="btn btn-success ordenes-trabajo-3" disabled={enviando} onClick={() => enviar('whatsapp')}>
         <Send size={size}/> {enviando ? 'Preparando...' : 'WhatsApp'}
       </button>
       <button className="btn btn-secondary" disabled={enviando} onClick={() => enviar('correo')}>
@@ -620,11 +620,11 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
             </div>
           )}
           <div className="ot-filter-bar">
-            <div style={{position:'relative',flex:1}}>
+            <div className="ordenes-trabajo-4">
               <Search size={13} style={{position:'absolute',left:8,top:'50%',transform:'translateY(-50%)',color:'#9ca3af'}}/>
-              <input className="search-input" style={{paddingLeft:28}} placeholder="Buscar PPU, cliente, N°..." value={search} onChange={e=>setSearch(e.target.value)}/>
+              <input className="search-input ordenes-trabajo-6" placeholder="Buscar PPU, cliente, N°..." value={search} onChange={e=>setSearch(e.target.value)}/>
             </div>
-            <select className="form-select" style={{maxWidth:160}} value={filterMes} onChange={e=>setFilterMes(e.target.value)}>
+            <select className="form-select ordenes-trabajo-7" value={filterMes} onChange={e=>setFilterMes(e.target.value)}>
               <option value="">Todos (6 meses)</option>
               {getMeses().map(m=><option key={m} value={m}>{m}</option>)}
             </select>
@@ -638,13 +638,13 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
                 {filteredOTs.length===0&&<tr><td colSpan={8} className="empty-state">Sin órdenes en el período</td></tr>}
                 {filteredOTs.map(ot=>(
                   <tr key={ot.id}>
-                    <td style={{fontWeight:700}}>{ot.numero}</td><td>{ot.empresa}</td><td>{formatFecha(ot.fecha)}</td>
-                    <td>{ot.firmaPendiente ? <span style={{color:'#d97706',fontWeight:700}}>⏳ Firma pendiente</span> : ot.cliente}</td><td>{ot.ppu}</td><td>{ot.tipoServicio}</td><td>{ot.tecnico}</td>
+                    <td className="ordenes-trabajo-8">{ot.numero}</td><td>{ot.empresa}</td><td>{formatFecha(ot.fecha)}</td>
+                    <td>{ot.firmaPendiente ? <span className="ordenes-trabajo-9">⏳ Firma pendiente</span> : ot.cliente}</td><td>{ot.ppu}</td><td>{ot.tipoServicio}</td><td>{ot.tecnico}</td>
                     <td><div className="table-actions">
-                      {ot.firmaPendiente&&<button className="btn btn-success" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>reenviarEnlace(ot)}><Link2 size={11}/> Enlace</button>}
-                      <button className="btn btn-secondary" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>setPreviewOT(ot)}><Eye size={11}/> Ver</button>
-                      <button className="btn btn-primary" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>downloadHistoryItem(ot,'pdf')} disabled={downloading}><Download size={11}/> PDF</button>
-                      <button className="btn btn-secondary" style={{fontSize:'0.6em',padding:'3px 7px'}} onClick={()=>downloadHistoryItem(ot,'img')} disabled={downloading}><FileImage size={11}/> JPG</button>
+                      {ot.firmaPendiente&&<button className="btn btn-success ordenes-trabajo-10" onClick={()=>reenviarEnlace(ot)}><Link2 size={11}/> Enlace</button>}
+                      <button className="btn btn-secondary ordenes-trabajo-10" onClick={()=>setPreviewOT(ot)}><Eye size={11}/> Ver</button>
+                      <button className="btn btn-primary ordenes-trabajo-10" onClick={()=>downloadHistoryItem(ot,'pdf')} disabled={downloading}><Download size={11}/> PDF</button>
+                      <button className="btn btn-secondary ordenes-trabajo-10" onClick={()=>downloadHistoryItem(ot,'img')} disabled={downloading}><FileImage size={11}/> JPG</button>
                       <button className="action-btn delete" onClick={()=>deleteOT(ot.id)}><Trash2 size={14}/></button>
                     </div></td>
                   </tr>
@@ -652,11 +652,11 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
               </tbody>
             </table>
           </div>
-          <p style={{fontSize:'0.6em',color:'#9ca3af',marginTop:8,fontFamily:'quantico',textAlign:'center'}}>Últimos 6 meses</p>
+          <p className="ordenes-trabajo-11">Últimos 6 meses</p>
         </div>
       </div>
       {historyOT&&(
-        <div style={{position:'absolute',left:'-9999px',top:0,width:'420px',background:'#f8fafc'}}>
+        <div className="ordenes-trabajo-12">
           <div id="ot-history-render">
             <OTDoc ot={historyOT} numero={historyOT.numero} empresa={historyOT.empresa}
               nombreCliente={historyOT.nombreCliente} receptor={historyOT.cliente} correo={historyOT.correoCliente} firma={historyOT.firma} aceptacion={historyOT.aceptacion}/>
@@ -665,16 +665,16 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       )}
       {previewOT&&(
         <div className="modal-overlay" onClick={()=>setPreviewOT(null)}>
-          <div style={{background:'#f8fafc',borderRadius:12,padding:12,maxWidth:440,width:'100%',maxHeight:'90vh',overflowY:'auto'}} onClick={e=>e.stopPropagation()}>
-            <div style={{display:'flex',justifyContent:'flex-end',gap:8,marginBottom:8}}>
-              <button className="btn btn-primary" style={{fontSize:'0.65em'}} onClick={()=>downloadHistoryItem(previewOT,'pdf')} disabled={downloading}><Download size={12}/> PDF</button>
-              <button className="btn btn-secondary" style={{fontSize:'0.65em'}} onClick={()=>downloadHistoryItem(previewOT,'img')} disabled={downloading}><FileImage size={12}/> JPG</button>
-              <span style={{fontSize:'0.65em',display:'flex',gap:8}}>
+          <div className="ordenes-trabajo-13" onClick={e=>e.stopPropagation()}>
+            <div className="ordenes-trabajo-14">
+              <button className="btn btn-primary ordenes-trabajo-15" onClick={()=>downloadHistoryItem(previewOT,'pdf')} disabled={downloading}><Download size={12}/> PDF</button>
+              <button className="btn btn-secondary ordenes-trabajo-15" onClick={()=>downloadHistoryItem(previewOT,'img')} disabled={downloading}><FileImage size={12}/> JPG</button>
+              <span className="ordenes-trabajo-16">
                 <BotonesEnvio elementId="ot-history-render" size={12} enviando={enviando||downloading} setEnviando={setEnviando}
                   preparar={async()=>{ setHistoryOT(previewOT); await new Promise(r=>setTimeout(r,600)); }} alTerminar={()=>setHistoryOT(null)}
                   datos={{numero:previewOT.numero,empresa:previewOT.empresa,nombreCliente:previewOT.nombreCliente,telefono:previewOT.telefonoCliente,correo:previewOT.correoCliente}}/>
               </span>
-              <button className="btn btn-secondary" style={{fontSize:'0.65em'}} onClick={()=>setPreviewOT(null)}><X size={12}/> Cerrar</button>
+              <button className="btn btn-secondary ordenes-trabajo-15" onClick={()=>setPreviewOT(null)}><X size={12}/> Cerrar</button>
             </div>
             <OTDoc ot={previewOT} numero={previewOT.numero} empresa={previewOT.empresa}
               nombreCliente={previewOT.nombreCliente} receptor={previewOT.cliente} correo={previewOT.correoCliente} firma={previewOT.firma} aceptacion={previewOT.aceptacion}/>
@@ -701,7 +701,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
                   {empresas.map(e=><option key={e}>{e}</option>)}
                 </select>
                 {sessionOTs.length>0 && (
-                  <p style={{fontFamily:'Quantico',fontSize:'0.55em',color:'#9ca3af',textTransform:'uppercase',marginTop:4}}>
+                  <p className="ordenes-trabajo-17">
                     Ya hay OT guardadas en esta sesión — la empresa no se puede cambiar a mitad de camino
                   </p>
                 )}
@@ -717,7 +717,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
           <div className="form-container blue">
             <div className="form-title">Datos del Servicio</div>
             <div className="form-grid three-cols">
-              <div style={{gridColumn:'span 2'}}><label className="filter-label">Cliente</label>
+              <div className="ordenes-trabajo-18"><label className="filter-label">Cliente</label>
                 <input className="form-input" value={currentOT.nombreCliente}
                   onChange={e=>setOTField('nombreCliente',e.target.value)} placeholder="Empresa/cliente para el que se hace el trabajo"/>
               </div>
@@ -814,7 +814,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
                     <input className="form-input" value={currentOT.imeiOut} onChange={e=>setOTField('imeiOut',e.target.value)}/>
                   </div>
                 )}
-                <div style={{gridColumn:'span 2'}}>
+                <div className="ordenes-trabajo-18">
                   <label className="filter-label">Accesorios Instalados</label>
                   <AccesoriosDropdown selected={currentOT.accesoriosGPS} onChange={v=>setOTField('accesoriosGPS',v)}/>
                 </div>
@@ -823,7 +823,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
 
             <div className="form-container">
               <div className="form-title">Check List del Vehículo</div>
-              <p style={{fontFamily:'quantico',fontSize:'0.6em',color:'#6b7280',marginBottom:8}}>Gris=N/A → Verde=Bueno → Rojo=Detalle</p>
+              <p className="ordenes-trabajo-19">Gris=N/A → Verde=Bueno → Rojo=Detalle</p>
               <div className="cl-grid">
                 {CHECKLIST_ITEMS.map(item=>(
                   <ChecklistRow key={item} item={item}
@@ -837,12 +837,12 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
 
           <div className="form-container">
             <div className="form-title">Observaciones</div>
-            <textarea className="form-input" rows={3} value={currentOT.observaciones}
-              onChange={e=>setOTField('observaciones',e.target.value)} style={{resize:'vertical'}}/>
+            <textarea className="form-input ordenes-trabajo-20" rows={3} value={currentOT.observaciones}
+              onChange={e=>setOTField('observaciones',e.target.value)}/>
           </div>
 
           <div className="form-actions">
-            <button className="btn btn-success" style={{fontSize:'0.85em',padding:'8px 20px'}} onClick={saveCurrentOT}>
+            <button className="btn btn-success ordenes-trabajo-21" onClick={saveCurrentOT}>
               <Check size={15}/> Guardar OT
             </button>
           </div>
@@ -853,14 +853,14 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
 
   // ── CONFIRM ───────────────────────────────────────────────────────────────
   if(step==='confirm') return (
-    <div className="page-container" style={{display:'flex',alignItems:'center',justifyContent:'center'}}>
+    <div className="page-container ordenes-trabajo-22">
       <div className="ot-confirm-card">
         <Check size={40} color="#16a34a"/>
         <h2 className="ot-confirm-title">OT Guardada</h2>
         <p className="ot-confirm-sub">{sessionOTs.length} OT{sessionOTs.length!==1?'s':''} en esta sesión.<br/>¿Necesitas crear otra OT?<br/><small>(Ubicación y técnico se copiarán)</small></p>
         <div className="ot-confirm-actions">
-          <button className="btn btn-primary" style={{fontSize:'0.85em',padding:'10px 20px'}} onClick={addAnotherOT}><Plus size={15}/> Agregar otra OT</button>
-          <button className="btn btn-success" style={{fontSize:'0.85em',padding:'10px 20px'}} onClick={()=>setStep('cliente')}><Check size={15}/> Datos del cliente</button>
+          <button className="btn btn-primary ordenes-trabajo-23" onClick={addAnotherOT}><Plus size={15}/> Agregar otra OT</button>
+          <button className="btn btn-success ordenes-trabajo-23" onClick={()=>setStep('cliente')}><Check size={15}/> Datos del cliente</button>
         </div>
       </div>
     </div>
@@ -898,37 +898,36 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
 
           <div className="form-container">
             <div className="form-title">Firma del Cliente</div>
-            <div style={{display:'flex',justifyContent:'center'}}>
+            <div className="ordenes-trabajo-24">
               <div className="ot-canvas-wrapper">
                 <canvas ref={canvasRef} width={400} height={220} className="ot-canvas"
                   onMouseDown={startDraw} onMouseMove={draw} onMouseUp={endDraw} onMouseLeave={endDraw}
                   onTouchStart={startDraw} onTouchMove={draw} onTouchEnd={endDraw}/>
               </div>
             </div>
-            <div style={{display:'flex',justifyContent:'center',marginTop:8}}>
+            <div className="ordenes-trabajo-25">
               <button className="btn btn-secondary" onClick={clearFirma}><X size={12}/> Limpiar</button>
             </div>
           </div>
 
-          <div className="form-container form-container-acept" style={{borderColor:'#f59e0b',background:'#fffbeb'}}>
-            <div style={{display:'flex',alignItems:'center',gap:10}}>
+          <div className="form-container form-container-acept ordenes-trabajo-26">
+            <div className="ordenes-trabajo-27">
               <button type="button" className={`acept-btn${aceptacion?' acept-btn--on':''}`} style={{background:aceptacion?'#16a34a':undefined,borderColor:aceptacion?'#16a34a':'#d97706'}} onClick={()=>setAceptacion(!aceptacion)}>
                 {aceptacion&&<Check size={14} color="white"/>}
               </button>
-              <button type="button" onClick={()=>setMostrarDeclaracion(v=>!v)}
-                style={{background:'none',border:'none',cursor:'pointer',display:'flex',alignItems:'center',gap:4,padding:0,fontFamily:'quantico',fontSize:'0.7em',textTransform:'uppercase',color:'#92400e'}}>
+              <button className="ordenes-trabajo-28" type="button" onClick={()=>setMostrarDeclaracion(v=>!v)}>
                 Declaración {mostrarDeclaracion?<ChevronUp size={13}/>:<ChevronDown size={13}/>}
               </button>
             </div>
             {mostrarDeclaracion&&(
-              <p style={{fontFamily:'quantico',fontSize:'0.7em',color:'#374151',lineHeight:1.6,margin:'8px 0 0'}}>
+              <p className="ordenes-trabajo-29">
                 Declaro haber recibido el vehículo en las condiciones técnicas descritas en la presente orden, conforme a las actividades realizadas, sin observaciones ni reclamos respecto a la intervención efectuada.
               </p>
             )}
           </div>
 
-          <div className="form-container" style={{textAlign:'center'}}>
-            <p style={{fontFamily:'quantico',fontSize:'0.68em',textTransform:'uppercase',color:'#6b7280',margin:'0 0 8px'}}>
+          <div className="form-container ordenes-trabajo-30">
+            <p className="ordenes-trabajo-31">
               ¿El cliente no está o no puede firmar ahora?
             </p>
             <button className="btn btn-secondary" disabled={finalizando}
@@ -938,13 +937,13 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
           </div>
 
           <div className="form-actions">
-            <button className="btn btn-success" style={{fontSize:'0.85em',padding:'10px 24px'}}
+            <button className="btn btn-success ordenes-trabajo-32"
               onClick={()=>finalizeSession(false)} disabled={!clienteData.nombre||!aceptacion||finalizando}>
               <Check size={15}/> {finalizando ? 'Generando...' : 'Finalizar y Descargar OT'}
             </button>
           </div>
           {(!clienteData.nombre||!aceptacion)&&(
-            <p style={{textAlign:'center',fontFamily:'quantico',fontSize:'0.6em',color:'#ef4444',marginTop:6}}>
+            <p className="ordenes-trabajo-33">
               {!clienteData.nombre?'* Ingresa el nombre':''}{!aceptacion?'  * Acepta las condiciones':''}
             </p>
           )}
@@ -965,21 +964,21 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       <div className="page-content">
         <div className="page-card">
           <div className="page-header"><h1 className="page-title">Enlace de firma — OT {sessionOTs.map(o=>o.numero).join(', ')}</h1></div>
-          <div className="form-container blue" style={{textAlign:'center'}}>
-            <p style={{fontFamily:'quantico',fontSize:'0.75em',textTransform:'uppercase'}}>La OT quedó guardada con <b>firma pendiente</b>. Envía este enlace al cliente (válido {DIAS_ENLACE} días):</p>
+          <div className="form-container blue ordenes-trabajo-30">
+            <p className="ordenes-trabajo-34">La OT quedó guardada con <b>firma pendiente</b>. Envía este enlace al cliente (válido {DIAS_ENLACE} días):</p>
             <div style={{fontFamily:'monospace',fontSize:'0.75em',wordBreak:'break-all',background:'#f3f4f6',color:'#111827',padding:10,borderRadius:8,margin:'10px 0'}}>{enlaceFirma(token)}</div>
-            <div className="form-grid" style={{maxWidth:320,margin:'0 auto 10px'}}>
+            <div className="form-grid ordenes-trabajo-35">
               <div><label className="filter-label">WhatsApp del cliente</label>
                 <input type="tel" inputMode="tel" className="form-input ot-input-compact" value={clienteData.telefono}
                   onChange={e=>setClienteData(p=>({...p,telefono:e.target.value}))} placeholder="9 1234 5678"/></div>
             </div>
-            <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
-              <button className="btn btn-success" style={{background:'#25d366',borderColor:'#25d366'}} disabled={!clienteData.telefono}
+            <div className="ordenes-trabajo-36">
+              <button className="btn btn-success ordenes-trabajo-3" disabled={!clienteData.telefono}
                 onClick={()=>abrirWhatsApp(clienteData.telefono,texto)}><Send size={14}/> Enviar por WhatsApp</button>
               <button className="btn btn-secondary" onClick={async()=>{await navigator.clipboard?.writeText(texto);alert('Mensaje con enlace copiado.');}}><Copy size={14}/> Copiar</button>
               <button className="btn btn-primary" onClick={()=>setStep('list')}><Check size={14}/> Ir al historial</button>
             </div>
-            <p style={{fontFamily:'quantico',fontSize:'0.62em',color:'#6b7280',textTransform:'uppercase',marginTop:10}}>Cuando el cliente firme, la OT se actualiza sola en el historial.</p>
+            <p className="ordenes-trabajo-37">Cuando el cliente firme, la OT se actualiza sola en el historial.</p>
           </div>
         </div>
       </div>
@@ -991,7 +990,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       <div className="page-content">
         <div className="page-card">
           <div className="page-header"><h1 className="page-title">OT — {sessionEmpresa}</h1></div>
-          <div style={{display:'flex',gap:8,justifyContent:'center',marginBottom:14,flexWrap:'wrap'}}>
+          <div className="ordenes-trabajo-38">
             <button className="btn btn-primary" onClick={()=>downloadPDF('ot-preview-wrap',`OT-${sessionEmpresa}-${new Date().toISOString().split('T')[0]}`)}><Download size={14}/> PDF</button>
             <button className="btn btn-secondary" onClick={()=>downloadImage('ot-preview-wrap',`OT-${sessionEmpresa}-${new Date().toISOString().split('T')[0]}`)}><FileImage size={14}/> JPG</button>
             {sessionOTs[0]&&<BotonesEnvio elementId="ot-preview-wrap" enviando={enviando} setEnviando={setEnviando}
@@ -1000,11 +999,11 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
           </div>
 
           {/* Preview — naturally responsive */}
-          <div style={{width:'100%',background:'#f8fafc'}}>
+          <div className="ordenes-trabajo-39">
             {sessionOTs.map((ot,i)=>(
               <div key={i} style={{marginBottom:i<sessionOTs.length-1?24:0}}>
                 <OTDoc {...otDocProps(ot)}/>
-                {i<sessionOTs.length-1&&<hr style={{margin:'16px 0',border:'2px dashed #d1d5db'}}/>}
+                {i<sessionOTs.length-1&&<hr className="ordenes-trabajo-40"/>}
               </div>
             ))}
           </div>
@@ -1012,12 +1011,12 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
       </div>
 
       {/* Hidden div for PDF capture at 420px */}
-      <div style={{position:'fixed',left:'-9999px',top:0,width:'420px',background:'#f8fafc'}}>
+      <div className="ordenes-trabajo-41">
         <div id="ot-preview-wrap">
           {sessionOTs.map((ot,i)=>(
             <div key={i} style={{marginBottom:i<sessionOTs.length-1?24:0}}>
               <OTDoc {...otDocProps(ot)}/>
-              {i<sessionOTs.length-1&&<hr style={{margin:'16px 0',border:'2px dashed #d1d5db'}}/>}
+              {i<sessionOTs.length-1&&<hr className="ordenes-trabajo-40"/>}
             </div>
           ))}
         </div>

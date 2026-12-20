@@ -108,24 +108,24 @@ const EscanerGPS = ({
 
           {phase === 'scanning' && (
             <div>
-              <p style={{ fontFamily: 'Quantico', fontSize: '0.65em', color: '#6b7280', textTransform: 'uppercase', marginBottom: 10, textAlign: 'center' }}>
+              <p className="escaner-gps-1">
                 Apunta la cámara al código de barras del IMEI
               </p>
 
               <div className="scanner-box">
-                <div id={'qr-vid-' + scanKey} style={{ width: '100%' }} />
+                <div className="escaner-gps-2" id={'qr-vid-' + scanKey} />
               </div>
 
               {camError && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#fef2f2', border: '1px solid #fca5a5', borderRadius: 8, padding: '8px 12px', margin: '10px auto', maxWidth: 340 }}>
+                <div className="escaner-gps-3">
                   <AlertCircle size={14} color="#dc2626" />
-                  <span style={{ fontFamily: 'Quantico', fontSize: '0.6em', color: '#dc2626', textTransform: 'uppercase' }}>{camError}</span>
+                  <span className="escaner-gps-4">{camError}</span>
                 </div>
               )}
 
-              <div style={{ margin: '12px auto', maxWidth: 340 }}>
+              <div className="escaner-gps-5">
                 <label style={lbl}>O ingresa el IMEI manualmente</label>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div className="escaner-gps-6">
                   <input className="form-input" value={form.imei} type="tel" inputMode="numeric"
                     onChange={e => setForm(f => ({ ...f, imei: e.target.value }))}
                     placeholder="IMEI del equipo..." />
@@ -139,16 +139,15 @@ const EscanerGPS = ({
           )}
 
           {phase === 'confirm' && (
-            <div style={{ maxWidth: 360, margin: '0 auto' }}>
-              <div style={{ background: '#f0fdf4', border: '2px solid #86efac', borderRadius: 12, padding: 14, marginBottom: 16, textAlign: 'center' }}>
-                <p style={{ fontFamily: 'Quantico', fontSize: '0.6em', color: '#374151', textTransform: 'uppercase', marginBottom: 4 }}>IMEI detectado</p>
-                <p style={{ fontFamily: 'Quantico', fontSize: '1em', fontWeight: 'bold', color: '#065f46', letterSpacing: 2, marginBottom: 8 }}>{form.imei}</p>
-                <input className="form-input" value={form.imei}
-                  onChange={e => setForm(f => ({ ...f, imei: e.target.value }))}
-                  style={{ textAlign: 'center', fontWeight: 'bold' }} />
+            <div className="escaner-gps-7">
+              <div className="escaner-gps-8">
+                <p className="escaner-gps-9">IMEI detectado</p>
+                <p className="escaner-gps-10">{form.imei}</p>
+                <input className="form-input escaner-gps-11" value={form.imei}
+                  onChange={e => setForm(f => ({ ...f, imei: e.target.value }))} />
               </div>
 
-              <div style={{ display: 'grid', gap: 10 }}>
+              <div className="escaner-gps-12">
                 <div>
                   <label style={lbl}>Nombre del dispositivo GPS</label>
                   <input className="form-input" value={form.nombreDispositivo}
@@ -158,7 +157,7 @@ const EscanerGPS = ({
 
                 <div>
                   <label style={lbl}>Tipo de equipo</label>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+                  <div className="escaner-gps-13">
                     {['Nuevo', 'Retirado', 'Malo'].map(t => {
                       const c = TIPO_COLOR[t];
                       const active = form.tipo === t;
@@ -176,7 +175,7 @@ const EscanerGPS = ({
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                <div className="escaner-gps-14">
                   <div>
                     <label style={lbl}>Empresa</label>
                     <select className="form-select" value={form.empresa} onChange={e => setForm(f => ({ ...f, empresa: e.target.value }))}>
@@ -190,7 +189,7 @@ const EscanerGPS = ({
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: 10, marginTop: 18, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <div className="escaner-gps-15">
                 <button className="btn btn-secondary" onClick={reiniciar}>
                   <RefreshCw size={14} /> Volver a escanear
                 </button>
@@ -202,17 +201,17 @@ const EscanerGPS = ({
           )}
 
           {phase === 'saved' && (
-            <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-              <div style={{ width: 72, height: 72, background: '#dcfce7', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+            <div className="escaner-gps-16">
+              <div className="escaner-gps-17">
                 <Check size={36} color="#16a34a" strokeWidth={3} />
               </div>
-              <p style={{ fontFamily: 'Changa', fontSize: '1.2em', textTransform: 'uppercase', color: '#065f46', fontWeight: 'bold', margin: 0 }}>
+              <p className="escaner-gps-18">
                 {form.tipo} guardado
               </p>
-              <p style={{ fontFamily: 'Quantico', fontSize: '0.65em', color: '#6b7280', textTransform: 'uppercase', marginTop: 6 }}>
+              <p className="escaner-gps-19">
                 {form.imei} — {form.empresa}
               </p>
-              <p style={{ fontFamily: 'Quantico', fontSize: '0.6em', color: '#9ca3af', marginTop: 12 }}>
+              <p className="escaner-gps-20">
                 Preparando siguiente escaneo...
               </p>
             </div>

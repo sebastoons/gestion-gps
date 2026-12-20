@@ -327,12 +327,7 @@ const Trabajos = ({ ufs = [],
             <div>
               <label className="filter-label">
                 Valor UF($) 
-                <span style={{ 
-                  marginLeft: '8px', 
-                  fontSize: '0.85em', 
-                  color: '#16a34a',
-                  fontWeight: 'bold'
-                }}>
+                <span className="trabajos-1">
                   {ufOficial ? '● UF oficial · igual para todos' : '⟳ Auto-actualiza tabla'}
                 </span>
               </label>
@@ -354,25 +349,25 @@ const Trabajos = ({ ufs = [],
             background: cierre?.estado === 'pagado' ? 'var(--ok-bg)' : cierre ? 'var(--warn-bg)' : 'var(--surface-2)',
             color: cierre?.estado === 'pagado' ? 'var(--ok-fg)' : cierre ? 'var(--warn-fg)' : 'var(--muted)',
           }}>
-            <span style={{ display:'flex', alignItems:'center', gap:6 }}>
+            <span className="trabajos-2">
               {cierre ? <Lock size={15}/> : <Unlock size={15}/>}
               {!cierre && 'Mes abierto'}
               {cierre?.estado === 'facturado' && `Facturado el ${fmtDia(cierre.fechaFacturado)} · congelado`}
               {cierre?.estado === 'pagado' && `Pagado el ${fmtDia(cierre.fechaPagado)} · congelado`}
             </span>
-            <span style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
+            <span className="trabajos-3">
               {!cierre && trabajosFiltrados.length > 0 && (
-                <button className="btn btn-primary" style={{ fontSize:'0.95em', padding:'4px 10px' }} onClick={() => cambiarCierre('facturado')}>
+                <button className="btn btn-primary trabajos-4" onClick={() => cambiarCierre('facturado')}>
                   <Lock size={13}/> Marcar facturado
                 </button>
               )}
               {cierre?.estado === 'facturado' && (
-                <button className="btn btn-success" style={{ fontSize:'0.95em', padding:'4px 10px' }} onClick={() => cambiarCierre('pagado')}>
+                <button className="btn btn-success trabajos-4" onClick={() => cambiarCierre('pagado')}>
                   <CheckCircle size={13}/> Marcar pagado
                 </button>
               )}
               {cierre && (
-                <button className="btn btn-secondary" style={{ fontSize:'0.95em', padding:'4px 10px' }} onClick={() => cambiarCierre(null)}>
+                <button className="btn btn-secondary trabajos-4" onClick={() => cambiarCierre(null)}>
                   <Unlock size={13}/> Reabrir
                 </button>
               )}
@@ -427,11 +422,8 @@ const Trabajos = ({ ufs = [],
 
               {/* Copiar datos de trabajo anterior */}
               {!editingItem && trabajosFiltrados.length > 0 && (
-                <div style={{ marginBottom: '12px' }}>
-                  <label style={{
-                    display: 'block', fontFamily: 'Quantico', fontSize: '0.6em',
-                    fontWeight: 'bold', textTransform: 'uppercase', color: '#1e40af', marginBottom: '4px'
-                  }}>
+                <div className="trabajos-5">
+                  <label className="trabajos-6">
                     Copiar datos de trabajo anterior (fecha, cliente, accesorios)
                   </label>
                   <select
@@ -462,24 +454,9 @@ const Trabajos = ({ ufs = [],
 
               {/* Alerta informativa */}
               {!editingItem && (
-                <div style={{
-                  backgroundColor: '#eff6ff',
-                  border: '1px solid #bfdbfe',
-                  borderRadius: '8px',
-                  padding: '12px',
-                  marginBottom: '15px',
-                  display: 'flex',
-                  gap: '10px',
-                  alignItems: 'flex-start'
-                }}>
+                <div className="trabajos-7">
                   <AlertCircle size={20} style={{ color: '#3b82f6', flexShrink: 0, marginTop: '2px' }} />
-                  <div style={{
-                    fontFamily: 'Quantico',
-                    fontSize: '0.65em',
-                    color: '#1e40af',
-                    textTransform: 'uppercase',
-                    lineHeight: '1.4'
-                  }}>
+                  <div className="trabajos-9">
                     <strong>Sistema de descuento automático:</strong><br />
                     Los IMEI ingresados se buscarán en TODOS los inventarios (Nuevos y Retirados) y serán descontados automáticamente.
                   </div>
@@ -513,13 +490,13 @@ const Trabajos = ({ ufs = [],
                   <option>Sin Servicio</option>
                 </select>
                 
-                <div ref={accesoriosRef} style={{ position: 'relative' }}>
+                <div className="trabajos-10" ref={accesoriosRef}>
                   <button
                     type="button"
                     className="form-input acc-trigger"
                     onClick={() => setAccesoriosOpen(o => !o)}
                   >
-                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, textAlign: 'left' }}>
+                    <span className="trabajos-11">
                       {formData.accesorios.length === 0 ? 'Accesorios' : formData.accesorios.join(', ')}
                     </span>
                     <ChevronDown size={14} style={{ flexShrink: 0, transform: accesoriosOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
@@ -538,7 +515,7 @@ const Trabajos = ({ ufs = [],
                                 : [...prev.accesorios, acc]
                             }))}
                           />
-                          <span style={{ flex: 1 }}>{acc}</span>
+                          <span className="trabajos-12">{acc}</span>
                           <span className="acc-uf">+{precios.accesorios[acc]}UF</span>
                         </label>
                       ))}
@@ -548,37 +525,35 @@ const Trabajos = ({ ufs = [],
 
                 {/* PPU IN — oculto en Desinstalación / Sin Servicio */}
                 {formData.servicio !== 'Desinstalación' && formData.servicio !== 'Sin Servicio' && (
-                <div style={{ position: 'relative' }}>
+                <div className="trabajos-10">
                   <input
                     type="text"
                     placeholder="PPU IN"
                     value={formData.ppuIn}
                     onChange={(e) => setFormData({...formData, ppuIn: e.target.value.toUpperCase().slice(0,6)})}
-                    className="form-input"
+                    className="form-input trabajos-13"
                     maxLength={6}
-                    style={{ textTransform: 'uppercase' }}
                   />
                 </div>
                 )}
 
                 {/* PPU OUT — oculto en Instalación / Sin Servicio */}
                 {formData.servicio !== 'Instalación' && formData.servicio !== 'Sin Servicio' && (
-                <div style={{ position: 'relative' }}>
+                <div className="trabajos-10">
                   <input
                     type="text"
                     placeholder="PPU OUT"
                     value={formData.ppuOut}
                     onChange={(e) => setFormData({...formData, ppuOut: e.target.value.toUpperCase().slice(0,6)})}
-                    className="form-input"
+                    className="form-input trabajos-13"
                     maxLength={6}
-                    style={{ textTransform: 'uppercase' }}
                   />
                 </div>
                 )}
 
                 {/* IMEI IN — oculto en Desinstalación / Sin Servicio */}
                 {formData.servicio !== 'Desinstalación' && formData.servicio !== 'Sin Servicio' && (
-                <div style={{ position: 'relative' }}>
+                <div className="trabajos-10">
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -613,7 +588,7 @@ const Trabajos = ({ ufs = [],
 
                 {/* IMEI OUT — oculto en Instalación / Sin Servicio */}
                 {formData.servicio !== 'Instalación' && formData.servicio !== 'Sin Servicio' && (
-                <div style={{ position: 'relative' }}>
+                <div className="trabajos-10">
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -672,17 +647,17 @@ const Trabajos = ({ ufs = [],
           )}
 
           {/* Contenedor para exportación visual */}
-          <div id="trabajos-export-container" className="trabajos-export-wrap" style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px' }}>
-            <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-              <h2 style={{ fontFamily: 'Russo One', fontSize: '1.5em', color: '#1f2937', marginBottom: '10px' }}>
+          <div id="trabajos-export-container" className="trabajos-export-wrap trabajos-14">
+            <div className="trabajos-15">
+              <h2 className="trabajos-16">
                 TRABAJOS DEL MES
               </h2>
-              <div style={{ fontFamily: 'Changa', fontSize: '1.1em', color: 'var(--muted)' }}>
+              <div className="trabajos-17">
                 {empresaSeleccionada} - {mesSeleccionado}
               </div>
             </div>
 
-            <div style={{ marginBottom: '1rem', fontSize: '0.55em', color: 'var(--muted)', fontFamily: 'Quantico', textTransform: 'uppercase' }}>
+            <div className="trabajos-18">
               Mostrando {trabajosFiltrados.length} trabajos
             </div>
 
@@ -719,7 +694,7 @@ const Trabajos = ({ ufs = [],
                         <td className="text-bold">{trabajo.nombreCliente}</td>
                         <td>{formatFecha(trabajo.fecha)}</td>
                         <td>{trabajo.servicio}</td>
-                        <td style={{ fontSize: '0.55em' }}>
+                        <td className="trabajos-19">
                           {trabajo.accesorios && trabajo.accesorios.length > 0 
                             ? trabajo.accesorios.join(', ') 
                             : '-'}
@@ -758,9 +733,9 @@ const Trabajos = ({ ufs = [],
 
             {trabajosFiltrados.length > 0 && (
               <div className="summary-container">
-                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', marginBottom: '1rem', flexWrap: 'wrap' }}>
-                  <h3 className="summary-title" style={{ margin: 0 }}>Resumen del Mes</h3>
-                  <div style={{ display: 'flex', gap: '4px' }}>
+                <div className="trabajos-21">
+                  <h3 className="summary-title trabajos-22">Resumen del Mes</h3>
+                  <div className="trabajos-23">
                     <button
                       className={`btn ${tipoDocumento === 'factura' ? 'btn-primary' : 'btn-secondary'}`}
                       onClick={() => { setTipoDocumento('factura'); localStorage.setItem('tipoDocumento', 'factura'); }}
