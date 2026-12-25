@@ -48,7 +48,7 @@
   background:#f8fafc; border-radius:12px; padding:16px; width:100%; max-width:480px;
   max-height:90vh; overflow-y:auto;
 }
-.dark .ft-detalle-modal { background:#1a2744; }
+.dark .ft-detalle-modal { background:var(--surface); }
 .ft-detalle-info {
   font-family:'Quantico'; font-size:0.65em; color:#6b7280; text-transform:uppercase;
   margin:0 0 6px;

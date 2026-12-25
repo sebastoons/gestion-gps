@@ -1,13 +1,25 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import './styles/carbon';
+import { Toaster, toast } from 'sonner';
 import App from './App';
 import AuthGate from './components/AuthGate';
+
+// Avisos de la app con Sonner (en vez de la ventana de alerta del navegador).
+// El color se elige por el texto del mensaje.
+window.alert = (msg) => {
+  const t = String(msg ?? '');
+  if (/no se pudo|error|falta|faltan|inválid|requerid|no hay|no tiene|sin permiso|venció/i.test(t)) toast.error(t);
+  else if (/✅|listo|guardad|enviad|copiad|agregad|registrad|actualizad|eliminad/i.test(t)) toast.success(t);
+  else toast(t);
+};
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <AuthGate>{(session) => <App session={session} />}</AuthGate>
+    <Toaster position="top-center" closeButton duration={4500} toastOptions={{ className: 'cds-toast' }} />
   </React.StrictMode>
 );
 

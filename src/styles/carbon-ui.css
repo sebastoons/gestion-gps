@@ -1,0 +1,116 @@
+/* ════════════════════════════════════════════════════════════════════════
+   carbon-ui.css — Componentes con el estilo de IBM Carbon Design System
+   (https://carbondesignsystem.com): esquinas rectas, superficies planas,
+   indicadores en los bordes y movimiento "productivo" (@carbon/motion).
+   Tipografía: la original de la app (no se cambia).
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Movimiento ─────────────────────────────────────────────────────── */
+@keyframes cds-entrada { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+body:not(.sin-carbon) .page-container, body:not(.sin-carbon) .home-container { animation: cds-entrada var(--cds-moderate-01) var(--cds-ease-in) both; }
+body:not(.sin-carbon) .home-grid > * { animation: cds-entrada var(--cds-moderate-02) var(--cds-ease-in) both; }
+body:not(.sin-carbon) .home-grid > *:nth-child(2) { animation-delay: 20ms; } body .home-grid > *:nth-child(3) { animation-delay: 40ms; }
+body:not(.sin-carbon) .home-grid > *:nth-child(4) { animation-delay: 60ms; } body .home-grid > *:nth-child(5) { animation-delay: 80ms; }
+body:not(.sin-carbon) .home-grid > *:nth-child(6) { animation-delay: 100ms; } body .home-grid > *:nth-child(n+7) { animation-delay: 120ms; }
+
+/* Foco visible Carbon: borde interior de 2px */
+body:not(.sin-carbon) :focus-visible { outline: 2px solid var(--cds-focus) !important; outline-offset: -2px; }
+
+/* ── Botones (Carbon Button) ────────────────────────────────────────── */
+body:not(.sin-carbon) .btn {
+  border-radius: 0 !important; justify-content: center;
+  transition: background-color var(--cds-fast-02) var(--cds-ease), box-shadow var(--cds-fast-02) var(--cds-ease), transform var(--cds-fast-01) var(--cds-ease);
+}
+body:not(.sin-carbon) .btn:not(:disabled):hover { filter: none; }
+body:not(.sin-carbon) .btn-primary { background: var(--cds-button-primary) !important; }
+body:not(.sin-carbon) .btn-primary:not(:disabled):hover { background: var(--cds-button-primary-hover) !important; }
+body:not(.sin-carbon) .btn-danger { background: var(--cds-button-danger-primary) !important; }
+body:not(.sin-carbon) .btn-danger:not(:disabled):hover { background: var(--cds-button-danger-hover) !important; }
+body:not(.sin-carbon) .btn-success { background: var(--cds-support-success) !important; }
+body:not(.sin-carbon) .btn-secondary {
+  background: transparent !important; color: var(--cds-link-primary) !important;
+  border: 1px solid var(--cds-interactive) !important;
+}
+body:not(.sin-carbon) .btn-secondary:not(:disabled):hover { background: var(--cds-interactive) !important; color: var(--cds-text-on-color) !important; }
+body:not(.sin-carbon) .btn:active { transform: scale(0.98); }
+body:not(.sin-carbon) .action-btn { border-radius: 0 !important; background: transparent !important; transition: background-color var(--cds-fast-02) var(--cds-ease); }
+body:not(.sin-carbon) .action-btn:hover { background: var(--cds-layer-hover-01) !important; }
+body:not(.sin-carbon) .home-toggle { border-radius: 0 !important; background: var(--cds-layer-01) !important; transition: background-color var(--cds-fast-02) var(--cds-ease); }
+body:not(.sin-carbon) .home-toggle:hover { background: var(--cds-layer-hover-01) !important; }
+
+/* ── Campos (Carbon Text input / Select): línea inferior ───────────── */
+body:not(.sin-carbon) .form-input, body:not(.sin-carbon) .form-select, body:not(.sin-carbon) textarea.form-input {
+  border-radius: 0 !important; background: var(--cds-field-02, var(--surface-2)) !important;
+  border: none !important; border-bottom: 1px solid var(--cds-border-strong-01) !important;
+  transition: background-color var(--cds-fast-02) var(--cds-ease);
+}
+body:not(.sin-carbon) .form-input:hover, body:not(.sin-carbon) .form-select:hover { background: var(--cds-layer-hover-02, var(--cds-layer-hover-01)) !important; }
+body:not(.sin-carbon) .form-input:focus, body:not(.sin-carbon) .form-select:focus {
+  box-shadow: none !important; outline: 2px solid var(--cds-focus) !important; outline-offset: -2px;
+}
+
+/* ── Tiles (Carbon Tile): planos, sin sombra, hover de capa ────────── */
+body:not(.sin-carbon) .home-card, body:not(.sin-carbon) .form-container, body:not(.sin-carbon) .table-container, body:not(.sin-carbon) .kpi, body:not(.sin-carbon) .ticket-pendiente {
+  border-radius: 0 !important; box-shadow: none !important;
+}
+body:not(.sin-carbon) .home-card {
+  border: none !important; border-left: none !important; background: var(--cds-layer-01) !important;
+  transition: background-color var(--cds-fast-02) var(--cds-ease);
+}
+body:not(.sin-carbon) .home-card:hover { background: var(--cds-layer-hover-01) !important; transform: none; }
+body:not(.sin-carbon) .home-card:active { background: var(--cds-layer-selected-01) !important; }
+body:not(.sin-carbon) .home-card .card-icon-wrap { background: transparent !important; width: auto; height: auto; }
+body:not(.sin-carbon) .home-card .card-icon-wrap svg { color: var(--cds-icon-primary) !important; stroke: var(--cds-icon-primary) !important; }
+body:not(.sin-carbon) .home-card::after { content: '→'; position: absolute; right: 12px; bottom: 10px; color: var(--cds-interactive); opacity: 0; transform: translateX(-4px);
+  transition: opacity var(--cds-fast-02) var(--cds-ease), transform var(--cds-fast-02) var(--cds-ease); }
+body:not(.sin-carbon) .home-card { position: relative; }
+body:not(.sin-carbon) .home-card:hover::after { opacity: 1; transform: none; }
+body:not(.sin-carbon) .home-brand { color: var(--cds-interactive); }
+body:not(.sin-carbon) .form-container { border: none !important; }
+body:not(.sin-carbon) .form-container.blue, body:not(.sin-carbon) .form-container.purple, body:not(.sin-carbon) .form-container.red { border-top-width: 3px !important; }
+
+/* ── Tabla (Carbon Data table) ─────────────────────────────────────── */
+body:not(.sin-carbon) .table-container { border: none !important; }
+body:not(.sin-carbon) .data-table thead th { background: var(--cds-layer-accent-01, var(--surface-2)) !important; color: var(--cds-text-primary) !important; }
+body:not(.sin-carbon) .data-table tbody tr:nth-child(even) td { background: transparent; }
+body:not(.sin-carbon) .data-table tbody tr { transition: background-color var(--cds-fast-02) var(--cds-ease); }
+body:not(.sin-carbon) .data-table tbody tr:hover td { background: var(--cds-layer-hover-01) !important; }
+
+/* ── Pestañas (Carbon Contained tabs) ──────────────────────────────── */
+body:not(.sin-carbon) .pestanas-panel { padding: 0; gap: 0; border: none; border-radius: 0; background: var(--cds-layer-accent-01, var(--surface-2)); }
+body:not(.sin-carbon) .pestanas-panel button { border-radius: 0; min-height: 40px; transition: background-color var(--cds-fast-02) var(--cds-ease); }
+body:not(.sin-carbon) .pestanas-panel button:hover { background: var(--cds-layer-hover-01); }
+body:not(.sin-carbon) .pestanas-panel button.activa { background: var(--cds-layer-01); color: var(--cds-text-primary); box-shadow: inset 0 3px 0 var(--cds-interactive); }
+
+/* ── Barra superior e inferior (Carbon UI Shell) ───────────────────── */
+body:not(.sin-carbon) .page-header { border-bottom: 1px solid var(--bar-border); }
+body:not(.sin-carbon) .page-header .btn-secondary { color: var(--bar-text) !important; border-color: var(--bar-border) !important; }
+body:not(.sin-carbon) .barra-nav-item { border-radius: 0; transition: background-color var(--cds-fast-02) var(--cds-ease), color var(--cds-fast-02) var(--cds-ease); }
+body:not(.sin-carbon) .barra-nav-item:hover { background: rgba(255, 255, 255, 0.06); color: var(--bar-text); }
+body:not(.sin-carbon) .barra-nav-item.activo { background: rgba(255, 255, 255, 0.1); }
+@media (min-width: 900px) { body:not(.sin-carbon) .barra-nav { border-radius: 0; } }
+
+/* ── Dashboard: bloque principal plano (antes con degradado) ───────── */
+body:not(.sin-carbon) .db-hero { background: var(--bar) !important; border-radius: 0 !important; box-shadow: none !important; border-left: 3px solid var(--cds-interactive); }
+body:not(.sin-carbon) .home-container, body:not(.sin-carbon) .page-container { background: var(--bg) !important; }
+
+/* ── Avisos y estados ──────────────────────────────────────────────── */
+body:not(.sin-carbon) .uf-oficial { background: var(--cds-layer-01) !important; border-bottom-color: var(--cds-interactive) !important; }
+body:not(.sin-carbon) .aviso-copiado { border-radius: 0; border: none; border-left: 3px solid var(--cds-support-info); background: var(--cds-notification-background-info, var(--primary-soft)); }
+body:not(.sin-carbon) .demo-banner { background: var(--cds-support-warning); color: #161616; }
+body:not(.sin-carbon) .demo-banner button { border-radius: 0; }
+
+/* Sonner con estilo Carbon (Toast notification) */
+body:not(.sin-carbon) .cds-toast {
+  border-radius: 0 !important; border: none !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  background: #262626 !important; color: #f4f4f4 !important; border-left: 3px solid var(--cds-support-info) !important;
+  font-family: 'Quantico', sans-serif !important; font-size: 0.8em !important;
+}
+body:not(.sin-carbon) .cds-toast[data-type="success"] { border-left-color: #42be65 !important; }
+body:not(.sin-carbon) .cds-toast[data-type="error"] { border-left-color: #fa4d56 !important; }
+body:not(.sin-carbon) .cds-toast [data-close-button] { border-radius: 0 !important; background: #393939 !important; color: #f4f4f4 !important; border: none !important; }
+
+/* Dashboard: filas por empresa planas y avatar cuadrado */
+body:not(.sin-carbon) .db-empresa-item { border-radius: 0 !important; box-shadow: none !important; border: none !important; background: var(--cds-layer-01) !important; }
+body:not(.sin-carbon) .db-empresa-avatar { border-radius: 0 !important; }
+body:not(.sin-carbon) .db-hero-stat, body:not(.sin-carbon) .db-hero > div > div { border-radius: 0 !important; }

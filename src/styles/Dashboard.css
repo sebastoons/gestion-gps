@@ -4,24 +4,7 @@
    (azul/teal/naranja/verde/morado/amarillo/rojo), sólo su versión clara
    y oscura, así una empresa se ve con el mismo color en todos lados.
 ══════════════════════════════════════ */
-:root {
-  --series-1: #3b82f6; /* azul   — Trabajos */
-  --series-2: #14b8a6; /* teal   — Inventario */
-  --series-3: #f97316; /* naranja — Valores */
-  --series-4: #22c55e; /* verde  — Validación */
-  --series-5: #a855f7; /* morado — Dashboard */
-  --series-6: #eab308; /* amarillo — Órdenes de Trabajo */
-  --series-7: #ef4444; /* rojo */
-}
-.dark {
-  --series-1: #60a5fa;
-  --series-2: #2dd4bf;
-  --series-3: #fb923c;
-  --series-4: #4ade80;
-  --series-5: #c084fc;
-  --series-6: #fbbf24;
-  --series-7: #f87171;
-}
+/* Colores de series: paleta categórica de IBM Carbon (ver src/styles/carbon.js) */
 
 .db-toolbar {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
@@ -59,7 +42,7 @@
   display: flex; flex-direction: column; gap: 16px;
 }
 .dark .db-hero {
-  background: linear-gradient(135deg, #0f1f47 0%, #1d3a8f 55%, #2a4bb0 100%);
+  background: var(--bg);
   box-shadow: 0 12px 36px rgba(0,0,0,0.4);
 }
 .db-hero-label {
@@ -122,7 +105,7 @@
 }
 .db-empresa-item--open { box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
 .dark .db-empresa-item {
-  background: #1a2744; border-color: rgba(255,255,255,0.07);
+  background: var(--surface); border-color: rgba(255,255,255,0.07);
   box-shadow: 0 3px 12px rgba(0,0,0,0.3);
 }
 .dark .db-empresa-item--open { box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
@@ -205,7 +188,7 @@
   min-height: 230px; padding: 8px 6px 0;
   border-bottom: 1px solid #e5e7eb;
 }
-.dark .db-chart { border-color: #334155; }
+.dark .db-chart { border-color: var(--border); }
 
 .db-bar-col {
   display: flex; flex-direction: column; align-items: center;
@@ -245,7 +228,7 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 .db-tooltip strong { font-family: 'Changa'; }
-.dark .db-tooltip { background: #0f172a; border: 1px solid #334155; }
+.dark .db-tooltip { background: var(--bg); border: 1px solid var(--border); }
 
 /* ── Responsive ──
    La lista de empresas es de una sola columna a cualquier ancho — cada
