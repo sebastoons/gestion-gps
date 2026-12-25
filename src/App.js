@@ -10,6 +10,8 @@ import Dashboard from './components/Dashboard';
 import Clientes from './components/Clientes';
 import FotosTrabajo from './components/FotosTrabajo';
 import HistorialPatente from './components/HistorialPatente';
+import Buscador from './components/Buscador';
+import RecordatorioCierre from './components/RecordatorioCierre';
 import Agenda from './components/Agenda';
 import Ganancias from './components/Ganancias';
 import BarraNavegacion from './components/BarraNavegacion';
@@ -223,7 +225,12 @@ const norm = item => ({ ...item, empresa: normalizeEmpresa(item.empresa) });
 
 const App = ({ session }) => {
   const admin = esAdmin(session);
-  const [currentView, setCurrentView] = useState('home');
+  // Accesos directos del ícono instalado (?vista=agenda, etc.)
+  const [currentView, setCurrentView] = useState(() => {
+    const v = new URLSearchParams(window.location.search).get('vista');
+    if (v) window.history.replaceState(null, '', window.location.pathname);
+    return ['validacion', 'agenda', 'buscar', 'trabajos'].includes(v) ? v : 'home';
+  });
   const [trabajos, setTrabajos] = useState([]);
   const [equiposNuevos, setEquiposNuevos] = useState([]);
   const [equiposRetirados, setEquiposRetirados] = useState([]);
@@ -276,11 +283,25 @@ const App = ({ session }) => {
       return list[0] || 'UGPS';
     } catch { return 'UGPS'; }
   });
-  const [mesSeleccionado, setMesSeleccionado] = useState(() => {
+  // Mes: se recuerda el último elegido mientras dure el mes calendario; al
+  // empezar un mes nuevo vuelve al mes en curso (para no cargar trabajos
+  // nuevos en un mes anterior por descuido).
+  const mesActualLabel = (() => {
     const n = new Date();
     const m = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
     return `${m[n.getMonth()]} ${n.getFullYear()}`;
+  })();
+  const [mesSeleccionado, setMesSeleccionado] = useState(() => {
+    try {
+      const g = JSON.parse(localStorage.getItem('mesSeleccionado') || 'null');
+      if (g && g.enMes === mesActualLabel && g.mes) return g.mes;
+    } catch {}
+    return mesActualLabel;
   });
+  useEffect(() => {
+    localStorage.setItem('mesSeleccionado', JSON.stringify({ mes: mesSeleccionado, enMes: mesActualLabel }));
+  }, [mesSeleccionado, mesActualLabel]);
+  const [historialQ, setHistorialQ] = useState('');
   // otQueue (tickets de OT pendientes) y fotosPendientes (tickets de
   // Registro Fotográfico) se acumulan igual: cada validación agrega un item
   // más a la cola, nunca se pisan — así se pueden validar varios vehículos
@@ -629,7 +650,9 @@ const App = ({ session }) => {
         empresas={empresas} onManageEmpresas={() => setShowEmpresasModal(true)}
         onRespaldo={() => setShowRespaldoModal(true)}
         admin={admin} nombreUsuario={nombreDe(session)} onLogout={cerrarSesion}
-        alertasStock={totalAlertas(empresas, equiposNuevos, materiales)} />}
+        alertasStock={totalAlertas(empresas, equiposNuevos, materiales)}
+        recordatorio={<RecordatorioCierre trabajos={trabajos} cierres={cierres} otQueue={otQueue}
+          setCurrentView={setCurrentView} setEmpresaSeleccionada={setEmpresaSeleccionada} setMesSeleccionado={setMesSeleccionado} />} />}
 
       {currentView === 'trabajos' && (
         <Trabajos setCurrentView={setCurrentView} trabajos={trabajos} setTrabajos={setTrabajos}
@@ -670,8 +693,15 @@ const App = ({ session }) => {
       )}
 
       {currentView === 'historial' && (
-        <HistorialPatente setCurrentView={setCurrentView} trabajos={trabajos}
-          equiposRetirados={equiposRetirados} equiposMalos={equiposMalos} />
+        <HistorialPatente key={historialQ} setCurrentView={setCurrentView} trabajos={trabajos}
+          equiposRetirados={equiposRetirados} equiposMalos={equiposMalos} patenteInicial={historialQ} />
+      )}
+
+      {currentView === 'buscar' && (
+        <Buscador trabajos={trabajos} clientes={clientes} equiposNuevos={equiposNuevos}
+          equiposRetirados={equiposRetirados} equiposMalos={equiposMalos} materiales={materiales}
+          setCurrentView={setCurrentView} setEmpresaSeleccionada={setEmpresaSeleccionada} setMesSeleccionado={setMesSeleccionado}
+          abrirHistorial={(p) => { setHistorialQ(p); setCurrentView('historial'); }} />
       )}
 
       {currentView === 'dashboard' && (

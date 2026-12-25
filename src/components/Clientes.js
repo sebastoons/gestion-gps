@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Download, Plus, Edit2, Trash2, Search } from 'lucide-react';
+import { Download, Plus, Edit2, Trash2, Search, Users } from 'lucide-react';
+import RevisarDuplicados from './RevisarDuplicados';
+import { claveFuerte, clienteDeEmpresa, empresasDe, gruposDuplicados } from '../utils/clientes';
 import { exportToCSV } from '../utils/exportUtils';
 import { deleteFromTable, nextClienteId } from '../lib/supabase';
 
@@ -14,6 +16,8 @@ const Clientes = ({
   const [showForm, setShowForm] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [verDuplicados, setVerDuplicados] = useState(false);
+  const nDuplicados = gruposDuplicados(clientes).length;
   const [formData, setFormData] = useState({
     id: '',
     nombreCliente: '',
@@ -111,6 +115,15 @@ const Clientes = ({
       setClientes(clientes.map(c => c.id === editingItem.id ? { ...formData, id: editingItem.id } : c));
       setEditingItem(null);
     } else {
+      // Un cliente se guarda una sola vez: si ya existe con ese nombre, se
+      // abre su ficha (sumando la empresa) en vez de crear otra.
+      const existente = clientes.find(c => claveFuerte(c.nombreCliente) === claveFuerte(formData.nombreCliente));
+      if (existente) {
+        alert(`"${existente.nombreCliente}" ya existe (${existente.id}). Se abre su ficha para que la completes.`);
+        const emps = empresasDe(existente);
+        handleEdit(emps.includes(formData.empresa) ? existente : { ...existente, empresas: [...emps, formData.empresa] });
+        return;
+      }
       // Contador atómico (igual que trabajos/equipos): un id calculado sólo
       // de clientes.length puede repetirse si se borró un cliente antes, o
       // si dos dispositivos agregan casi al mismo tiempo — pisando datos.
@@ -149,7 +162,7 @@ const Clientes = ({
   // antes esta pantalla ni siquiera estaba conectada a la app; al recién
   // agregarla mostraba todos los clientes de todas las empresas mezclados,
   // sin la separación por empresa que tiene el resto de la app.
-  const clientesEmpresa = clientes.filter(cliente => cliente.empresa === empresaSeleccionada);
+  const clientesEmpresa = clientes.filter(cliente => clienteDeEmpresa(cliente, empresaSeleccionada));
   const clientesFiltrados = clientesEmpresa.filter(cliente =>
     cliente.nombreCliente?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     cliente.id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -211,7 +224,12 @@ const Clientes = ({
             >
               <Download size={20} /> Exportar
             </button>
+            <button onClick={() => setVerDuplicados(v => !v)} className="btn btn-secondary">
+              <Users size={20} /> Duplicados{nDuplicados ? ` (${nDuplicados})` : ''}
+            </button>
           </div>
+
+          {verDuplicados && <RevisarDuplicados clientes={clientes} setClientes={setClientes} onCerrar={() => setVerDuplicados(false)} />}
 
           {showForm && (
             <div className="form-container purple">
@@ -374,7 +392,7 @@ const Clientes = ({
                     <tr key={cliente.id}>
                       <td>{cliente.id}</td>
                       <td className="text-bold">{cliente.nombreCliente}</td>
-                      <td>{cliente.empresa}</td>
+                      <td>{empresasDe(cliente).join(', ')}</td>
                       <td>{cliente.rut || '-'}</td>
                       <td>{cliente.correo || '-'}</td>
                       <td>{cliente.nombreContacto1 || '-'}</td>

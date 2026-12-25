@@ -291,3 +291,70 @@ body .aviso-copiado .btn { min-height: 32px; }
 body .demo-banner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 10px;
   background: #f59e0b; color: #1f2937; font-family: 'Quantico', sans-serif; font-size: 0.7em; font-weight: 700; text-transform: uppercase; }
 body .demo-banner button { border: 1px solid #1f2937; background: transparent; color: #1f2937; border-radius: 4px; padding: 2px 8px; font: inherit; cursor: pointer; }
+
+/* ── Buscador general ───────────────────────────────────────────────── */
+body .home-buscar {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin: 4px 0 12px;
+  padding: 10px 12px; min-height: var(--tap); cursor: pointer; text-align: left;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius);
+  font-family: 'Quantico', sans-serif; font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.3px;
+}
+body .home-buscar:hover { border-color: var(--primary); color: var(--text); }
+body .buscador-campo { margin: 12px 0; }
+body .buscador-ayuda { color: var(--muted); font-size: 0.8em; margin: 10px 2px; }
+body .buscador-grupo { margin: 12px 0; }
+body .buscador-titulo {
+  display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--muted);
+  font-family: 'Changa', sans-serif; font-weight: 700; font-size: 0.75em; text-transform: uppercase;
+}
+body .buscador-titulo span { margin-left: auto; background: var(--surface-2); border: 1px solid var(--border); padding: 0 6px; border-radius: var(--radius); }
+body .buscador-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; margin: 0 0 4px; cursor: pointer; text-align: left;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+}
+body .buscador-item:hover { border-color: var(--primary); }
+body .buscador-item > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+body .buscador-item b { font-family: 'Quantico', sans-serif; font-size: 0.8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body .buscador-item small { color: var(--muted); font-size: 0.7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body .buscador-historial { border-left: 3px solid var(--primary); }
+body .buscador-mas { color: var(--muted); font-size: 0.72em; padding: 2px 4px; }
+
+/* ── Recordatorio de cierre (Inicio) ────────────────────────────────── */
+body .recordatorio { margin: 0 0 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--warn, #f59e0b); border-radius: var(--radius); }
+body .recordatorio-head {
+  display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-bottom: 1px solid var(--border);
+  font-family: 'Changa', sans-serif; font-weight: 700; font-size: 0.75em; text-transform: uppercase; color: var(--text);
+}
+body .recordatorio-head span { display: flex; align-items: center; gap: 6px; }
+body .recordatorio-head button { background: none; border: none; color: var(--muted); cursor: pointer; padding: 2px; }
+body .recordatorio-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 10px; background: none; cursor: pointer; text-align: left;
+  border: none; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.74em;
+}
+body .recordatorio-item:last-child { border-bottom: none; }
+body .recordatorio-item span { flex: 1; }
+body .recordatorio-item.alto span::before { content: '● '; color: var(--danger, #dc2626); }
+body .recordatorio-item.medio span::before { content: '● '; color: var(--warn, #f59e0b); }
+body .recordatorio-item:hover { background: var(--surface-2); }
+
+/* ── Clientes duplicados ────────────────────────────────────────────── */
+body .duplicados-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+body .duplicados-head .form-title { display: flex; align-items: center; gap: 6px; margin: 0; }
+body .duplicados-vacio { color: var(--muted); font-size: 0.8em; }
+body .duplicados-grupo { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; margin: 0 0 8px; background: var(--surface-2); }
+body .duplicados-tipo { font-family: 'Changa', sans-serif; font-weight: 700; font-size: 0.7em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+body .duplicados-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px; border-radius: var(--radius); cursor: pointer; }
+body .duplicados-item.activo { background: var(--surface); outline: 1px solid var(--primary); }
+body .duplicados-nombre { font-family: 'Quantico', sans-serif; font-size: 0.8em; font-weight: 700; }
+body .duplicados-meta { width: 100%; padding-left: 22px; color: var(--muted); font-size: 0.7em; }
+body .duplicados-acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+body div.recordatorio-item { flex-wrap: wrap; cursor: default; }
+body div.recordatorio-item:hover { background: none; }
+body .recordatorio-chips { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; padding-left: 12px; }
+body .recordatorio-chips button {
+  padding: 3px 8px; cursor: pointer; background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius); font-family: 'Quantico', sans-serif; font-size: 0.95em;
+}
+body .recordatorio-chips button:hover { border-color: var(--primary); color: var(--primary); }
+body .duplicados-item, body .duplicados-meta { font-family: 'Quantico', sans-serif; }
+body .recordatorio-item { font-family: 'Quantico', sans-serif; }

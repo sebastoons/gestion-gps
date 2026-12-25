@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home as HomeIcon, Briefcase, CalendarDays, ClipboardList, Car, Sun, Moon } from 'lucide-react';
+import { Home as HomeIcon, Briefcase, CalendarDays, ClipboardList, Search, Sun, Moon } from 'lucide-react';
 
 // Barra inferior fija: acceso a las secciones de uso diario con el pulgar.
 const ITEMS = [
@@ -7,7 +7,7 @@ const ITEMS = [
   { view: 'trabajos', label: 'Trabajos', Icon: Briefcase },
   { view: 'agenda',   label: 'Agenda',   Icon: CalendarDays },
   { view: 'ordenes',  label: 'OT',       Icon: ClipboardList },
-  { view: 'historial',label: 'Patente',  Icon: Car },
+  { view: 'buscar',   label: 'Buscar',   Icon: Search },
 ];
 
 export default function BarraNavegacion({ currentView, setCurrentView, darkMode, setDarkMode }) {

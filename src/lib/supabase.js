@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { claveFuerte, empresasDe, CAMPOS_CLIENTE } from '../utils/clientes';
 
 import { clienteDemo } from '../demo/clienteDemo';
 
@@ -147,34 +148,21 @@ export const nextEquipoId = (tabla, empresa, itemsActuales, tipoCodigo, todasLas
 export const nextClienteId = (clientesActuales) =>
   nextId('clientes', clientesActuales, 'CL');
 
-// Nombre de cliente "limpio" para comparar sin que tildes/mayúsculas/espacios
-// de más hagan que el mismo cliente cuente como dos (ej. "José Pérez" vs
-// "jose perez" vs "Jose  Perez").
-const nombreClienteClave = (s) => (s || '')
-  .normalize('NFD').replace(/[̀-ͯ]/g, '')
-  .trim().toLowerCase().replace(/\s+/g, ' ');
-
-// Crea el cliente si no existe (por empresa + nombre normalizado), o si ya
-// existe completa los campos que todavía tenga vacíos con lo que se le pase
-// acá — nunca pisa un dato que el usuario ya haya cargado. Antes Trabajos.js
-// y ValidacionWhatsapp.js tenían cada uno su propia copia de esta función
-// (sólo la mitad "crear si no existe", nunca "completar si ya existe"), así
-// que el RUT/nombre oficial que se pide al crear una Orden de Trabajo, por
-// ejemplo, nunca llegaba al directorio de Clientes — quedaba sólo en esa OT.
+// Crea el cliente si no existe, o si ya existe (mismo nombre, sin importar
+// tildes, mayúsculas, signos, SpA/Ltda ni la empresa) completa sus campos
+// vacíos y suma la empresa a su lista — nunca pisa un dato ya cargado ni crea
+// una segunda ficha para el mismo cliente.
 export const agregarOActualizarCliente = async (datos, clientesActuales, setClientes) => {
   const nombreCliente = datos?.nombreCliente?.trim();
   const empresa = datos?.empresa;
   if (!nombreCliente || !empresa || !setClientes) return;
-  const clave = nombreClienteClave(nombreCliente);
-  const existente = clientesActuales.find(c => c.empresa === empresa && nombreClienteClave(c.nombreCliente) === clave);
+  const clave = claveFuerte(nombreCliente);
+  const existente = clave && clientesActuales.find(c => claveFuerte(c.nombreCliente) === clave);
   if (existente) {
-    const CAMPOS_RELLENABLES = ['rut', 'correo', 'nombreContacto1', 'telefono1', 'nombreContacto2', 'telefono2', 'region', 'ciudad', 'comuna', 'direccion', 'tipoVehiculo'];
     const relleno = {};
-    let hayRelleno = false;
-    CAMPOS_RELLENABLES.forEach(campo => {
-      if (datos[campo] && !existente[campo]) { relleno[campo] = datos[campo]; hayRelleno = true; }
-    });
-    if (hayRelleno) setClientes(prev => prev.map(c => c.id === existente.id ? { ...c, ...relleno } : c));
+    CAMPOS_CLIENTE.forEach(campo => { if (datos[campo] && !existente[campo]) relleno[campo] = datos[campo]; });
+    if (!empresasDe(existente).includes(empresa)) relleno.empresas = [...empresasDe(existente), empresa];
+    if (Object.keys(relleno).length) setClientes(prev => prev.map(c => c.id === existente.id ? { ...c, ...relleno } : c));
     return;
   }
   const newId = await nextClienteId(clientesActuales);
