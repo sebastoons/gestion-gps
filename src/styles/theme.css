@@ -358,3 +358,43 @@ body .recordatorio-chips button {
 body .recordatorio-chips button:hover { border-color: var(--primary); color: var(--primary); }
 body .duplicados-item, body .duplicados-meta { font-family: 'Quantico', sans-serif; }
 body .recordatorio-item { font-family: 'Quantico', sans-serif; }
+
+/* ── Tablas como tarjetas en el celular (ver src/lib/tarjetas.js) ───── */
+@media (max-width: 640px) {
+  body .table-container:has(> table.tarjetas) { overflow: visible; border: none; background: none; box-shadow: none; }
+  body table.data-table.tarjetas { min-width: 0 !important; width: 100% !important; border: none; background: none; }
+  body table.data-table.tarjetas thead { display: none; }
+  body table.data-table.tarjetas tbody { display: block; }
+  body table.data-table.tarjetas tbody tr {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin: 0 0 8px; padding: 9px 11px;
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: var(--radius);
+  }
+  body table.data-table.tarjetas tbody tr:nth-child(even) td,
+  body table.data-table.tarjetas tbody tr:hover td { background: none !important; }
+  body table.data-table.tarjetas tbody td {
+    display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 2px 0 !important; border: none !important;
+    text-align: left !important; white-space: normal !important; word-break: break-word; background: none !important; font-size: 0.78em;
+  }
+  body table.data-table.tarjetas tbody td::before {
+    content: attr(data-label); color: var(--muted); font-family: 'Changa', sans-serif; font-weight: 600;
+    font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  /* Encabezado de la tarjeta: ID y nombre en una línea grande */
+  body table.data-table.tarjetas tbody td:first-child { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 6px; color: var(--muted); }
+  body table.data-table.tarjetas tbody td:first-child::before { content: none; }
+  body table.data-table.tarjetas tbody td:first-child + td { grid-column: 1 / -1; font-size: 0.9em; font-weight: 700; padding-bottom: 4px !important; }
+  body table.data-table.tarjetas tbody td:first-child + td::before { content: none; }
+  body table.data-table.tarjetas tbody td.celda-vacia { display: none; }
+  body table.data-table.tarjetas tbody td.celda-acciones {
+    grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; margin-top: 4px; padding-top: 6px !important;
+    border-top: 1px solid var(--border) !important;
+  }
+  body table.data-table.tarjetas tbody td.celda-acciones::before { content: none; }
+  body table.data-table.tarjetas tbody td.empty-state { grid-column: 1 / -1; text-align: center !important; align-items: center; }
+  body table.data-table.tarjetas tbody td.empty-state::before { content: none; }
+  body table.data-table.tarjetas tbody tr:has(td.empty-state) { border-left-color: var(--border); }
+  body table.data-table.tarjetas tfoot { display: block; }
+  body table.data-table.tarjetas tfoot tr { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 8px 11px; background: var(--surface-2); border: 1px solid var(--border); }
+  body table.data-table.tarjetas tfoot td { border: none !important; padding: 2px 4px !important; }
+  body table.data-table.tarjetas tfoot td:empty { display: none; }
+}

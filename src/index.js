@@ -3,7 +3,10 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import './lib/instalar';
+import { activarTarjetas } from './lib/tarjetas';
 import AuthGate from './components/AuthGate';
+
+activarTarjetas();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

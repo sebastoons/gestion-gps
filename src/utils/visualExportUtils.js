@@ -33,6 +33,7 @@ const createExpandedClone = (element) => {
   // Asegurar que la tabla sea visible completamente
   const tables = clone.querySelectorAll('table');
   tables.forEach(table => {
+    table.classList.remove('tarjetas'); // la imagen/PDF siempre sale como tabla
     table.style.width = '100%';
     table.style.tableLayout = 'auto';
   });
