@@ -5,40 +5,50 @@
    Sólo cambia la apariencia: no toca datos ni comportamiento.
    ════════════════════════════════════════════════════════════════════════ */
 
-:root, body {
+:root {
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-title: 'Changa', var(--font-ui);
 
-  /* Colores: IBM Carbon Design System (variables --cds-*, ver src/styles/carbon.js).
-     Tema claro = Carbon g10 · oscuro = Carbon g100 (se cambian solos). */
-  --bg: var(--cds-background);
-  --surface: var(--cds-layer-01);
-  --surface-2: var(--cds-layer-02);
-  --border: var(--cds-border-subtle-01);
-  --border-strong: var(--cds-border-strong-01);
-  --text: var(--cds-text-primary);
-  --muted: var(--cds-text-secondary);
-  --bar: #161616;          /* barra superior/inferior: Carbon UI Shell */
-  --bar-text: #f4f4f4;
-  --bar-border: #393939;
-  --bar-muted: #c6c6c6;
+  /* Estilo C · Claro técnico: fondo gris claro, tarjetas blancas, barra oscura, acento turquesa */
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --surface-2: #f4f6f9;
+  --border: #d7dde6;
+  --text: #0f172a;
+  --muted: #64748b;
+  --bar: #0f172a;
+  --bar-text: #f8fafc;
+  --bar-border: #1e293b;
 
-  --primary: var(--cds-interactive);
-  --primary-soft: var(--cds-highlight);
-  --ok: var(--cds-support-success);   --ok-bg: var(--cds-notification-background-success);   --ok-fg: var(--cds-text-primary);
-  --warn: var(--cds-support-warning); --warn-bg: var(--cds-notification-background-warning); --warn-fg: var(--cds-text-primary);
-  --danger: var(--cds-support-error); --danger-bg: var(--cds-notification-background-error); --danger-fg: var(--cds-text-primary);
+  --primary: #0d9488;
+  --primary-soft: rgba(13, 148, 136, 0.12);
+  --ok: #16a34a;   --ok-bg: #dcfce7;   --ok-fg: #166534;
+  --warn: #d97706; --warn-bg: #fef3c7; --warn-fg: #92400e;
+  --danger: #dc2626; --danger-bg: #fee2e2; --danger-fg: #991b1b;
 
-  /* Carbon: esquinas rectas y superficies planas */
-  --radius: 0px;
-  --radius-sm: 0px;
-  --shadow: none;
+  --radius: 4px;
+  --radius-sm: 4px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
   --tap: 34px;
 }
 
 body.dark {
-  --bar: #262626;
-  --bar-border: #393939;
+  --bg: #0b1220;
+  --surface: #121a2b;
+  --surface-2: #1a2438;
+  --border: #25324a;
+  --text: #e5ecf6;
+  --muted: #94a3b8;
+  --bar: #121a2b;
+  --bar-text: #e5ecf6;
+  --bar-border: #25324a;
+
+  --primary: #14b8a6;
+  --primary-soft: rgba(20, 184, 166, 0.16);
+  --ok-bg: rgba(22, 163, 74, 0.16);   --ok-fg: #86efac;
+  --warn-bg: rgba(217, 119, 6, 0.18); --warn-fg: #fcd34d;
+  --danger-bg: rgba(220, 38, 38, 0.16); --danger-fg: #fca5a5;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 /* ── Base y tipografía ───────────────────────────────────────────────── */
@@ -246,9 +256,9 @@ body .barra-nav {
 body .barra-nav-item {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: 44px; background: none; border: none; border-radius: 4px; cursor: pointer;
-  color: var(--bar-muted); font-size: 0.62em; text-transform: uppercase; font-weight: 700;
+  color: #94a3b8; font-size: 0.62em; text-transform: uppercase; font-weight: 700;
 }
-body .barra-nav-item.activo { color: var(--bar-text); background: #262626; box-shadow: inset 0 3px 0 var(--cds-interactive, #0f62fe); }
+body .barra-nav-item.activo { color: #2dd4bf; background: rgba(45, 212, 191, 0.12); }
 body .barra-nav-item:active { transform: scale(0.95); }
 body .page-container, body .home-container { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
 /* En pantallas grandes la barra se centra y no ocupa todo el ancho */

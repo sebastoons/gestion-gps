@@ -13,7 +13,7 @@
 }
 
 .dark .home-container {
-  background: var(--bg);
+  background: linear-gradient(150deg, #0f172a 0%, #1e3a5f 55%, #0a2540 100%);
 }
 
 .home-content { max-width: 440px; width: 100%; }
