@@ -1,6 +1,6 @@
 {
   "short_name": "ServiTrak",
-  "name": "Sistema de Gestión GPS",
+  "name": "ServiTrak · Gestión GPS",
   "description": "Sistema de gestión para trabajos, equipos y clientes GPS",
   "icons": [
     {
@@ -13,18 +13,40 @@
       "src": "icon-192.png",
       "type": "image/png",
       "sizes": "192x192",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "type": "image/png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#1e3a5f",
-  "background_color": "#0f172a",
-  "orientation": "portrait"
+  "theme_color": "#0f172a",
+  "background_color": "#eef1f5",
+  "orientation": "portrait",
+  "id": "/",
+  "scope": "/",
+  "shortcuts": [
+    {
+      "name": "Validación",
+      "url": "/?vista=validacion"
+    },
+    {
+      "name": "Agenda",
+      "url": "/?vista=agenda"
+    },
+    {
+      "name": "Buscar",
+      "url": "/?vista=buscar"
+    }
+  ]
 }

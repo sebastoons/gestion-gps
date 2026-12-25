@@ -1,9 +1,12 @@
-import React from 'react';
-import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut, Car, CalendarDays } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { puedeInstalar, alCambiar, instalar } from '../lib/instalar';
+import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Settings, DatabaseBackup, LayoutDashboard, Users, Camera, LogOut, Car, CalendarDays, Search, Download } from 'lucide-react';
 import { FEATURES } from '../config/features';
 import '../styles/Home.css';
 
-const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo, admin, nombreUsuario, onLogout, alertasStock = 0 }) => {
+const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo, admin, nombreUsuario, onLogout, alertasStock = 0, recordatorio = null }) => {
+  const [instalable, setInstalable] = useState(puedeInstalar);
+  useEffect(() => alCambiar(() => setInstalable(puedeInstalar())), []);
   return (
     <div className="home-container">
       <div className="home-content">
@@ -20,6 +23,12 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
               Respaldo
             </button>
           )}
+          {instalable && (
+            <button className="home-toggle home-1 home-instalar" onClick={instalar}>
+              <Download size={13} />
+              Instalar app
+            </button>
+          )}
           <button className="home-toggle home-1" onClick={onLogout} title="Cerrar sesión">
             <LogOut size={13} />
             {nombreUsuario} · {admin ? 'Admin' : 'Técnico'}
@@ -33,6 +42,12 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
 
         <h1 className="home-title">Sistema de Gestión GPS</h1>
         <p className="home-subtitle">Gestiona tus trabajos, equipos y OT</p>
+
+        <button className="home-buscar" onClick={() => setCurrentView('buscar')}>
+          <Search size={16} /> Buscar patente, cliente, IMEI, OT...
+        </button>
+
+        {recordatorio}
 
         <div className="home-grid">
           <button onClick={() => setCurrentView('trabajos')} className="home-card">

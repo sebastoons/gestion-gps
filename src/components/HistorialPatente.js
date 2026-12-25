@@ -8,8 +8,8 @@ const limpiar = (s) => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 // Historial por patente: junta en una línea de tiempo todo lo hecho a un
 // vehículo (trabajos, OT y GPS) en todas las empresas. También busca por IMEI.
-const HistorialPatente = ({ setCurrentView, trabajos, equiposRetirados, equiposMalos }) => {
-  const [q, setQ] = useState('');
+const HistorialPatente = ({ setCurrentView, trabajos, equiposRetirados, equiposMalos, patenteInicial = '' }) => {
+  const [q, setQ] = useState(patenteInicial);
   const [ots, setOts] = useState([]);
   useEffect(() => { loadTable('ordenes_trabajo').then(setOts); }, []);
 
