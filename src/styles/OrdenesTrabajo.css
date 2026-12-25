@@ -5,14 +5,14 @@
 .ot-input-compact { padding:5px 8px !important; font-size:0.65em !important; }
 
 /* ── Dark mode — elementos interactivos (no el documento OT) ── */
-.dark .acc-trigger           { background:#0f172a; border-color:#334155; color:#e2e8f0; }
-.dark .acc-menu              { background:#1a2744; border-color:#334155; box-shadow:0 4px 16px rgba(0,0,0,0.4); }
+.dark .acc-trigger           { background:var(--bg); border-color:var(--border); color:#e2e8f0; }
+.dark .acc-menu              { background:var(--surface); border-color:var(--border); box-shadow:0 4px 16px rgba(0,0,0,0.4); }
 .dark .acc-item              { color:#cbd5e1; }
-.dark .acc-item:hover        { background:#334155; }
-.dark .cl-item               { background:rgba(255,255,255,0.04); border-color:#334155; }
+.dark .acc-item:hover        { background:var(--surface-2); }
+.dark .cl-item               { background:rgba(255,255,255,0.04); border-color:var(--border); }
 .dark .cl-label              { color:#cbd5e1; }
-.dark .cl-nota               { background:#0f172a !important; color:#e2e8f0 !important; border-color:#334155 !important; }
-.dark .ot-confirm-card       { background:#1a2744; box-shadow:0 10px 40px rgba(0,0,0,0.4); }
+.dark .cl-nota               { background:var(--bg) !important; color:#e2e8f0 !important; border-color:var(--border) !important; }
+.dark .ot-confirm-card       { background:var(--surface); box-shadow:0 10px 40px rgba(0,0,0,0.4); }
 .dark .ot-banner-orange      { background:rgba(154,52,18,0.15) !important; border-color:#c2410c !important; }
 .dark .ot-banner-orange span { color:#fdba74 !important; }
 .dark .ot-confirm-title      { color:#e2e8f0; }
