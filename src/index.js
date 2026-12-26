@@ -7,6 +7,8 @@ import { activarTarjetas } from './lib/tarjetas';
 import AuthGate from './components/AuthGate';
 
 activarTarjetas();
+// Quita el splash en cuanto React pinta la primera pantalla
+requestAnimationFrame(() => requestAnimationFrame(() => window.ocultarSplash && window.ocultarSplash()));
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

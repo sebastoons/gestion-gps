@@ -1,0 +1,10 @@
+# Archivos con huella en el nombre (cambian de nombre en cada versión):
+# el celular los guarda y no los vuelve a pedir.
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# La página principal siempre se revisa, para recibir cada versión nueva al instante.
+/index.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache

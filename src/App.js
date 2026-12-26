@@ -1,19 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import Home from './components/Home';
-import Trabajos from './components/Trabajos';
-import ValoresTrabajos from './components/ValoresTrabajos';
-import ValidacionWhatsapp from './components/ValidacionWhatsapp';
-import OrdenesTrabajo from './components/OrdenesTrabajo';
-import EscanerGPS from './components/EscanerGPS';
-import Materiales from './components/Materiales';
-import Dashboard from './components/Dashboard';
-import Clientes from './components/Clientes';
-import FotosTrabajo from './components/FotosTrabajo';
-import HistorialPatente from './components/HistorialPatente';
-import Buscador from './components/Buscador';
 import RecordatorioCierre from './components/RecordatorioCierre';
-import Agenda from './components/Agenda';
-import Ganancias from './components/Ganancias';
 import BarraNavegacion from './components/BarraNavegacion';
 import { totalAlertas } from './utils/stock';
 import { X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
@@ -29,6 +16,45 @@ import { ufDelMes } from './utils/uf';
 import './styles/Common.css';
 import './styles/theme.css';
 import './styles/componentes.css';
+
+// Si se publicó una versión nueva mientras la app estaba abierta, los archivos
+// viejos ya no existen: se recarga la página una vez para tomar la nueva.
+const conReintento = (cargar) => cargar().catch((e) => {
+  if (!sessionStorage.getItem('recarga_chunk')) { sessionStorage.setItem('recarga_chunk', '1'); window.location.reload(); }
+  throw e;
+});
+if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(() => sessionStorage.removeItem('recarga_chunk'), 10000));
+// Cada sección se descarga recién cuando se abre (la app abre más rápido).
+// Las de uso diario se precargan en segundo plano apenas abre Inicio.
+const cargarTrabajos = () => import('./components/Trabajos');
+const Trabajos = lazy(() => conReintento(cargarTrabajos));
+const cargarValoresTrabajos = () => import('./components/ValoresTrabajos');
+const ValoresTrabajos = lazy(() => conReintento(cargarValoresTrabajos));
+const cargarValidacionWhatsapp = () => import('./components/ValidacionWhatsapp');
+const ValidacionWhatsapp = lazy(() => conReintento(cargarValidacionWhatsapp));
+const cargarOrdenesTrabajo = () => import('./components/OrdenesTrabajo');
+const OrdenesTrabajo = lazy(() => conReintento(cargarOrdenesTrabajo));
+const cargarEscanerGPS = () => import('./components/EscanerGPS');
+const EscanerGPS = lazy(() => conReintento(cargarEscanerGPS));
+const cargarMateriales = () => import('./components/Materiales');
+const Materiales = lazy(() => conReintento(cargarMateriales));
+const cargarDashboard = () => import('./components/Dashboard');
+const Dashboard = lazy(() => conReintento(cargarDashboard));
+const cargarClientes = () => import('./components/Clientes');
+const Clientes = lazy(() => conReintento(cargarClientes));
+const cargarFotosTrabajo = () => import('./components/FotosTrabajo');
+const FotosTrabajo = lazy(() => conReintento(cargarFotosTrabajo));
+const cargarHistorialPatente = () => import('./components/HistorialPatente');
+const HistorialPatente = lazy(() => conReintento(cargarHistorialPatente));
+const cargarBuscador = () => import('./components/Buscador');
+const Buscador = lazy(() => conReintento(cargarBuscador));
+const cargarAgenda = () => import('./components/Agenda');
+const Agenda = lazy(() => conReintento(cargarAgenda));
+const cargarGanancias = () => import('./components/Ganancias');
+const Ganancias = lazy(() => conReintento(cargarGanancias));
+const precargar = () => [cargarTrabajos, cargarValidacionWhatsapp, cargarAgenda, cargarOrdenesTrabajo, cargarBuscador, cargarClientes, cargarDashboard]
+  .forEach(f => f().catch(() => {}));
+const CargandoVista = () => <div className="cargando-vista"><span /></div>;
 
 // ── Gestión de empresas ───────────────────────────────────────────────────────
 const EmpresasModal = ({ empresas, setEmpresas, onRemove, onClose }) => {
@@ -302,6 +328,11 @@ const App = ({ session }) => {
     localStorage.setItem('mesSeleccionado', JSON.stringify({ mes: mesSeleccionado, enMes: mesActualLabel }));
   }, [mesSeleccionado, mesActualLabel]);
   const [historialQ, setHistorialQ] = useState('');
+  // Precarga en segundo plano las secciones de uso diario, sin frenar la apertura.
+  useEffect(() => {
+    const t = setTimeout(() => (window.requestIdleCallback || ((f) => f()))(precargar), 1200);
+    return () => clearTimeout(t);
+  }, []);
   // otQueue (tickets de OT pendientes) y fotosPendientes (tickets de
   // Registro Fotográfico) se acumulan igual: cada validación agrega un item
   // más a la cola, nunca se pisan — así se pueden validar varios vehículos
@@ -654,6 +685,7 @@ const App = ({ session }) => {
         recordatorio={<RecordatorioCierre trabajos={trabajos} cierres={cierres} otQueue={otQueue}
           setCurrentView={setCurrentView} setEmpresaSeleccionada={setEmpresaSeleccionada} setMesSeleccionado={setMesSeleccionado} />} />}
 
+      <Suspense fallback={<CargandoVista />}>
       {currentView === 'trabajos' && (
         <Trabajos setCurrentView={setCurrentView} trabajos={trabajos} setTrabajos={setTrabajos}
           empresas={empresas} empresaSeleccionada={empresaSeleccionada} setEmpresaSeleccionada={setEmpresaSeleccionada}
@@ -749,6 +781,7 @@ const App = ({ session }) => {
           onOpenScanner={() => { setEscanerReturn('materiales'); setCurrentView('escaner'); }}
           dbError={materError} />
       )}
+      </Suspense>
     </div>
   );
 };

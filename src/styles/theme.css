@@ -398,3 +398,8 @@ body .recordatorio-item { font-family: 'Quantico', sans-serif; }
   body table.data-table.tarjetas tfoot td { border: none !important; padding: 2px 4px !important; }
   body table.data-table.tarjetas tfoot td:empty { display: none; }
 }
+
+/* Mientras se descarga una sección (sólo la primera vez) */
+body .cargando-vista { display: flex; justify-content: center; padding: 60px 0; }
+body .cargando-vista span { width: 26px; height: 26px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: girar 0.7s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Download, Plus, Edit2, Trash2, Search, Users } from 'lucide-react';
 import RevisarDuplicados from './RevisarDuplicados';
 import { claveFuerte, clienteDeEmpresa, empresasDe, gruposDuplicados } from '../utils/clientes';
@@ -17,7 +17,7 @@ const Clientes = ({
   const [editingItem, setEditingItem] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [verDuplicados, setVerDuplicados] = useState(false);
-  const nDuplicados = gruposDuplicados(clientes).length;
+  const nDuplicados = useMemo(() => gruposDuplicados(clientes).length, [clientes]);
   const [formData, setFormData] = useState({
     id: '',
     nombreCliente: '',
