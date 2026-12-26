@@ -319,24 +319,6 @@ body .buscador-item small { color: var(--muted); font-size: 0.7em; overflow: hid
 body .buscador-historial { border-left: 3px solid var(--primary); }
 body .buscador-mas { color: var(--muted); font-size: 0.72em; padding: 2px 4px; }
 
-/* ── Recordatorio de cierre (Inicio) ────────────────────────────────── */
-body .recordatorio { margin: 0 0 12px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--warn, #f59e0b); border-radius: var(--radius); }
-body .recordatorio-head {
-  display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-bottom: 1px solid var(--border);
-  font-family: 'Changa', sans-serif; font-weight: 700; font-size: 0.75em; text-transform: uppercase; color: var(--text);
-}
-body .recordatorio-head span { display: flex; align-items: center; gap: 6px; }
-body .recordatorio-head button { background: none; border: none; color: var(--muted); cursor: pointer; padding: 2px; }
-body .recordatorio-item {
-  display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 10px; background: none; cursor: pointer; text-align: left;
-  border: none; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.74em;
-}
-body .recordatorio-item:last-child { border-bottom: none; }
-body .recordatorio-item span { flex: 1; }
-body .recordatorio-item.alto span::before { content: '● '; color: var(--danger, #dc2626); }
-body .recordatorio-item.medio span::before { content: '● '; color: var(--warn, #f59e0b); }
-body .recordatorio-item:hover { background: var(--surface-2); }
-
 /* ── Clientes duplicados ────────────────────────────────────────────── */
 body .duplicados-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 body .duplicados-head .form-title { display: flex; align-items: center; gap: 6px; margin: 0; }
@@ -348,16 +330,7 @@ body .duplicados-item.activo { background: var(--surface); outline: 1px solid va
 body .duplicados-nombre { font-family: 'Quantico', sans-serif; font-size: 0.8em; font-weight: 700; }
 body .duplicados-meta { width: 100%; padding-left: 22px; color: var(--muted); font-size: 0.7em; }
 body .duplicados-acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-body div.recordatorio-item { flex-wrap: wrap; cursor: default; }
-body div.recordatorio-item:hover { background: none; }
-body .recordatorio-chips { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; padding-left: 12px; }
-body .recordatorio-chips button {
-  padding: 3px 8px; cursor: pointer; background: var(--surface-2); color: var(--text);
-  border: 1px solid var(--border); border-radius: var(--radius); font-family: 'Quantico', sans-serif; font-size: 0.95em;
-}
-body .recordatorio-chips button:hover { border-color: var(--primary); color: var(--primary); }
 body .duplicados-item, body .duplicados-meta { font-family: 'Quantico', sans-serif; }
-body .recordatorio-item { font-family: 'Quantico', sans-serif; }
 
 /* ── Tablas como tarjetas en el celular (ver src/lib/tarjetas.js) ───── */
 @media (max-width: 640px) {
