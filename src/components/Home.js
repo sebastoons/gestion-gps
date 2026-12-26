@@ -4,7 +4,7 @@ import { Briefcase, Archive, DollarSign, MessageCircle, ClipboardList, Settings,
 import { FEATURES } from '../config/features';
 import '../styles/Home.css';
 
-const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo, admin, nombreUsuario, onLogout, alertasStock = 0, recordatorio = null }) => {
+const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresas, onRespaldo, admin, nombreUsuario, onLogout, alertasStock = 0 }) => {
   const [instalable, setInstalable] = useState(puedeInstalar);
   useEffect(() => alCambiar(() => setInstalable(puedeInstalar())), []);
   return (
@@ -46,8 +46,6 @@ const Home = ({ setCurrentView, darkMode, setDarkMode, empresas, onManageEmpresa
         <button className="home-buscar" onClick={() => setCurrentView('buscar')}>
           <Search size={16} /> Buscar patente, cliente, IMEI, OT...
         </button>
-
-        {recordatorio}
 
         <div className="home-grid">
           <button onClick={() => setCurrentView('trabajos')} className="home-card">

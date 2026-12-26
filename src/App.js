@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import Home from './components/Home';
-import RecordatorioCierre from './components/RecordatorioCierre';
 import BarraNavegacion from './components/BarraNavegacion';
 import { totalAlertas } from './utils/stock';
 import { X, Plus, Download, Upload, WifiOff, AlertTriangle, RefreshCw } from 'lucide-react';
@@ -681,9 +680,7 @@ const App = ({ session }) => {
         empresas={empresas} onManageEmpresas={() => setShowEmpresasModal(true)}
         onRespaldo={() => setShowRespaldoModal(true)}
         admin={admin} nombreUsuario={nombreDe(session)} onLogout={cerrarSesion}
-        alertasStock={totalAlertas(empresas, equiposNuevos, materiales)}
-        recordatorio={<RecordatorioCierre trabajos={trabajos} cierres={cierres} otQueue={otQueue}
-          setCurrentView={setCurrentView} setEmpresaSeleccionada={setEmpresaSeleccionada} setMesSeleccionado={setMesSeleccionado} />} />}
+        alertasStock={totalAlertas(empresas, equiposNuevos, materiales)} />}
 
       <Suspense fallback={<CargandoVista />}>
       {currentView === 'trabajos' && (
