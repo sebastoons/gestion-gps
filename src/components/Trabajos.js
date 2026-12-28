@@ -4,6 +4,7 @@ import { exportTrabajosToExcel } from '../utils/excelExport';
 import { exportToVisualImage } from '../utils/visualExportUtils';
 import { formatFecha } from '../utils/dateUtils';
 import { deleteFromTable, syncTable, nextTrabajoId, agregarOActualizarCliente } from '../lib/supabase';
+import { avisoGuardado, irAlFormulario, irAFila } from '../lib/aviso';
 import { ACCESORIOS, preciosDe, calcularUF, formatUF } from '../utils/pricing';
 import { ufDelMes, fmtUF, fmtFecha } from '../utils/uf';
 import { cierreDe } from '../utils/cierres';
@@ -186,8 +187,9 @@ const Trabajos = ({ ufs = [],
     if (editingItem) {
       const updated = { ...formData, id: editingItem.id };
       setTrabajos(trabajos.map(t => t.id === editingItem.id ? updated : t));
-      await syncTable('trabajos', [updated]);
+      const error = await syncTable('trabajos', [updated]);
       setEditingItem(null);
+      if (!error) { avisoGuardado('Trabajo actualizado'); irAFila(updated.id); }
     } else {
       // Reinstalación con ambas PPU → split en Desinstalación + Instalación
       if (formData.servicio === 'Reinstalación' && formData.ppuIn && formData.ppuOut) {
@@ -230,6 +232,7 @@ const Trabajos = ({ ufs = [],
         descontarEquipos(formData.imeiIn, formData.imeiOut);
         await agregarClienteSiNoExiste(formData.nombreCliente);
       }
+      avisoGuardado('Trabajo guardado');
     }
 
     setShowForm(false);
@@ -244,6 +247,7 @@ const Trabajos = ({ ufs = [],
     setEditingItem(trabajo);
     setFormData(trabajo);
     setShowForm(true);
+    irAlFormulario('input[placeholder="KM"]');
   };
 
   const handleDelete = (id) => {
@@ -689,7 +693,7 @@ const Trabajos = ({ ufs = [],
                     </tr>
                   ) : (
                     trabajosFiltrados.map(trabajo => (
-                      <tr key={trabajo.id}>
+                      <tr key={trabajo.id} data-id={trabajo.id}>
                         <td>{trabajo.id}</td>
                         <td className="text-bold">{trabajo.nombreCliente}</td>
                         <td>{formatFecha(trabajo.fecha)}</td>

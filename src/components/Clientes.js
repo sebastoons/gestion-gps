@@ -3,7 +3,8 @@ import { Download, Plus, Edit2, Trash2, Search, Users } from 'lucide-react';
 import RevisarDuplicados from './RevisarDuplicados';
 import { claveFuerte, clienteDeEmpresa, empresasDe, gruposDuplicados } from '../utils/clientes';
 import { exportToCSV } from '../utils/exportUtils';
-import { deleteFromTable, nextClienteId } from '../lib/supabase';
+import { deleteFromTable, nextClienteId, syncTable } from '../lib/supabase';
+import { avisoGuardado, irAlFormulario, irAFila } from '../lib/aviso';
 
 const Clientes = ({
   setCurrentView,
@@ -112,8 +113,11 @@ const Clientes = ({
     }
 
     if (editingItem) {
-      setClientes(clientes.map(c => c.id === editingItem.id ? { ...formData, id: editingItem.id } : c));
+      const actualizado = { ...formData, id: editingItem.id };
+      setClientes(clientes.map(c => c.id === editingItem.id ? actualizado : c));
       setEditingItem(null);
+      syncTable('clientes', [actualizado]).then(error => { if (!error) avisoGuardado('Cliente actualizado'); });
+      irAFila(actualizado.id);
     } else {
       // Un cliente se guarda una sola vez: si ya existe con ese nombre, se
       // abre su ficha (sumando la empresa) en vez de crear otra.
@@ -129,6 +133,7 @@ const Clientes = ({
       // si dos dispositivos agregan casi al mismo tiempo — pisando datos.
       const newId = await nextClienteId(clientes);
       setClientes([...clientes, { ...formData, id: newId }]);
+      avisoGuardado('Cliente guardado');
     }
     setShowForm(false);
     setFormData({
@@ -146,6 +151,7 @@ const Clientes = ({
     // escribir algo.
     setFormData({ rut: '', correo: '', ...cliente });
     setShowForm(true);
+    irAlFormulario();
   };
 
   const handleDelete = (id) => {
@@ -389,7 +395,7 @@ const Clientes = ({
                   </tr>
                 ) : (
                   clientesFiltrados.map(cliente => (
-                    <tr key={cliente.id}>
+                    <tr key={cliente.id} data-id={cliente.id}>
                       <td>{cliente.id}</td>
                       <td className="text-bold">{cliente.nombreCliente}</td>
                       <td>{empresasDe(cliente).join(', ')}</td>

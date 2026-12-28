@@ -387,3 +387,14 @@ body .duplicados-item, body .duplicados-meta { font-family: 'Quantico', sans-ser
 body .cargando-vista { display: flex; justify-content: center; padding: 60px 0; }
 body .cargando-vista span { width: 26px; height: 26px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: girar 0.7s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
+
+/* ── Confirmación sutil al guardar (ver src/lib/aviso.js) ───────────── */
+body .aviso-guardado {
+  position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9000;
+  padding: 6px 14px; white-space: nowrap; pointer-events: none;
+  background: #15803d; color: #fff; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-family: 'Quantico', sans-serif; font-size: var(--fs-md); font-weight: 700; text-transform: uppercase;
+  animation: aviso-entra 2.6s ease both;
+}
+@keyframes aviso-entra { 0% { opacity: 0; margin-bottom: -8px; } 8%, 85% { opacity: 1; margin-bottom: 0; } 100% { opacity: 0; } }
+body .data-table tbody tr.fila-actualizada td { background: var(--ok-bg) !important; transition: background 0.4s; }
