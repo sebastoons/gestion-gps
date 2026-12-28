@@ -8,7 +8,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 24px 18px 48px;
+  padding: 16px 14px 48px;
   transition: background 0.3s ease;
 }
 
@@ -22,12 +22,12 @@
 .home-topbar {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .home-toggle {
-  display: flex; align-items: center; gap: 6px;
-  padding: 8px 14px; border-radius: 20px; cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px 10px; border-radius: 20px; cursor: pointer;
   font-family: 'Quantico'; font-size: var(--fs-xs); font-weight: bold;
   text-transform: uppercase; transition: all 0.2s; border: 1px solid;
   background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.12); color: #374151;
@@ -40,7 +40,7 @@
 
 /* ── Logo ── */
 .logo-container {
-  display: flex; justify-content: center; margin-bottom: 16px;
+  display: flex; justify-content: center; margin-bottom: 12px;
   animation: fadeInDown 0.65s ease-out;
 }
 @keyframes fadeInDown {
@@ -64,20 +64,20 @@
 .dark .home-title { color: rgba(255,255,255,0.93); }
 
 .home-subtitle {
-  color: #4b5563; text-align: center; margin-bottom: 22px;
+  color: #4b5563; text-align: center; margin-bottom: 16px;
   font-family: 'Quantico'; text-transform: uppercase;
   font-size: var(--fs-xs); letter-spacing: 1.5px;
 }
 .dark .home-subtitle { color: rgba(255,255,255,0.38); }
 
 /* ── Grid ── */
-.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 /* ── Base card (LIGHT) ── */
 .home-card {
   background: #ffffff;
   backdrop-filter: none;
-  padding: 20px 10px 16px;
+  padding: 14px 8px 12px;
   border-radius: 20px;
   border: 1px solid rgba(0,0,0,0.07);
   box-shadow: 0 4px 20px rgba(37,99,235,0.08), 0 1px 4px rgba(0,0,0,0.06);
@@ -109,8 +109,8 @@
 /* ── Featured card ── */
 .home-card.featured {
   grid-column: span 2;
-  padding: 16px 20px;
-  display: flex; align-items: center; gap: 16px; text-align: left;
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px; text-align: left;
   background: rgba(20,184,166,0.08);
   border-color: rgba(20,184,166,0.25);
 }
@@ -122,7 +122,7 @@
 .card-icon-wrap {
   width: 52px; height: 52px; border-radius: 15px;
   display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 12px; flex-shrink: 0;
+  margin: 0 auto 8px; flex-shrink: 0;
 }
 .home-card.featured .card-icon-wrap { margin: 0; width: 50px; height: 50px; border-radius: 14px; }
 

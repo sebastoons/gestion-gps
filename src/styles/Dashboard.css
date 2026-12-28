@@ -24,8 +24,8 @@
 }
 
 .db-toolbar {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-  margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  margin-bottom: 14px;
 }
 /* Sin esto los botones se encogen y recortan su texto antes de saltar de
    línea, en vez de mantenerse enteros y bajar en bloque (ej. al agregar el
@@ -33,18 +33,18 @@
 .db-toolbar .btn { flex-shrink: 0; }
 .db-metric-toggle { display: flex; gap: 4px; }
 .db-mes-filter {
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 4px;
   color: #6b7280; flex-shrink: 0;
 }
 .dark .db-mes-filter { color: #94a3b8; }
 .db-mes-filter .form-select {
-  width: auto; padding: 8px 10px; font-family: 'Quantico'; font-size: var(--fs-sm);
+  width: auto; padding: 6px 8px; font-family: 'Quantico'; font-size: var(--fs-sm);
   font-weight: bold; text-transform: uppercase;
 }
 
 .db-note {
   font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
-  color: #6b7280; margin: -6px 0 12px;
+  color: #6b7280; margin: -6px 0 8px;
 }
 .dark .db-note { color: #64748b; }
 
@@ -52,11 +52,11 @@
 .db-hero {
   background: linear-gradient(135deg, #1e3a8a 0%, #3b5bdb 55%, #507cdd 100%);
   border-radius: 18px;
-  padding: 24px 22px;
-  margin-bottom: 22px;
+  padding: 16px 16px;
+  margin-bottom: 16px;
   color: white;
   box-shadow: 0 12px 32px rgba(37,99,235,0.28);
-  display: flex; flex-direction: column; gap: 16px;
+  display: flex; flex-direction: column; gap: 12px;
 }
 .dark .db-hero {
   background: linear-gradient(135deg, #0f1f47 0%, #1d3a8f 55%, #2a4bb0 100%);
@@ -75,12 +75,12 @@
    de fuente realmente achique el texto en vez de forzar la celda a ensanchar
    (los items de grid no encogen bajo su ancho de contenido por defecto). */
 .db-hero-stats {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
 }
 .db-hero-stat {
   min-width: 0;
   background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 12px; padding: 10px 8px; text-align: center;
+  border-radius: 12px; padding: 8px 6px; text-align: center;
 }
 .db-hero-stat-label {
   display: block; font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
@@ -102,7 +102,7 @@
 /* ── Section title ── */
 .db-section-title {
   font-family: 'Changa'; font-weight: bold; font-size: var(--fs-lg); text-transform: uppercase;
-  color: #1e3a5f; margin: 4px 0 12px;
+  color: #1e3a5f; margin: 4px 0 8px;
 }
 .dark .db-section-title { color: rgba(255,255,255,0.9); }
 
@@ -111,7 +111,7 @@
    tocarla se abre el desglose completo, en pesos completos (nunca "24.2K")
    apilado en filas propias — así cada cifra tiene todo el ancho de la
    tarjeta para mostrarse entera, sin importar el largo del número. */
-.db-empresa-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.db-empresa-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 
 .db-empresa-item {
   background: white; border-radius: 14px; overflow: hidden;
@@ -128,8 +128,8 @@
 .dark .db-empresa-item--open { box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
 
 .db-empresa-row {
-  width: 100%; display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; background: none; border: none; cursor: pointer;
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  padding: 8px 8px; background: none; border: none; cursor: pointer;
   text-align: left; font: inherit;
 }
 .db-empresa-avatar {
@@ -157,7 +157,7 @@
 .dark .db-empresa-chevron { color: #64748b; }
 
 .db-meter {
-  height: 3px; background: rgba(0,0,0,0.06); overflow: hidden; margin: 0 12px;
+  height: 3px; background: rgba(0,0,0,0.06); overflow: hidden; margin: 0 8px;
 }
 .dark .db-meter { background: rgba(255,255,255,0.08); }
 .db-meter-fill { height: 100%; transition: width 0.4s ease; }
@@ -165,13 +165,13 @@
 /* Desglose — animado al abrir, una cifra por fila con su etiqueta a la
    izquierda para que el monto completo nunca compita por ancho. */
 .db-empresa-detail {
-  padding: 4px 14px 12px; display: flex; flex-direction: column; gap: 2px;
+  padding: 4px 10px 8px; display: flex; flex-direction: column; gap: 2px;
   animation: dbDetailIn 0.18s ease-out;
 }
 @keyframes dbDetailIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 .db-empresa-detail-row {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-  padding: 6px 0; border-top: 1px solid rgba(0,0,0,0.06);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  padding: 4px 0; border-top: 1px solid rgba(0,0,0,0.06);
 }
 .dark .db-empresa-detail-row { border-color: rgba(255,255,255,0.08); }
 .db-empresa-detail-label {
@@ -183,7 +183,7 @@
 }
 .dark .db-empresa-detail-value { color: #f1f5f9; }
 .db-empresa-detail-row--total {
-  margin-top: 4px; padding: 8px 10px; border-top: none; border-radius: 8px;
+  margin-top: 4px; padding: 6px 8px; border-top: none; border-radius: 8px;
   background: rgba(0,0,0,0.03);
 }
 .dark .db-empresa-detail-row--total { background: rgba(255,255,255,0.05); }
@@ -191,9 +191,9 @@
 .db-empresa-detail-row--total .db-empresa-detail-value { color: var(--card-color); font-size: var(--fs-md); }
 
 /* ── Legend ── */
-.db-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+.db-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
 .db-legend-item {
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 4px;
   font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase; color: #4b5563;
 }
 .dark .db-legend-item { color: #94a3b8; }
@@ -201,8 +201,8 @@
 /* ── Chart ── */
 .db-chart-scroll { overflow-x: auto; padding-bottom: 4px; }
 .db-chart {
-  display: flex; align-items: flex-end; gap: 14px;
-  min-height: 230px; padding: 8px 6px 0;
+  display: flex; align-items: flex-end; gap: 10px;
+  min-height: 230px; padding: 6px 4px 0;
   border-bottom: 1px solid #e5e7eb;
 }
 .dark .db-chart { border-color: #334155; }
@@ -232,16 +232,16 @@
 
 .db-bar-label {
   font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase; color: #6b7280;
-  margin-top: 6px; white-space: nowrap;
+  margin-top: 4px; white-space: nowrap;
 }
 .dark .db-bar-label { color: #64748b; }
 
 /* ── Tooltip ── */
 .db-tooltip {
-  margin-top: 10px; display: inline-block;
+  margin-top: 8px; display: inline-block;
   background: #1f2937; color: white;
   font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
-  padding: 6px 12px; border-radius: 8px;
+  padding: 4px 8px; border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 .db-tooltip strong { font-family: 'Changa'; }
@@ -253,13 +253,13 @@
    columnas: en el celular (lo que más se usa) da cifras completas sin
    apretar, y en pantallas grandes simplemente se ve más ancha. */
 @media (min-width: 900px) {
-  .db-hero { padding: 28px 26px; }
+  .db-hero { padding: 20px 26px; }
 }
 
 @media (max-width: 480px) {
-  .db-hero { padding: 18px 16px; border-radius: 16px; }
-  .db-hero-stats { gap: 6px; }
-  .db-hero-stat { padding: 8px 4px; border-radius: 10px; }
+  .db-hero { padding: 14px 12px; border-radius: 16px; }
+  .db-hero-stats { gap: 4px; }
+  .db-hero-stat { padding: 6px 4px; border-radius: 10px; }
   .db-bar-stack { height: 140px; }
   .db-chart { min-height: 190px; }
   /* Common.css's ".btn { flex:1; min-width:0 }" at this breakpoint targets

@@ -4,7 +4,7 @@
 .page-container {
   min-height: 100vh;
   background: linear-gradient(160deg, #f0f6ff 0%, #eef2ff 100%);
-  padding: 16px;
+  padding: 12px;
   transition: background 0.3s ease;
 }
 
@@ -97,8 +97,8 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 4px;
+  padding: 6px 8px;
   border-radius: 9px;
   font-weight: 600;
   border: none;
@@ -185,9 +185,9 @@
 /* Formularios */
 .form-container {
   background-color: #f0fdf4;
-  padding: 16px;
+  padding: 12px;
   border-radius: 0.5rem;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   border: 2px solid #bbf7d0;
 }
 
@@ -219,7 +219,7 @@
 .form-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 6px;
+  gap: 4px;
 }
 
 @media (min-width: 768px) {
@@ -234,7 +234,7 @@
 
 .form-input, .form-select {
   width: 100%;
-  padding: 8px 10px;
+  padding: 6px 8px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: var(--fs-md);
@@ -252,8 +252,8 @@
 
 .form-actions {
   display: flex;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 12px;
   justify-content: center;
 }
 
@@ -261,7 +261,7 @@
 .checkbox-container {
   display: flex;
   align-items: center;
-  padding: 10px;
+  padding: 8px;
   background-color: rgba(255, 255, 255, 0.5);
   border-radius: 8px;
   border: 1px solid rgba(220, 38, 38, 0.3);
@@ -270,7 +270,7 @@
 .checkbox-label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   user-select: none;
 }
@@ -457,7 +457,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .modal-icon-wrapper {
@@ -502,7 +502,7 @@
   font-weight: bold;
   color: #1f2937;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   text-align: center;
 }
 
@@ -565,9 +565,9 @@
 
 /* Resumen/Totales */
 .summary-container {
-  margin-top: 16px;
+  margin-top: 12px;
   background-color: #eff6ff;
-  padding: 16px;
+  padding: 12px;
   border-radius: 0.5rem;
   border: 1px solid #bfdbfe;
   max-height: 400px;
@@ -598,7 +598,7 @@
 
 .summary-card {
   background-color: white;
-  padding: 10px;
+  padding: 8px;
   border-radius: 0.375rem;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
   text-align: center;
@@ -644,7 +644,7 @@
 .summary-total {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 8px;
   margin-top: 1rem;
 }
 
@@ -718,7 +718,7 @@
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 1em;
   align-items: center;
 }
@@ -776,7 +776,7 @@
   }
 
   .summary-card {
-    padding: 8px;
+    padding: 6px;
   }
 }
 
@@ -797,7 +797,7 @@
   }
 
   .page-container {
-    padding: 8px;
+    padding: 6px;
   }
 }
 
@@ -808,7 +808,7 @@
   cursor: pointer;
   min-height: 34px;
   text-align: left;
-  gap: 6px;
+  gap: 4px;
 }
 
 .acc-menu {
@@ -829,8 +829,8 @@
 .acc-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 6px;
+  padding: 6px 8px;
   cursor: pointer;
   font-family: 'Changa';
   font-size: var(--fs-md);
@@ -942,7 +942,7 @@
 .scanner-box {
   position: relative;
   max-width: 340px;
-  margin: 0 auto 10px;
+  margin: 0 auto 8px;
   border-radius: 14px;
   overflow: hidden;
   background: #111;
@@ -1016,10 +1016,10 @@ body.dark select option { background: #0f172a; color: #e2e8f0; }
    varios (uno por cada vehículo validado sin resolver todavía), así que se
    diseñaron como chips angostos que se envuelven en fila en vez de banners
    de ancho completo apilados uno debajo del otro. */
-.tickets-pendientes-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tickets-pendientes-wrap { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
 .ticket-pendiente {
-  display: flex; align-items: center; gap: 6px; max-width: 100%;
-  padding: 4px 6px 4px 10px; border-radius: 14px;
+  display: flex; align-items: center; gap: 4px; max-width: 100%;
+  padding: 4px 4px 4px 8px; border-radius: 14px;
   background: #fef3c7; border: 1px solid #f59e0b;
 }
 .ticket-cliente {
@@ -1032,7 +1032,7 @@ body.dark select option { background: #0f172a; color: #e2e8f0; }
 }
 .ticket-btn {
   font-family: 'Quantico'; font-size: var(--fs-xs); font-weight: bold; text-transform: uppercase;
-  padding: 4px 8px; border-radius: 10px; border: none; cursor: pointer;
+  padding: 4px 6px; border-radius: 10px; border: none; cursor: pointer;
   background: #f59e0b; color: #fff; white-space: nowrap;
 }
 .ticket-btn:hover { background: #d97706; }

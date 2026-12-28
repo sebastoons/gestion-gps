@@ -1,5 +1,5 @@
 /* ── Carga de fotos (formulario) ── */
-.ft-fotos-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:6px; }
+.ft-fotos-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:4px; }
 @media (min-width:480px) { .ft-fotos-grid { grid-template-columns:repeat(4,1fr); } }
 
 .ft-foto-slot {
@@ -45,18 +45,18 @@
 
 /* ── Modal "Ver" (detalle + galería) ── */
 .ft-detalle-modal {
-  background:#f8fafc; border-radius:12px; padding:16px; width:100%; max-width:480px;
+  background:#f8fafc; border-radius:12px; padding:12px; width:100%; max-width:480px;
   max-height:90vh; overflow-y:auto;
 }
 .dark .ft-detalle-modal { background:#1a2744; }
 .ft-detalle-info {
   font-family:'Quantico'; font-size:var(--fs-sm); color:#6b7280; text-transform:uppercase;
-  margin:0 0 6px;
+  margin:0 0 4px;
 }
 .dark .ft-detalle-info { color:#94a3b8; }
 .ft-detalle-seccion {
   font-family:'Changa'; font-weight:bold; font-size:var(--fs-md); text-transform:uppercase;
-  color:#a855f7; margin:14px 0 6px; padding-bottom:4px; border-bottom:1px solid #e9d5ff;
+  color:#a855f7; margin:10px 0 4px; padding-bottom:4px; border-bottom:1px solid #e9d5ff;
 }
 .dark .ft-detalle-seccion { border-color:#581c87; }
 .ft-detalle-vacio {
