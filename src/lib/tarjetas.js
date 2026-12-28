@@ -23,7 +23,7 @@ export const activarTarjetas = () => {
   let pendiente = false;
   const revisar = () => {
     pendiente = false;
-    document.querySelectorAll('table.data-table').forEach(etiquetar);
+    document.querySelectorAll('table.data-table:not([data-sin-tarjetas])').forEach(etiquetar);
   };
   const obs = new MutationObserver(() => {
     if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); }
