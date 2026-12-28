@@ -39,7 +39,7 @@
 
 .scanner-title {
   font-family: 'Changa', sans-serif;
-  font-size: 1.2em;
+  font-size: var(--fs-xl);
   font-weight: bold;
   color: #1f2937;
   text-transform: uppercase;
@@ -68,13 +68,13 @@
   background-color: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 0.5rem;
-  padding: 15px;
-  margin-bottom: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
 }
 
 .scanner-instructions p {
   font-family: 'Quantico', sans-serif;
-  font-size: 0.85em;
+  font-size: var(--fs-lg);
   color: #1e40af;
   margin: 0.5rem 0;
   text-transform: uppercase;
@@ -107,7 +107,7 @@
 
 #barcode-scanner__dashboard_section_csr > span {
   font-family: 'Quantico', sans-serif !important;
-  font-size: 0.75em !important;
+  font-size: var(--fs-md) !important;
   text-transform: uppercase !important;
   color: #6b7280 !important;
 }
@@ -117,7 +117,7 @@
   text-transform: uppercase !important;
   padding: 0.5rem 1rem !important;
   border-radius: 0.5rem !important;
-  font-size: 0.85em !important;
+  font-size: var(--fs-lg) !important;
   margin: 0.5rem !important;
   transition: all 0.2s ease !important;
 }
@@ -131,7 +131,7 @@
 
 .scanner-manual-option p {
   font-family: 'Quantico', sans-serif;
-  font-size: 0.8em;
+  font-size: var(--fs-md);
   color: #6b7280;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
@@ -153,11 +153,11 @@
   }
 
   .scanner-title {
-    font-size: 0.95em;
+    font-size: var(--fs-lg);
   }
 
   .scanner-instructions p {
-    font-size: 0.6em;
+    font-size: var(--fs-xs);
   }
 
   #barcode-scanner video {

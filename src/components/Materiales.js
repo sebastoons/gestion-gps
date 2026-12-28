@@ -325,15 +325,15 @@ const Materiales = ({
                   borderRadius:10, padding:'8px 6px', textAlign:'center', cursor:'pointer',
                   transition:'all 0.15s',
                 }}>
-                  <div style={{fontFamily:'Quantico',fontSize:'0.46em',textTransform:'uppercase',color:active?card.color:'var(--muted)',marginBottom:4,lineHeight:1.2}}>{card.label}</div>
-                  <div style={{fontFamily:'Changa',fontSize:'1.3em',fontWeight:'bold',color:n>0?card.color:'#9ca3af'}}>{n}</div>
+                  <div style={{fontFamily:'Quantico',fontSize:'var(--fs-xs)',textTransform:'uppercase',color:active?card.color:'var(--muted)',marginBottom:4,lineHeight:1.2}}>{card.label}</div>
+                  <div style={{fontFamily:'Changa',fontSize:'var(--fs-2xl)',fontWeight:'bold',color:n>0?card.color:'#9ca3af'}}>{n}</div>
                 </div>
               );
             })}
           </div>
 
           {selectedType && (
-            <p style={{fontFamily:'Quantico',fontSize:'0.58em',textTransform:'uppercase',color:selCard?.color,marginBottom:8,textAlign:'center'}}>
+            <p style={{fontFamily:'Quantico',fontSize:'var(--fs-xs)',textTransform:'uppercase',color:selCard?.color,marginBottom:8,textAlign:'center'}}>
               Mostrando: {selCard?.label} — {emp} · Toca la tarjeta para quitar filtro
             </p>
           )}

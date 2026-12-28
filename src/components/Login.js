@@ -17,7 +17,7 @@ const Login = () => {
     if (err) { setError(err); setBusy(false); }
   };
 
-  const input = { width:'100%', padding:'10px 12px', border:'1px solid #d1d5db', borderRadius:8, fontFamily:'Quantico', fontSize:'0.9em', boxSizing:'border-box' };
+  const input = { width:'100%', padding:'10px 12px', border:'1px solid #d1d5db', borderRadius:8, fontFamily:'Quantico', fontSize:'var(--fs-lg)', boxSizing:'border-box' };
 
   return (
     <div className="login-1">

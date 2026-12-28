@@ -109,7 +109,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
     <div><label className="filter-label">{label}</label>
       <input className="form-input" value={form[k] || ''} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))} {...props} /></div>
   );
-  const chip = { fontSize: '0.7em', padding: '4px 10px' };
+  const chip = { fontSize: 'var(--fs-sm)', padding: '4px 10px' };
 
   return (
     <div className="page-container">
@@ -217,7 +217,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
 
           {Object.entries(grupos).map(([f, vs]) => (
             <div className="agenda-11" key={f}>
-              {!dia && <div style={{ fontFamily: 'Changa', fontWeight: 'bold', fontSize: '0.8em', textTransform: 'uppercase', color: f === hoy ? '#3b82f6' : '#6b7280', margin: '4px 0' }}>
+              {!dia && <div style={{ fontFamily: 'Changa', fontWeight: 'bold', fontSize: 'var(--fs-md)', textTransform: 'uppercase', color: f === hoy ? '#3b82f6' : '#6b7280', margin: '4px 0' }}>
                 {f === hoy ? 'Hoy · ' : ''}{fechaLarga(f)}</div>}
               {vs.map(v => (
                 <div key={v.id} className="form-container" style={{ margin: '0 0 8px', padding: '10px 14px', opacity: v.estado === 'realizada' ? 0.55 : 1 }}>

@@ -4,7 +4,7 @@
 .page-container {
   min-height: 100vh;
   background: linear-gradient(160deg, #f0f6ff 0%, #eef2ff 100%);
-  padding: 16px;
+  padding: 12px;
   transition: background 0.3s ease;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .page-title {
-  font-size: 1.4em;
+  font-size: var(--fs-2xl);
   color: #1f2937;
   font-family: 'Russo One';
   text-transform: uppercase;
@@ -86,7 +86,7 @@
 }
 
 .page-title {
-  font-size: 1.4em;
+  font-size: var(--fs-2xl);
   color: #1f2937;
   font-family: 'Russo One';
   text-transform: uppercase;
@@ -97,8 +97,8 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
+  gap: 4px;
+  padding: 6px 8px;
   border-radius: 9px;
   font-weight: 600;
   border: none;
@@ -106,7 +106,7 @@
   transition: all 0.18s ease;
   font-family: 'changa';
   text-transform: uppercase;
-  font-size: 0.7em;
+  font-size: var(--fs-sm);
   white-space: nowrap;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
@@ -116,7 +116,7 @@
   color: white;
   font-family: 'changa';
   text-transform: uppercase;
-  font-size: 0.7em;
+  font-size: var(--fs-sm);
 }
 
 .btn-primary:hover {
@@ -158,7 +158,7 @@
   color: #1f2937;
   font-family: 'Quantico';
   text-transform: uppercase;
-  font-size: 0.7em;
+  font-size: var(--fs-sm);
 }
 
 .btn-secondary:hover {
@@ -185,9 +185,9 @@
 /* Formularios */
 .form-container {
   background-color: #f0fdf4;
-  padding: 15px;
+  padding: 12px;
   border-radius: 0.5rem;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   border: 2px solid #bbf7d0;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .form-title {
-  font-size: 1.1em;
+  font-size: var(--fs-xl);
   font-weight: bold;
   color: #1f2937;
   margin-bottom: 1rem;
@@ -219,7 +219,7 @@
 .form-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 6px;
+  gap: 4px;
 }
 
 @media (min-width: 768px) {
@@ -234,10 +234,10 @@
 
 .form-input, .form-select {
   width: 100%;
-  padding: 7px 10px;
+  padding: 6px 8px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
-  font-size: 0.75em;
+  font-size: var(--fs-md);
   font-family: 'changa';
   text-transform: uppercase;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -252,8 +252,8 @@
 
 .form-actions {
   display: flex;
-  gap: 15px;
-  margin-top: 15px;
+  gap: 12px;
+  margin-top: 12px;
   justify-content: center;
 }
 
@@ -261,7 +261,7 @@
 .checkbox-container {
   display: flex;
   align-items: center;
-  padding: 10px;
+  padding: 8px;
   background-color: rgba(255, 255, 255, 0.5);
   border-radius: 8px;
   border: 1px solid rgba(220, 38, 38, 0.3);
@@ -270,7 +270,7 @@
 .checkbox-label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   user-select: none;
 }
@@ -284,7 +284,7 @@
 
 .checkbox-text {
   font-family: 'Changa';
-  font-size: 0.65em;
+  font-size: var(--fs-sm);
   text-transform: uppercase;
   color: #5f0c0c;
   font-weight: 600;
@@ -324,13 +324,13 @@
 }
 
 .data-table th {
-  padding: 1px 5px;
+  padding: 1px 4px;
   text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
   font-weight: 500;
   font-family: 'changa';
   text-transform: uppercase;
-  font-size: 0.5em;
+  font-size: var(--fs-xs);
 }
 
 .data-table th.center {
@@ -346,7 +346,7 @@
   border: 1px solid #d1d5db;
   font-family: 'quantico';
   text-transform: uppercase;
-  font-size: 0.5em;
+  font-size: var(--fs-xs);
   text-align: center;
 }
 
@@ -435,7 +435,7 @@
 .modal-container {
   background-color: white;
   border-radius: 1rem;
-  padding: 35px;
+  padding: 36px;
   max-width: 300px;
   width: 100%;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -457,7 +457,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .modal-icon-wrapper {
@@ -498,17 +498,17 @@
 
 .modal-title {
   font-family: 'Changa', sans-serif;
-  font-size: 1.2em;
+  font-size: var(--fs-xl);
   font-weight: bold;
   color: #1f2937;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   text-align: center;
 }
 
 .modal-message {
   font-family: 'Quantico';
-  font-size: 0.75em;
+  font-size: var(--fs-md);
   color: #4b5563;
   line-height: 1.4;
   text-transform: uppercase;
@@ -552,7 +552,7 @@
   border-radius: 0.5rem;
   font-family: 'quantico';
   text-transform: uppercase;
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
 }
 
 .search-input:focus {
@@ -565,16 +565,16 @@
 
 /* Resumen/Totales */
 .summary-container {
-  margin-top: 15px;
+  margin-top: 12px;
   background-color: #eff6ff;
-  padding: 15px;
+  padding: 12px;
   border-radius: 0.5rem;
   border: 1px solid #bfdbfe;
   max-height: 400px;
 }
 
 .summary-title {
-  font-size: 1em;
+  font-size: var(--fs-xl);
   font-weight: bold;
   color: #1f2937;
   margin-bottom: 1rem;
@@ -598,7 +598,7 @@
 
 .summary-card {
   background-color: white;
-  padding: 10px;
+  padding: 8px;
   border-radius: 0.375rem;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
   text-align: center;
@@ -612,13 +612,13 @@
 
 .summary-label {
   color: #4b5563;
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
   font-family: 'Quantico';
   text-transform: uppercase;
 }
 
 .summary-value {
-  font-size: 0.9em;
+  font-size: var(--fs-md);
   font-weight: bold;
   margin-top: 0.25rem;
   font-family: 'Quantico';
@@ -644,7 +644,7 @@
 .summary-total {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 8px;
   margin-top: 1rem;
 }
 
@@ -656,7 +656,7 @@
 
 .summary-total-card {
   background-color: white;
-  padding: 5px;
+  padding: 4px;
   border-radius: 0.375rem;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
   text-align: center;
@@ -668,13 +668,13 @@
 }
 
 .summary-total-label {
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
   font-family: 'Quantico';
   text-transform: uppercase;
 }
 
 .summary-total-value {
-  font-size: 0.95em;
+  font-size: var(--fs-lg);
   font-weight: bold;
   font-family: 'Quantico';
   text-transform: uppercase;
@@ -687,7 +687,7 @@
   color: #6b7280;
   font-family: 'quantico';
   text-transform: uppercase;
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
 }
 
 /* Filtros */
@@ -706,7 +706,7 @@
 
 .filter-label {
   display: block;
-  font-size: 0.65em;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: #374151;
   margin-bottom: 0.5rem;
@@ -718,7 +718,7 @@
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 1em;
   align-items: center;
 }
@@ -776,7 +776,7 @@
   }
 
   .summary-card {
-    padding: 8px;
+    padding: 6px;
   }
 }
 
@@ -784,8 +784,8 @@
 @media (max-width: 640px) {
   .data-table th,
   .data-table td {
-    padding: 0.4rem 3px;
-    font-size: 0.45em;
+    padding: 0.4rem 4px;
+    font-size: var(--fs-xs);
   }
 }
 
@@ -797,7 +797,7 @@
   }
 
   .page-container {
-    padding: 8px;
+    padding: 6px;
   }
 }
 
@@ -808,7 +808,7 @@
   cursor: pointer;
   min-height: 34px;
   text-align: left;
-  gap: 6px;
+  gap: 4px;
 }
 
 .acc-menu {
@@ -829,11 +829,11 @@
 .acc-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
+  gap: 6px;
+  padding: 6px 8px;
   cursor: pointer;
   font-family: 'Changa';
-  font-size: 0.75em;
+  font-size: var(--fs-md);
   text-transform: uppercase;
   color: #1f2937;
   transition: background 0.12s;
@@ -852,7 +852,7 @@
 }
 
 .acc-uf {
-  font-size: 0.85em;
+  font-size: var(--fs-sm);
   color: #9ca3af;
   font-family: 'Quantico';
 }
@@ -942,7 +942,7 @@
 .scanner-box {
   position: relative;
   max-width: 340px;
-  margin: 0 auto 10px;
+  margin: 0 auto 8px;
   border-radius: 14px;
   overflow: hidden;
   background: #111;
@@ -1016,23 +1016,23 @@ body.dark select option { background: #0f172a; color: #e2e8f0; }
    varios (uno por cada vehículo validado sin resolver todavía), así que se
    diseñaron como chips angostos que se envuelven en fila en vez de banners
    de ancho completo apilados uno debajo del otro. */
-.tickets-pendientes-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tickets-pendientes-wrap { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
 .ticket-pendiente {
-  display: flex; align-items: center; gap: 6px; max-width: 100%;
-  padding: 4px 6px 4px 10px; border-radius: 14px;
+  display: flex; align-items: center; gap: 4px; max-width: 100%;
+  padding: 4px 4px 4px 8px; border-radius: 14px;
   background: #fef3c7; border: 1px solid #f59e0b;
 }
 .ticket-cliente {
-  font-family: 'Changa'; font-weight: bold; font-size: 0.62em; text-transform: uppercase;
+  font-family: 'Changa'; font-weight: bold; font-size: var(--fs-xs); text-transform: uppercase;
   color: #78350f; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .ticket-estado {
-  font-family: 'Quantico'; font-size: 0.5em; text-transform: uppercase;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
   color: #b45309; opacity: 0.85; white-space: nowrap;
 }
 .ticket-btn {
-  font-family: 'Quantico'; font-size: 0.55em; font-weight: bold; text-transform: uppercase;
-  padding: 3px 8px; border-radius: 10px; border: none; cursor: pointer;
+  font-family: 'Quantico'; font-size: var(--fs-xs); font-weight: bold; text-transform: uppercase;
+  padding: 4px 6px; border-radius: 10px; border: none; cursor: pointer;
   background: #f59e0b; color: #fff; white-space: nowrap;
 }
 .ticket-btn:hover { background: #d97706; }
