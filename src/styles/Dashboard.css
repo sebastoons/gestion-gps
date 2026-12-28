@@ -38,12 +38,12 @@
 }
 .dark .db-mes-filter { color: #94a3b8; }
 .db-mes-filter .form-select {
-  width: auto; padding: 7px 10px; font-family: 'Quantico'; font-size: 0.7em;
+  width: auto; padding: 8px 10px; font-family: 'Quantico'; font-size: var(--fs-sm);
   font-weight: bold; text-transform: uppercase;
 }
 
 .db-note {
-  font-family: 'Quantico'; font-size: 0.6em; text-transform: uppercase;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
   color: #6b7280; margin: -6px 0 12px;
 }
 .dark .db-note { color: #64748b; }
@@ -63,11 +63,11 @@
   box-shadow: 0 12px 36px rgba(0,0,0,0.4);
 }
 .db-hero-label {
-  font-family: 'Quantico'; font-size: 0.65em; text-transform: uppercase;
+  font-family: 'Quantico'; font-size: var(--fs-sm); text-transform: uppercase;
   letter-spacing: 1px; color: rgba(255,255,255,0.75);
 }
 .db-hero-sub {
-  font-family: 'Quantico'; font-size: 0.62em; text-transform: uppercase;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
   color: rgba(255,255,255,0.72);
 }
 /* Los 3 campos pedidos — líquido, km, retención/IVA — para el total general.
@@ -83,17 +83,17 @@
   border-radius: 12px; padding: 10px 8px; text-align: center;
 }
 .db-hero-stat-label {
-  display: block; font-family: 'Quantico'; font-size: 0.56em; text-transform: uppercase;
-  letter-spacing: 0.5px; color: rgba(255,255,255,0.7); margin-bottom: 3px;
+  display: block; font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
+  letter-spacing: 0.5px; color: rgba(255,255,255,0.7); margin-bottom: 4px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .db-hero-stat-value {
   display: block; font-family: 'Changa'; font-weight: bold;
-  font-size: clamp(0.75em, 4.2vw, 1.15em); line-height: 1.15; color: white;
+  font-size: clamp(var(--fs-lg), 4.2vw, var(--fs-xl)); line-height: 1.15; color: white;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .db-hero-stat-hint {
-  display: block; font-family: 'Quantico'; font-size: 0.5em; text-transform: uppercase;
+  display: block; font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
   color: rgba(255,255,255,0.55); margin-top: 2px;
 }
 
@@ -101,7 +101,7 @@
 
 /* ── Section title ── */
 .db-section-title {
-  font-family: 'Changa'; font-weight: bold; font-size: 0.85em; text-transform: uppercase;
+  font-family: 'Changa'; font-weight: bold; font-size: var(--fs-lg); text-transform: uppercase;
   color: #1e3a5f; margin: 4px 0 12px;
 }
 .dark .db-section-title { color: rgba(255,255,255,0.9); }
@@ -135,20 +135,20 @@
 .db-empresa-avatar {
   width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  color: white; font-family: 'Changa'; font-weight: bold; font-size: 0.75em;
+  color: white; font-family: 'Changa'; font-weight: bold; font-size: var(--fs-md);
 }
 .db-empresa-row-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .db-empresa-name {
-  font-family: 'Quantico'; font-size: 0.65em; font-weight: bold; text-transform: uppercase; color: #374151;
+  font-family: 'Quantico'; font-size: var(--fs-sm); font-weight: bold; text-transform: uppercase; color: #374151;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .dark .db-empresa-name { color: #e2e8f0; }
 .db-empresa-count {
-  font-family: 'Quantico'; font-size: 0.52em; text-transform: uppercase; color: #9ca3af;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase; color: #9ca3af;
 }
 .dark .db-empresa-count { color: #64748b; }
 .db-empresa-row-value {
-  font-family: 'Changa'; font-weight: bold; font-size: 0.72em; color: #1f2937;
+  font-family: 'Changa'; font-weight: bold; font-size: var(--fs-sm); color: #1f2937;
   flex-shrink: 0; white-space: nowrap;
 }
 .dark .db-empresa-row-value { color: #f1f5f9; }
@@ -175,11 +175,11 @@
 }
 .dark .db-empresa-detail-row { border-color: rgba(255,255,255,0.08); }
 .db-empresa-detail-label {
-  font-family: 'Quantico'; font-size: 0.58em; text-transform: uppercase; color: #6b7280; flex-shrink: 0;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase; color: #6b7280; flex-shrink: 0;
 }
 .dark .db-empresa-detail-label { color: #94a3b8; }
 .db-empresa-detail-value {
-  font-family: 'Changa'; font-weight: bold; font-size: 0.72em; color: #1f2937; text-align: right;
+  font-family: 'Changa'; font-weight: bold; font-size: var(--fs-sm); color: #1f2937; text-align: right;
 }
 .dark .db-empresa-detail-value { color: #f1f5f9; }
 .db-empresa-detail-row--total {
@@ -188,13 +188,13 @@
 }
 .dark .db-empresa-detail-row--total { background: rgba(255,255,255,0.05); }
 .db-empresa-detail-row--total .db-empresa-detail-label { color: var(--card-color); font-weight: bold; }
-.db-empresa-detail-row--total .db-empresa-detail-value { color: var(--card-color); font-size: 0.8em; }
+.db-empresa-detail-row--total .db-empresa-detail-value { color: var(--card-color); font-size: var(--fs-md); }
 
 /* ── Legend ── */
 .db-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
 .db-legend-item {
   display: flex; align-items: center; gap: 6px;
-  font-family: 'Quantico'; font-size: 0.6em; text-transform: uppercase; color: #4b5563;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase; color: #4b5563;
 }
 .dark .db-legend-item { color: #94a3b8; }
 
@@ -212,7 +212,7 @@
   min-width: 40px; flex-shrink: 0;
 }
 .db-bar-total {
-  font-family: 'Quantico'; font-size: 0.55em; font-weight: bold; color: #374151;
+  font-family: 'Quantico'; font-size: var(--fs-xs); font-weight: bold; color: #374151;
   margin-bottom: 4px; white-space: nowrap;
 }
 .dark .db-bar-total { color: #cbd5e1; }
@@ -231,7 +231,7 @@
 .db-bar-seg--top { border-radius: 4px 4px 0 0; }
 
 .db-bar-label {
-  font-family: 'Quantico'; font-size: 0.55em; text-transform: uppercase; color: #6b7280;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase; color: #6b7280;
   margin-top: 6px; white-space: nowrap;
 }
 .dark .db-bar-label { color: #64748b; }
@@ -240,7 +240,7 @@
 .db-tooltip {
   margin-top: 10px; display: inline-block;
   background: #1f2937; color: white;
-  font-family: 'Quantico'; font-size: 0.62em; text-transform: uppercase;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
   padding: 6px 12px; border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }

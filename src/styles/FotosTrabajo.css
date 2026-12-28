@@ -15,11 +15,11 @@
 .ft-foto-add {
   aspect-ratio:1/1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:4px; background:none; border:1px dashed #a855f7; border-radius:8px; cursor:pointer;
-  color:#a855f7; font-family:'Quantico'; font-size:0.55em; text-transform:uppercase; text-align:center; padding:4px;
+  color:#a855f7; font-family:'Quantico'; font-size:var(--fs-xs); text-transform:uppercase; text-align:center; padding:4px;
 }
 .ft-foto-uploading {
   aspect-ratio:1/1; width:100%; display:flex; align-items:center; justify-content:center;
-  background:#f3f4f6; border-radius:8px; color:#6b7280; font-family:'Quantico'; font-size:0.55em; text-transform:uppercase;
+  background:#f3f4f6; border-radius:8px; color:#6b7280; font-family:'Quantico'; font-size:var(--fs-xs); text-transform:uppercase;
 }
 .dark .ft-foto-slot, .dark .ft-foto-uploading { background:#0f172a; border-color:#334155; color:#94a3b8; }
 .dark .ft-foto-add { border-color:#a855f7; }
@@ -33,7 +33,7 @@
 .ft-foto-origen-btn {
   flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
   background:rgba(168,85,247,0.08); border:none; border-radius:6px; cursor:pointer;
-  color:#a855f7; font-family:'Quantico'; font-size:0.5em; text-transform:uppercase;
+  color:#a855f7; font-family:'Quantico'; font-size:var(--fs-xs); text-transform:uppercase;
 }
 .ft-foto-origen-cancel {
   position:absolute; top:3px; right:3px; width:16px; height:16px; border-radius:50%;
@@ -50,16 +50,16 @@
 }
 .dark .ft-detalle-modal { background:#1a2744; }
 .ft-detalle-info {
-  font-family:'Quantico'; font-size:0.65em; color:#6b7280; text-transform:uppercase;
+  font-family:'Quantico'; font-size:var(--fs-sm); color:#6b7280; text-transform:uppercase;
   margin:0 0 6px;
 }
 .dark .ft-detalle-info { color:#94a3b8; }
 .ft-detalle-seccion {
-  font-family:'Changa'; font-weight:bold; font-size:0.75em; text-transform:uppercase;
+  font-family:'Changa'; font-weight:bold; font-size:var(--fs-md); text-transform:uppercase;
   color:#a855f7; margin:14px 0 6px; padding-bottom:4px; border-bottom:1px solid #e9d5ff;
 }
 .dark .ft-detalle-seccion { border-color:#581c87; }
 .ft-detalle-vacio {
-  font-family:'Quantico'; font-size:0.6em; color:#9ca3af; text-transform:uppercase; margin:0;
+  font-family:'Quantico'; font-size:var(--fs-xs); color:#9ca3af; text-transform:uppercase; margin:0;
 }
 .ft-fotos-grid--ver .ft-foto-slot { cursor:zoom-in; }

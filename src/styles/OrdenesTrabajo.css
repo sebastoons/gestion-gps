@@ -2,7 +2,7 @@
 .ot-filter-bar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
 
 /* ── Datos de Recepción: campos más chicos que el resto del formulario ── */
-.ot-input-compact { padding:5px 8px !important; font-size:0.65em !important; }
+.ot-input-compact { padding:4px 8px !important; font-size:var(--fs-sm) !important; }
 
 /* ── Dark mode — elementos interactivos (no el documento OT) ── */
 .dark .acc-trigger           { background:#0f172a; border-color:#334155; color:#e2e8f0; }
@@ -34,8 +34,8 @@
   box-shadow:0 4px 12px rgba(0,0,0,0.12); z-index:100; padding:6px;
 }
 .acc-item {
-  display:flex; align-items:center; gap:8px; padding:5px 6px;
-  font-family:'Quantico'; font-size:0.7em; text-transform:uppercase;
+  display:flex; align-items:center; gap:8px; padding:4px 6px;
+  font-family:'Quantico'; font-size:var(--fs-sm); text-transform:uppercase;
   cursor:pointer; border-radius:4px; transition:background 0.1s;
 }
 .acc-item:hover { background:#f3f4f6; }
@@ -44,14 +44,14 @@
 /* ── Checklist (formulario) ── */
 .cl-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
 @media(max-width:640px){ .cl-grid{ grid-template-columns:1fr; } }
-.cl-item { display:flex; align-items:center; gap:8px; padding:5px 6px; background:rgba(255,255,255,0.5); border:1px solid #e5e7eb; border-radius:6px; }
+.cl-item { display:flex; align-items:center; gap:8px; padding:4px 6px; background:rgba(255,255,255,0.5); border:1px solid #e5e7eb; border-radius:6px; }
 .cl-box {
   width:22px; height:22px; border-radius:4px; border:none; cursor:pointer;
-  font-size:13px; color:white; display:flex; align-items:center; justify-content:center;
+  font-size:var(--fs-md); color:white; display:flex; align-items:center; justify-content:center;
   flex-shrink:0; transition:background 0.2s; font-weight:bold;
 }
-.cl-label { font-family:'Quantico'; font-size:0.65em; text-transform:uppercase; color:#374151; flex:1; }
-.cl-nota { max-width:120px; font-size:0.65em !important; padding:2px 5px !important; }
+.cl-label { font-family:'Quantico'; font-size:var(--fs-sm); text-transform:uppercase; color:#374151; flex:1; }
+.cl-nota { max-width:120px; font-size:var(--fs-sm) !important; padding:2px 4px !important; }
 
 /* ── Aceptación ── */
 .acept-btn {
@@ -66,9 +66,9 @@
   max-width:420px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.12);
   display:flex; flex-direction:column; align-items:center; gap:14px;
 }
-.ot-confirm-title { font-family:'Changa'; font-size:1.4em; text-transform:uppercase; color:#1f2937; }
-.ot-confirm-sub { font-family:'Quantico'; font-size:0.75em; text-transform:uppercase; color:#4b5563; line-height:1.6; }
-.ot-confirm-sub small { font-size:0.85em; color:#9ca3af; text-transform:none; }
+.ot-confirm-title { font-family:'Changa'; font-size:var(--fs-2xl); text-transform:uppercase; color:#1f2937; }
+.ot-confirm-sub { font-family:'Quantico'; font-size:var(--fs-md); text-transform:uppercase; color:#4b5563; line-height:1.6; }
+.ot-confirm-sub small { font-size:var(--fs-sm); color:#9ca3af; text-transform:none; }
 .ot-confirm-actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:6px; }
 
 /* ── Canvas firma ── */

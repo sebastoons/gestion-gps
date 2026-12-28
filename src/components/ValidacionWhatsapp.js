@@ -487,11 +487,11 @@ const ValidacionWhatsapp = ({
   const gpsOutEstado = verificarGPS(form.gpsOut);
   const badge = est => ({
     backgroundColor: est==='NUEVO'?'#16a34a':est==='RETIRADO'?'#3b82f6':'#ef4444',
-    color:'white', padding:'2px 6px', borderRadius:'4px', fontSize:'0.5em',
+    color:'white', padding:'2px 6px', borderRadius:'4px', fontSize:'var(--fs-xs)',
     fontFamily:'Quantico', fontWeight:'bold', position:'absolute', right:'8px',
     top:'50%', transform:'translateY(-50%)', pointerEvents:'none'
   });
-  const lbl = { display:'block', fontFamily:'Quantico', fontSize:'0.6em', fontWeight:'bold', textTransform:'uppercase', color:'#374151', marginBottom:'4px' };
+  const lbl = { display:'block', fontFamily:'Quantico', fontSize:'var(--fs-xs)', fontWeight:'bold', textTransform:'uppercase', color:'#374151', marginBottom:'4px' };
 
   // Contenido de cada campo del formulario, en un mapa por clave para que el
   // orden visual (ordenCampos, editable con "Reordenar Campos") sea el único

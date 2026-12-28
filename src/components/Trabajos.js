@@ -345,7 +345,7 @@ const Trabajos = ({ ufs = [],
 
           <div style={{
             display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, flexWrap:'wrap',
-            padding:'10px 14px', marginBottom:12, borderRadius:8, fontFamily:'Quantico', fontSize:'0.75em', fontWeight:'bold', textTransform:'uppercase',
+            padding:'10px 14px', marginBottom:12, borderRadius:8, fontFamily:'Quantico', fontSize:'var(--fs-md)', fontWeight:'bold', textTransform:'uppercase',
             background: cierre?.estado === 'pagado' ? 'var(--ok-bg)' : cierre ? 'var(--warn-bg)' : 'var(--surface-2)',
             color: cierre?.estado === 'pagado' ? 'var(--ok-fg)' : cierre ? 'var(--warn-fg)' : 'var(--muted)',
           }}>
@@ -576,7 +576,7 @@ const Trabajos = ({ ufs = [],
                       color: 'white',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      fontSize: '0.55em',
+                      fontSize: 'var(--fs-xs)',
                       fontFamily: 'Quantico',
                       fontWeight: 'bold'
                     }}>
@@ -611,7 +611,7 @@ const Trabajos = ({ ufs = [],
                       color: 'white',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      fontSize: '0.55em',
+                      fontSize: 'var(--fs-xs)',
                       fontFamily: 'Quantico',
                       fontWeight: 'bold'
                     }}>

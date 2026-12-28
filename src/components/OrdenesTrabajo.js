@@ -966,7 +966,7 @@ const OrdenesTrabajo = ({ setCurrentView, empresas, empresaSeleccionada, otQueue
           <div className="page-header"><h1 className="page-title">Enlace de firma — OT {sessionOTs.map(o=>o.numero).join(', ')}</h1></div>
           <div className="form-container blue ordenes-trabajo-30">
             <p className="ordenes-trabajo-34">La OT quedó guardada con <b>firma pendiente</b>. Envía este enlace al cliente (válido {DIAS_ENLACE} días):</p>
-            <div style={{fontFamily:'monospace',fontSize:'0.75em',wordBreak:'break-all',background:'#f3f4f6',color:'#111827',padding:10,borderRadius:8,margin:'10px 0'}}>{enlaceFirma(token)}</div>
+            <div style={{fontFamily:'monospace',fontSize:'var(--fs-md)',wordBreak:'break-all',background:'#f3f4f6',color:'#111827',padding:10,borderRadius:8,margin:'10px 0'}}>{enlaceFirma(token)}</div>
             <div className="form-grid ordenes-trabajo-35">
               <div><label className="filter-label">WhatsApp del cliente</label>
                 <input type="tel" inputMode="tel" className="form-input ot-input-compact" value={clienteData.telefono}

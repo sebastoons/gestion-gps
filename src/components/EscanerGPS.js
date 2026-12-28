@@ -11,7 +11,7 @@ const TIPO_COLOR = {
 };
 
 const lbl = {
-  display: 'block', fontFamily: 'Quantico', fontSize: '0.6em',
+  display: 'block', fontFamily: 'Quantico', fontSize: 'var(--fs-xs)',
   fontWeight: 'bold', textTransform: 'uppercase', color: '#374151', marginBottom: 4,
 };
 
@@ -167,7 +167,7 @@ const EscanerGPS = ({
                           border: `2px solid ${active ? c.border : '#e5e7eb'}`,
                           background: active ? c.bg : undefined,
                           color: active ? c.text : '#6b7280',
-                          cursor: 'pointer', fontFamily: 'Quantico', fontSize: '0.65em',
+                          cursor: 'pointer', fontFamily: 'Quantico', fontSize: 'var(--fs-sm)',
                           fontWeight: 'bold', textTransform: 'uppercase', transition: 'all 0.15s',
                         }}>{t}</button>
                       );

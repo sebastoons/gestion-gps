@@ -49,7 +49,7 @@ const FirmaRemota = ({ token }) => {
   if (listo) return msg('✓ ¡Gracias! La orden quedó firmada.');
   if (ots.every(o => !o.firmaPendiente)) return msg('Esta orden ya fue firmada. ¡Gracias!');
 
-  const input = { width: '100%', padding: '10px 12px', border: '1px solid #d1d5db', borderRadius: 8, fontFamily: 'Quantico', fontSize: '0.9em', boxSizing: 'border-box', marginBottom: 8 };
+  const input = { width: '100%', padding: '10px 12px', border: '1px solid #d1d5db', borderRadius: 8, fontFamily: 'Quantico', fontSize: 'var(--fs-lg)', boxSizing: 'border-box', marginBottom: 8 };
   return (
     <div style={caja}>
       <h2 className="firma-remota-1">Revisa y firma tu Orden de Trabajo</h2>

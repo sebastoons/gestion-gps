@@ -27,8 +27,8 @@
 
 .home-toggle {
   display: flex; align-items: center; gap: 6px;
-  padding: 7px 14px; border-radius: 20px; cursor: pointer;
-  font-family: 'Quantico'; font-size: 0.6em; font-weight: bold;
+  padding: 8px 14px; border-radius: 20px; cursor: pointer;
+  font-family: 'Quantico'; font-size: var(--fs-xs); font-weight: bold;
   text-transform: uppercase; transition: all 0.2s; border: 1px solid;
   background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.12); color: #374151;
 }
@@ -57,8 +57,8 @@
 
 /* ── Titles ── */
 .home-title {
-  font-size: 1.1em; font-weight: bold; color: #1e3a5f;
-  margin: 0 0 5px; text-align: center;
+  font-size: var(--fs-xl); font-weight: bold; color: #1e3a5f;
+  margin: 0 0 4px; text-align: center;
   font-family: 'Russo One'; text-transform: uppercase; letter-spacing: 2px;
 }
 .dark .home-title { color: rgba(255,255,255,0.93); }
@@ -66,12 +66,12 @@
 .home-subtitle {
   color: #4b5563; text-align: center; margin-bottom: 22px;
   font-family: 'Quantico'; text-transform: uppercase;
-  font-size: 0.6em; letter-spacing: 1.5px;
+  font-size: var(--fs-xs); letter-spacing: 1.5px;
 }
 .dark .home-subtitle { color: rgba(255,255,255,0.38); }
 
 /* ── Grid ── */
-.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 /* ── Base card (LIGHT) ── */
 .home-card {
@@ -122,7 +122,7 @@
 .card-icon-wrap {
   width: 52px; height: 52px; border-radius: 15px;
   display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 11px; flex-shrink: 0;
+  margin: 0 auto 12px; flex-shrink: 0;
 }
 .home-card.featured .card-icon-wrap { margin: 0; width: 50px; height: 50px; border-radius: 14px; }
 
@@ -148,20 +148,20 @@
 
 /* ── Card text ── */
 .card-title {
-  font-size: 0.82em; font-weight: bold; color: #1e3a5f;
+  font-size: var(--fs-md); font-weight: bold; color: #1e3a5f;
   margin-bottom: 4px; font-family: 'Changa'; text-transform: uppercase; line-height: 1.2;
 }
 .dark .card-title { color: rgba(255,255,255,0.92); }
 
 .card-description {
-  color: #6b7280; font-size: 0.58em;
+  color: #6b7280; font-size: var(--fs-xs);
   font-family: 'Quantico'; text-transform: uppercase; line-height: 1.4;
 }
 .dark .card-description { color: rgba(255,255,255,0.40); }
 
-.home-card.featured .card-title { font-size: 0.88em; color: #0d766a; margin-bottom: 3px; }
+.home-card.featured .card-title { font-size: var(--fs-lg); color: #0d766a; margin-bottom: 4px; }
 .dark .home-card.featured .card-title { color: rgba(45,212,191,0.95); }
-.home-card.featured .card-description { font-size: 0.58em; }
+.home-card.featured .card-description { font-size: var(--fs-xs); }
 .dark .home-card.featured .card-description { color: rgba(255,255,255,0.45); }
 
 .featured-text { flex: 1; }

@@ -54,7 +54,7 @@
 }
 
 .page-title {
-  font-size: 1.4em;
+  font-size: var(--fs-2xl);
   color: #1f2937;
   font-family: 'Russo One';
   text-transform: uppercase;
@@ -86,7 +86,7 @@
 }
 
 .page-title {
-  font-size: 1.4em;
+  font-size: var(--fs-2xl);
   color: #1f2937;
   font-family: 'Russo One';
   text-transform: uppercase;
@@ -98,7 +98,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 13px;
+  padding: 8px 12px;
   border-radius: 9px;
   font-weight: 600;
   border: none;
@@ -106,7 +106,7 @@
   transition: all 0.18s ease;
   font-family: 'changa';
   text-transform: uppercase;
-  font-size: 0.7em;
+  font-size: var(--fs-sm);
   white-space: nowrap;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
@@ -116,7 +116,7 @@
   color: white;
   font-family: 'changa';
   text-transform: uppercase;
-  font-size: 0.7em;
+  font-size: var(--fs-sm);
 }
 
 .btn-primary:hover {
@@ -158,7 +158,7 @@
   color: #1f2937;
   font-family: 'Quantico';
   text-transform: uppercase;
-  font-size: 0.7em;
+  font-size: var(--fs-sm);
 }
 
 .btn-secondary:hover {
@@ -185,7 +185,7 @@
 /* Formularios */
 .form-container {
   background-color: #f0fdf4;
-  padding: 15px;
+  padding: 16px;
   border-radius: 0.5rem;
   margin-bottom: 10px;
   border: 2px solid #bbf7d0;
@@ -207,7 +207,7 @@
 }
 
 .form-title {
-  font-size: 1.1em;
+  font-size: var(--fs-xl);
   font-weight: bold;
   color: #1f2937;
   margin-bottom: 1rem;
@@ -234,10 +234,10 @@
 
 .form-input, .form-select {
   width: 100%;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
-  font-size: 0.75em;
+  font-size: var(--fs-md);
   font-family: 'changa';
   text-transform: uppercase;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -252,8 +252,8 @@
 
 .form-actions {
   display: flex;
-  gap: 15px;
-  margin-top: 15px;
+  gap: 16px;
+  margin-top: 16px;
   justify-content: center;
 }
 
@@ -284,7 +284,7 @@
 
 .checkbox-text {
   font-family: 'Changa';
-  font-size: 0.65em;
+  font-size: var(--fs-sm);
   text-transform: uppercase;
   color: #5f0c0c;
   font-weight: 600;
@@ -324,13 +324,13 @@
 }
 
 .data-table th {
-  padding: 1px 5px;
+  padding: 1px 4px;
   text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
   font-weight: 500;
   font-family: 'changa';
   text-transform: uppercase;
-  font-size: 0.5em;
+  font-size: var(--fs-xs);
 }
 
 .data-table th.center {
@@ -346,7 +346,7 @@
   border: 1px solid #d1d5db;
   font-family: 'quantico';
   text-transform: uppercase;
-  font-size: 0.5em;
+  font-size: var(--fs-xs);
   text-align: center;
 }
 
@@ -435,7 +435,7 @@
 .modal-container {
   background-color: white;
   border-radius: 1rem;
-  padding: 35px;
+  padding: 36px;
   max-width: 300px;
   width: 100%;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -498,7 +498,7 @@
 
 .modal-title {
   font-family: 'Changa', sans-serif;
-  font-size: 1.2em;
+  font-size: var(--fs-xl);
   font-weight: bold;
   color: #1f2937;
   text-transform: uppercase;
@@ -508,7 +508,7 @@
 
 .modal-message {
   font-family: 'Quantico';
-  font-size: 0.75em;
+  font-size: var(--fs-md);
   color: #4b5563;
   line-height: 1.4;
   text-transform: uppercase;
@@ -552,7 +552,7 @@
   border-radius: 0.5rem;
   font-family: 'quantico';
   text-transform: uppercase;
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
 }
 
 .search-input:focus {
@@ -565,16 +565,16 @@
 
 /* Resumen/Totales */
 .summary-container {
-  margin-top: 15px;
+  margin-top: 16px;
   background-color: #eff6ff;
-  padding: 15px;
+  padding: 16px;
   border-radius: 0.5rem;
   border: 1px solid #bfdbfe;
   max-height: 400px;
 }
 
 .summary-title {
-  font-size: 1em;
+  font-size: var(--fs-xl);
   font-weight: bold;
   color: #1f2937;
   margin-bottom: 1rem;
@@ -612,13 +612,13 @@
 
 .summary-label {
   color: #4b5563;
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
   font-family: 'Quantico';
   text-transform: uppercase;
 }
 
 .summary-value {
-  font-size: 0.9em;
+  font-size: var(--fs-md);
   font-weight: bold;
   margin-top: 0.25rem;
   font-family: 'Quantico';
@@ -656,7 +656,7 @@
 
 .summary-total-card {
   background-color: white;
-  padding: 5px;
+  padding: 4px;
   border-radius: 0.375rem;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
   text-align: center;
@@ -668,13 +668,13 @@
 }
 
 .summary-total-label {
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
   font-family: 'Quantico';
   text-transform: uppercase;
 }
 
 .summary-total-value {
-  font-size: 0.95em;
+  font-size: var(--fs-lg);
   font-weight: bold;
   font-family: 'Quantico';
   text-transform: uppercase;
@@ -687,7 +687,7 @@
   color: #6b7280;
   font-family: 'quantico';
   text-transform: uppercase;
-  font-size: 0.6em;
+  font-size: var(--fs-xs);
 }
 
 /* Filtros */
@@ -706,7 +706,7 @@
 
 .filter-label {
   display: block;
-  font-size: 0.65em;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: #374151;
   margin-bottom: 0.5rem;
@@ -784,8 +784,8 @@
 @media (max-width: 640px) {
   .data-table th,
   .data-table td {
-    padding: 0.4rem 3px;
-    font-size: 0.45em;
+    padding: 0.4rem 4px;
+    font-size: var(--fs-xs);
   }
 }
 
@@ -830,10 +830,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px;
+  padding: 8px 12px;
   cursor: pointer;
   font-family: 'Changa';
-  font-size: 0.75em;
+  font-size: var(--fs-md);
   text-transform: uppercase;
   color: #1f2937;
   transition: background 0.12s;
@@ -852,7 +852,7 @@
 }
 
 .acc-uf {
-  font-size: 0.85em;
+  font-size: var(--fs-sm);
   color: #9ca3af;
   font-family: 'Quantico';
 }
@@ -1023,16 +1023,16 @@ body.dark select option { background: #0f172a; color: #e2e8f0; }
   background: #fef3c7; border: 1px solid #f59e0b;
 }
 .ticket-cliente {
-  font-family: 'Changa'; font-weight: bold; font-size: 0.62em; text-transform: uppercase;
+  font-family: 'Changa'; font-weight: bold; font-size: var(--fs-xs); text-transform: uppercase;
   color: #78350f; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .ticket-estado {
-  font-family: 'Quantico'; font-size: 0.5em; text-transform: uppercase;
+  font-family: 'Quantico'; font-size: var(--fs-xs); text-transform: uppercase;
   color: #b45309; opacity: 0.85; white-space: nowrap;
 }
 .ticket-btn {
-  font-family: 'Quantico'; font-size: 0.55em; font-weight: bold; text-transform: uppercase;
-  padding: 3px 8px; border-radius: 10px; border: none; cursor: pointer;
+  font-family: 'Quantico'; font-size: var(--fs-xs); font-weight: bold; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 10px; border: none; cursor: pointer;
   background: #f59e0b; color: #fff; white-space: nowrap;
 }
 .ticket-btn:hover { background: #d97706; }

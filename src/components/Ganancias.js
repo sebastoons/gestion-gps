@@ -71,10 +71,10 @@ const Ganancias = ({ setCurrentView, trabajos, empresas, preciosEmpresas, mesSel
   const kpi = (label, valor, color) => (
     <div className="form-container ganancias-1">
       <div className="ganancias-2">{label}</div>
-      <div style={{ fontFamily: 'Russo One', fontSize: '1.15em', color }}>{valor}</div>
+      <div style={{ fontFamily: 'Russo One', fontSize: 'var(--fs-xl)', color }}>{valor}</div>
     </div>
   );
-  const fila = { display: 'flex', justifyContent: 'space-between', gap: 8, fontFamily: 'Quantico', fontSize: '0.75em', padding: '5px 0', borderBottom: '1px solid rgba(156,163,175,0.2)' };
+  const fila = { display: 'flex', justifyContent: 'space-between', gap: 8, fontFamily: 'Quantico', fontSize: 'var(--fs-md)', padding: '5px 0', borderBottom: '1px solid rgba(156,163,175,0.2)' };
 
   return (
     <div className="page-container">
