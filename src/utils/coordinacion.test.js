@@ -132,6 +132,43 @@ HORARIO: PM`, HOY);
   expect(e.start.dateTime).toBe('2026-12-22T15:00:00');
   expect(e.end.dateTime).toBe('2026-12-22T16:00:00');
   expect(e.description.split('\n')).toEqual(['Compañía: UNIDAD CRÉDITOS', 'ID: UC-100200', 'Cliente: ANA PRUEBA',
-    'Contacto: ANA PRUEBA', 'cel.: +56 9 1111 2222', 'Vehículo: MG ZS', 'Patente: ABCD12',
-    'Dirección: Calle Falsa 123. Pudahuel', '¿Cuándo?: MARTES 22-12-2026', 'HORARIO: PM']);
+    'Contacto: ANA PRUEBA', 'cel.: +56 9 1111 2222',
+    'Dirección: Calle Falsa 123. Pudahuel', '¿Cuándo?: MARTES 22-12-2026', 'HORARIO: PM', 'Vehículo: MG ZS', 'Patente: ABCD12']);
+});
+
+test('UGPS con varios vehículos: se listan al final, venga la tabla como venga', () => {
+  const { textoEvento } = require('./coordinacion');
+  const orden = (tabla) => `ORDEN DE VISITA
+VISITA PROGRAMADAMiércoles 16/12 · 10:00 hrs.
+Cliente
+Empresa Prueba SpA
+Servicio solicitado
+INSTALACIÓN DE GPS EN CAMIONES
+Contacto
+Juan Prueba · +56 9 1111 2222
+Dirección
+Calle Falsa 123, Pudahuel
+Fecha y hora
+Miércoles 16/12 a las 10:00 hrs.
+Técnico
+Técnico Uno
+Coordinación
+Coordinadora Uno · UGPS
+2. Vehículos
+${tabla}
+3. Observaciones
+Llevar 2 GPS.`;
+  [
+    'PATENTE\nVEHÍCULO\nTRABAJO\nAB-CD-12\nCamión Hyundai EX8, año 2027\nInstalación de GPS\nEF-GH-34\nCamión JAC\nInstalación de GPS',
+    'PATENTE VEHÍCULO TRABAJO\nAB-CD-12 Camión Hyundai EX8, año 2027 Instalación de GPS\nEF-GH-34 Camión JAC Instalación de GPS',
+    'PATENTE\tVEHÍCULO\tTRABAJO\nAB-CD-12\tCamión Hyundai EX8, año 2027\tInstalación de GPS\nEF-GH-34\tCamión JAC\tInstalación de GPS',
+  ].forEach(tabla => {
+    const r = leerCoordinacion(orden(tabla), HOY);
+    expect(r.compania).toBe('');
+    expect(textoEvento({ ...r, empresa: 'UGPS' }).detalle.split('\n')).toEqual([
+      'Cliente: EMPRESA PRUEBA SPA', 'Contacto: JUAN PRUEBA', 'cel.: +56 9 1111 2222',
+      'Dirección: Calle Falsa 123, Pudahuel', '¿Cuándo?: MIÉRCOLES 16-12-2026', 'HORARIO: 10:00',
+      'Servicio: INSTALACIÓN DE GPS EN CAMIONES', 'Técnico: Técnico Uno', 'Coordinó: Coordinadora Uno', 'Obs: Llevar 2 GPS.',
+      'Vehículos (2):', '1. ABCD12 - Camión Hyundai EX8, año 2027', '2. EFGH34 - Camión JAC']);
+  });
 });
