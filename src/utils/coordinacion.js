@@ -19,6 +19,9 @@ const ETIQUETAS = ['cliente', 'empresa', 'compania', 'contacto', 'cel', 'celular
 
 // Patentes chilenas: AB·CD·12 (nueva) o AB·12·34 (antigua), con o sin separadores.
 const RE_PATENTE = /\b([A-Z]{2}[-\s·.]?[A-Z]{2}[-\s·.]?\d{2}|[A-Z]{2}[-\s·.]?\d{2}[-\s·.]?\d{2})\b/g;
+// Fila de tabla que empieza con la patente, y dónde empieza la columna "Trabajo".
+const RE_FILA = /^([A-Z]{2}[-·.]?[A-Z]{2}[-·.]?\d{2}|[A-Z]{2}[-·.]?\d{2}[-·.]?\d{2})\s+(\S.*)$/;
+const RE_TRABAJO = /(^|\s)(des|re)?(instalaci|revisi|mantenci|cambio|retiro|traslado|visita)/i;
 const esPatente = (s) => /^([A-Z]{4}\d{2}|[A-Z]{2}\d{4})$/.test(limpiarPatente(s));
 
 // Comunas de la Región Metropolitana (para completar la región del cliente).
@@ -48,6 +51,8 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
       for (const e of etiquetas) {
         const m = k.match(new RegExp(`^${e}(?=$|[\\s.:])[.\\s:]*(.*)$`));
         if (!m) continue;
+        // "Empresa Tal SpA" es el nombre de un cliente, no la etiqueta "Empresa:".
+        if (m[1] && /^(empresa|compania)$/.test(e) && !/^\w+\s*:/.test(k)) continue;
         if (m[1]) return lineas[i].slice(lineas[i].length - m[1].length).trim();
         const sig = lineas[i + 1];
         if (sig && !esEtiqueta(sig) && !ENCABEZADOS.includes(clave(sig))) return sig;
@@ -89,9 +94,22 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
   const vehiculos = [];
   const vistas = new Set();
   lineas.forEach((l, i) => {
+    // Fila completa en una línea: "WG-PG-10 Camión Hyundai Instalación de GPS"
+    const fila = l.match(RE_FILA);
+    if (fila && !vistas.has(limpiarPatente(fila[1]))) {
+      const partes = fila[2].split(/\t+|\s{2,}/).map(x => x.trim()).filter(Boolean);
+      const corte = partes.length > 1 ? -1 : fila[2].search(RE_TRABAJO);
+      vistas.add(limpiarPatente(fila[1]));
+      vehiculos.push({
+        patente: limpiarPatente(fila[1]),
+        vehiculo: (corte >= 0 ? fila[2].slice(0, corte) : partes[0]).trim(),
+        trabajo: (corte >= 0 ? fila[2].slice(corte) : partes.slice(1).join(' ')).trim(),
+      });
+      return;
+    }
     if (!esPatente(l) || vistas.has(limpiarPatente(l))) return;
     vistas.add(limpiarPatente(l));
-    const sig = lineas[i + 1] && !esPatente(lineas[i + 1]) ? lineas[i + 1] : '';
+    const sig = lineas[i + 1] && !esPatente(lineas[i + 1]) && !/^\d\./.test(lineas[i + 1]) && !esEtiqueta(lineas[i + 1]) ? lineas[i + 1] : '';
     const sig2 = sig && lineas[i + 2] && !esPatente(lineas[i + 2]) && !/^\d\./.test(lineas[i + 2]) ? lineas[i + 2] : '';
     vehiculos.push({ patente: limpiarPatente(l), vehiculo: sig, trabajo: sig2 });
   });
@@ -135,8 +153,15 @@ const fechaLegible = (iso) => {
   return Number.isNaN(d.getTime()) ? '' : `${DIAS[d.getDay()]} ${iso.split('-').reverse().join('-')}`;
 };
 
+// Un vehículo: "Vehículo" y "Patente". Varios: lista hacia abajo, uno por fila.
+const lineasVehiculos = (vs) => {
+  const lista = vs || [];
+  if (lista.length < 2) return lista.flatMap(x => [x.vehiculo && `Vehículo: ${x.vehiculo}`, x.patente && `Patente: ${x.patente}`]);
+  return [`Vehículos (${lista.length}):`, ...lista.map((x, i) => `${i + 1}. ${[x.patente, x.vehiculo].filter(Boolean).join(' - ')}`)];
+};
+
 // Título, lugar y detalle del evento de una visita (común al enlace y a la API).
-// El detalle sigue el orden del mensaje de coordinación.
+// El detalle sigue el orden del mensaje de coordinación, con los vehículos al final.
 export const textoEvento = (v) => {
   const linea = (etiqueta, valor) => valor && `${etiqueta}: ${valor}`;
   return {
@@ -148,7 +173,6 @@ export const textoEvento = (v) => {
       linea('Cliente', mayus(v.cliente)),
       linea('Contacto', mayus(v.contactoNombre)),
       linea('cel.', fonoLegible(v.contactoTelefono)),
-      ...(v.vehiculos || []).flatMap(x => [linea('Vehículo', x.vehiculo), linea('Patente', x.patente)]),
       linea('Dirección', v.direccion),
       linea('¿Cuándo?', fechaLegible(v.fecha)),
       linea('HORARIO', v.hora || v.franja),
@@ -156,6 +180,7 @@ export const textoEvento = (v) => {
       linea('Técnico', v.tecnico),
       linea('Coordinó', v.coordinador),
       linea('Obs', v.observaciones),
+      ...lineasVehiculos(v.vehiculos),
     ].filter(Boolean).join('\n'),
   };
 };
