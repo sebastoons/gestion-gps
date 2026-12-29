@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ClipboardPaste, ChevronLeft, ChevronRight, CalendarPlus, MapPin, Phone, Check, Edit2, Trash2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CalendarPlus, MapPin, Phone, Check, Edit2, Trash2, X } from 'lucide-react';
 import { supabase, loadTable, syncTable, deleteFromTable, agregarOActualizarCliente } from '../lib/supabase';
 import { aplicarEvento } from '../lib/sync';
 import { leerCoordinacion, enlaceGoogleCalendar, empresaDeCoordinacion } from '../utils/coordinacion';
-import AvisoCopiado from './AvisoCopiado';
+import AvisoCopiado, { pareceCoordinacion } from './AvisoCopiado';
 import { calendarConfigurado, prepararGoogle, guardarEnGoogle } from '../lib/googleCalendar';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -26,6 +26,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
   const [modo, setModo] = useState(null); // null | 'pegar' | 'form'
   const [empresa, setEmpresa] = useState(empresaSeleccionada);
   const [texto, setTexto] = useState('');
+  const [motivo, setMotivo] = useState(''); // por qué hubo que abrir el cuadro para pegar
   const [form, setForm] = useState(VACIO);
   const [editId, setEditId] = useState(null);
   const [mes, setMes] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
@@ -57,6 +58,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
 
   const leer = (t = texto) => {
     const r = leerCoordinacion(t);
+    setEmpresa(empresaDeCoordinacion(t, r, empresas) || empresaSeleccionada);
     setForm({ ...VACIO, ...r, vehiculosTexto: aTexto(r.vehiculos) });
     setEditId(null);
     setModo('form');
@@ -122,26 +124,16 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
             </div>
           </div>
 
-          {!modo && <AvisoCopiado etiqueta="Crear visita" onUsar={(t) => { setEmpresa(empresaDeCoordinacion(t, leerCoordinacion(t), empresas) || empresaSeleccionada); setTexto(t); leer(t); }} />}
-
-          {!modo && (
-            <div className="toolbar">
-              <button className="btn btn-primary" onClick={() => { setEmpresa(empresaSeleccionada); setModo('pegar'); }}>
-                <ClipboardPaste size={18} /> Pegar coordinación
-              </button>
-            </div>
-          )}
+          {!modo && <AvisoCopiado principal etiqueta="Crear visita" onUsar={leer}
+            onManual={(m) => { setMotivo(m); setTexto(''); setModo('pegar'); }} />}
 
           {modo === 'pegar' && (
             <div className="form-container blue">
-              <div className="form-title">Nueva visita</div>
-              <label className="filter-label">Empresa</label>
-              <select className="form-select agenda-1" value={empresa} onChange={e => setEmpresa(e.target.value)}>
-                {empresas.map(e => <option key={e}>{e}</option>)}
-              </select>
-              <label className="filter-label">Texto de la coordinación</label>
-              <textarea className="form-input" rows={9} value={texto} onChange={e => setTexto(e.target.value)}
-                placeholder="Pega aquí el texto del PDF o del mensaje de coordinación" />
+              <div className="form-title">Pega aquí la coordinación</div>
+              {motivo && <p className="aviso-copiado-3">{motivo}</p>}
+              <textarea className="form-input" rows={9} value={texto} autoFocus onChange={e => setTexto(e.target.value)}
+                onPaste={e => { const t = e.clipboardData.getData('text'); if (pareceCoordinacion(t)) { e.preventDefault(); leer(t); } }}
+                placeholder="Mantén presionado y elige Pegar. Sirve el texto del PDF o de WhatsApp." />
               <div className="form-actions">
                 <button className="btn btn-secondary" onClick={() => setModo(null)}><X size={14} /> Cancelar</button>
                 <button className="btn btn-primary" disabled={!texto.trim()} onClick={() => leer()}>Leer datos</button>
@@ -151,11 +143,14 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
 
           {modo === 'form' && (
             <div className="form-container blue">
-              <div className="form-title">{editId ? 'Editar visita' : 'Revisa los datos'} · {empresa}</div>
+              <div className="form-title">{editId ? 'Editar visita' : 'Revisa los datos'}</div>
               <div className="form-grid">
+                <div><label className="filter-label">Empresa</label>
+                  <select className="form-select" value={empresa} onChange={e => setEmpresa(e.target.value)}>
+                    {[...new Set([...empresas, empresa])].filter(Boolean).map(e => <option key={e}>{e}</option>)}
+                  </select></div>
                 {(form.compania || /mavi/i.test(empresa)) && campo('compania', 'Compañía / financiera')}
                 {campo('cliente', 'Cliente *')}
-                {campo('compania', 'Compañía / financiera (Mavi)')}
                 {campo('fecha', 'Fecha *', { type: 'date' })}
                 {campo('hora', 'Hora', { type: 'time' })}
                 {campo('franja', 'Horario (AM/PM)')}
@@ -175,7 +170,7 @@ const Agenda = ({ setCurrentView, empresas, empresaSeleccionada, clientes, setCl
               <textarea className="form-input" rows={2} value={form.observaciones}
                 onChange={e => setForm(f => ({ ...f, observaciones: e.target.value }))} />
               <div className="form-actions">
-                <button className="btn btn-secondary" onClick={() => setModo(editId ? null : 'pegar')}><X size={14} /> {editId ? 'Cancelar' : 'Volver'}</button>
+                <button className="btn btn-secondary" onClick={() => { setModo(null); setTexto(''); setEditId(null); }}><X size={14} /> Cancelar</button>
                 <button className="btn btn-success" onClick={guardar}><Check size={14} /> Guardar visita</button>
               </div>
             </div>
