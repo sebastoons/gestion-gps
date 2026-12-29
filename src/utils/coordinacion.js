@@ -14,7 +14,7 @@ const limpiarPatente = (s) => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 // Encabezados de tablas que nunca son un valor.
 const ENCABEZADOS = ['patente', 'vehiculo', 'trabajo', 'campo', 'detalle'];
 const ETIQUETAS = ['cliente', 'empresa', 'compania', 'contacto', 'cel', 'celular', 'telefono', 'fono', 'direccion', 'fecha y hora',
-  'fecha', 'hora', 'tecnico', 'coordinacion', 'coordinado por', 'servicio solicitado', 'servicio', 'patente', 'veh',
+  'fecha', 'hora', 'horario', 'cuando', 'tecnico', 'coordinacion', 'coordinado por', 'servicio solicitado', 'servicio', 'patente', 'veh',
   'vehiculo', 'id', 'observaciones'];
 
 // Patentes chilenas: AB·CD·12 (nueva) o AB·12·34 (antigua), con o sin separadores.
@@ -69,7 +69,7 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
   if (!contacto.nombre) contacto.nombre = cel.nombre || (compania ? separarNombreFono(cliente).nombre : '');
 
   // Fecha y hora
-  const textoFecha = [valor('fecha y hora'), valor('fecha'), valor('hora'),
+  const textoFecha = [valor('fecha y hora'), valor('fecha'), valor('hora', 'horario'),
     lineas.find(l => /visita programada/i.test(sinTildes(l))) || '', texto].join(' | ');
   let fecha = '';
   const f = textoFecha.match(/\b(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2,4}))?\b/);
@@ -82,7 +82,7 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
     fecha = `${anio}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
   }
   const h = textoFecha.match(/\b(\d{1,2})[:.](\d{2})\s*(hrs?|am|pm)?/i);
-  const franja = textoFecha.match(/hora\W*\s*(am|pm)\b/i) || (!h && valor('hora').match(/^(am|pm|mañana|tarde)/i));
+  const franja = textoFecha.match(/hora(?:rio)?\W*(am|pm)\b/i) || (!h && valor('hora', 'horario').match(/^(am|pm|mañana|tarde)/i));
   const hora = h ? `${String(+h[1]).padStart(2, '0')}:${h[2]}` : '';
 
   // Vehículos: patentes del texto; en tablas, la línea siguiente a la patente es el vehículo.
@@ -127,35 +127,59 @@ export const leerCoordinacion = (texto, hoy = new Date()) => {
   };
 };
 
+const DIAS = ['DOMINGO', 'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'];
+const mayus = (s) => (s || '').toUpperCase();
+const fonoLegible = (t) => { const m = /^56(9)(\d{4})(\d{4})$/.exec(t || ''); return m ? `+56 ${m[1]} ${m[2]} ${m[3]}` : t ? `+${t}` : ''; };
+const fechaLegible = (iso) => {
+  const d = new Date(`${iso}T12:00:00`);
+  return Number.isNaN(d.getTime()) ? '' : `${DIAS[d.getDay()]} ${iso.split('-').reverse().join('-')}`;
+};
+
 // Título, lugar y detalle del evento de una visita (común al enlace y a la API).
-export const textoEvento = (v) => ({
-  titulo: `${v.empresa} · ${v.cliente}${v.compania ? ` (${v.compania})` : ''}`,
-  lugar: v.direccion || '',
-  detalle: [
-    v.servicio && `Servicio: ${v.servicio}`,
-    (v.contactoNombre || v.contactoTelefono) && `Contacto: ${[v.contactoNombre, v.contactoTelefono && '+' + v.contactoTelefono].filter(Boolean).join(' · ')}`,
-    (v.vehiculos || []).length && `Vehículos: ${v.vehiculos.map(x => [x.patente, x.vehiculo].filter(Boolean).join(' ')).join(', ')}`,
-    v.tecnico && `Técnico: ${v.tecnico}`,
-    v.coordinador && `Coordinó: ${v.coordinador}`,
-    v.franja && `Horario: ${v.franja}`,
-    v.idExterno && `ID: ${v.idExterno}`,
-    v.observaciones && `Obs: ${v.observaciones}`,
-  ].filter(Boolean).join('\n'),
-});
+// El detalle sigue el orden del mensaje de coordinación.
+export const textoEvento = (v) => {
+  const linea = (etiqueta, valor) => valor && `${etiqueta}: ${valor}`;
+  return {
+    titulo: `${v.empresa} · ${v.cliente}${v.compania ? ` (${v.compania})` : ''}`,
+    lugar: v.direccion || '',
+    detalle: [
+      linea('Compañía', mayus(v.compania)),
+      linea('ID', v.idExterno),
+      linea('Cliente', mayus(v.cliente)),
+      linea('Contacto', mayus(v.contactoNombre)),
+      linea('cel.', fonoLegible(v.contactoTelefono)),
+      ...(v.vehiculos || []).flatMap(x => [linea('Vehículo', x.vehiculo), linea('Patente', x.patente)]),
+      linea('Dirección', v.direccion),
+      linea('¿Cuándo?', fechaLegible(v.fecha)),
+      linea('HORARIO', v.hora || v.franja),
+      linea('Servicio', v.servicio),
+      linea('Técnico', v.tecnico),
+      linea('Coordinó', v.coordinador),
+      linea('Obs', v.observaciones),
+    ].filter(Boolean).join('\n'),
+  };
+};
+
+// Hora de inicio del evento (HH:MM). Sin hora exacta: AM → 10:00, PM → 15:00.
+// Sin hora ni AM/PM queda vacía (evento de día completo).
+const horaInicio = (v) => {
+  const m = /^(\d{1,2}):(\d{2})/.exec(v.hora || '');
+  if (m) return `${m[1].padStart(2, '0')}:${m[2]}`;
+  const f = (v.franja || '').trim().toUpperCase();
+  return /^(AM|MAÑANA)/.test(f) ? '10:00' : /^(PM|TARDE)/.test(f) ? '15:00' : '';
+};
 
 // Día siguiente (YYYY-MM-DD), para eventos de día completo.
 const diaSiguiente = (iso) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); };
-// Hora de término: 2 horas después del inicio (tope 23:59).
-const horaFin = (hora) => { const [hh, mm] = hora.split(':').map(Number); return hh + 2 > 23 ? '23:59' : `${String(hh + 2).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; };
+// Hora de término: 1 hora después del inicio (tope 23:59).
+const horaFin = (hora) => { const [hh, mm] = hora.split(':').map(Number); return hh + 1 > 23 ? '23:59' : `${String(hh + 1).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; };
 
 // Evento en el formato de la API de Google Calendar. Sin hora: día completo.
 export const eventoGoogle = (v) => {
   const { titulo, lugar, detalle } = textoEvento(v);
   const tz = 'America/Santiago';
-  // Hora válida HH:MM (si no, el evento queda de día completo). Se envía con
-  // PUT, que reemplaza el evento: al editar no se mezclan "date" y "dateTime".
-  const m = /^(\d{1,2}):(\d{2})/.exec(v.hora || '');
-  const hora = m ? `${m[1].padStart(2, '0')}:${m[2]}` : '';
+  // Con PUT el evento se reemplaza: al editar no se mezclan "date" y "dateTime".
+  const hora = horaInicio(v);
   const cuando = hora
     ? { start: { dateTime: `${v.fecha}T${hora}:00`, timeZone: tz }, end: { dateTime: `${v.fecha}T${horaFin(hora)}:00`, timeZone: tz } }
     : { start: { date: v.fecha }, end: { date: diaSiguiente(v.fecha) } };
@@ -167,8 +191,9 @@ export const eventoGoogle = (v) => {
 // conexión automática con Google no está configurada).
 export const enlaceGoogleCalendar = (v) => {
   const ymd = (v.fecha || '').replace(/-/g, '');
-  const fechas = v.hora
-    ? `${ymd}T${v.hora.replace(':', '')}00/${ymd}T${horaFin(v.hora).replace(':', '')}00`
+  const hora = horaInicio(v);
+  const fechas = hora
+    ? `${ymd}T${hora.replace(':', '')}00/${ymd}T${horaFin(hora).replace(':', '')}00`
     : `${ymd}/${diaSiguiente(v.fecha).replace(/-/g, '')}`;
   const { titulo, lugar, detalle } = textoEvento(v);
   const p = new URLSearchParams({ action: 'TEMPLATE', text: titulo, dates: fechas, details: detalle, location: lugar, ctz: 'America/Santiago' });

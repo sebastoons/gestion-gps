@@ -100,7 +100,7 @@ test('UGPS no tiene compañía', () => {
 
 test('arma el enlace de Google Calendar', () => {
   const url = enlaceGoogleCalendar({ ...leerCoordinacion(UGPS, HOY), empresa: 'UGPS' });
-  expect(url).toContain('dates=20261216T100000%2F20261216T120000');
+  expect(url).toContain('dates=20261216T100000%2F20261216T110000');
   expect(new URL(url).searchParams.get('text')).toBe('UGPS · Industrias Floramatic SpA');
 });
 
@@ -108,9 +108,30 @@ test('evento para la API de Google Calendar', () => {
   const { eventoGoogle } = require('./coordinacion');
   const conHora = eventoGoogle({ ...leerCoordinacion(UGPS, HOY), empresa: 'UGPS' });
   expect(conHora.start).toEqual({ dateTime: '2026-12-16T10:00:00', timeZone: 'America/Santiago' });
-  expect(conHora.end.dateTime).toBe('2026-12-16T12:00:00');
+  expect(conHora.end.dateTime).toBe('2026-12-16T11:00:00');
   expect(conHora.summary).toBe('UGPS · Industrias Floramatic SpA');
   const sinHora = eventoGoogle({ ...leerCoordinacion(MAVI, HOY), empresa: 'MAVI GPS' });
-  expect(sinHora.start).toEqual({ date: '2026-12-17' });
-  expect(sinHora.end).toEqual({ date: '2026-12-18' });
+  expect(sinHora.start.dateTime).toBe('2026-12-17T10:00:00');
+  expect(sinHora.end.dateTime).toBe('2026-12-17T11:00:00');
+});
+
+test('HORARIO PM: evento de 1 hora con el detalle en el orden del mensaje', () => {
+  const { eventoGoogle } = require('./coordinacion');
+  const r = leerCoordinacion(`Compañía: UNIDAD CRÉDITOS
+ID: UC-100200
+Cliente: ANA PRUEBA
+Contacto: ANA PRUEBA
+cel.: +56 9 1111 2222
+Vehículo: MG ZS
+Patente: ABCD12
+Dirección:  Calle Falsa 123. Pudahuel
+¿Cuándo?: MARTES 22-12-2026
+HORARIO: PM`, HOY);
+  expect(r).toMatchObject({ franja: 'PM', fecha: '2026-12-22' });
+  const e = eventoGoogle({ ...r, empresa: 'MAVI GPS' });
+  expect(e.start.dateTime).toBe('2026-12-22T15:00:00');
+  expect(e.end.dateTime).toBe('2026-12-22T16:00:00');
+  expect(e.description.split('\n')).toEqual(['Compañía: UNIDAD CRÉDITOS', 'ID: UC-100200', 'Cliente: ANA PRUEBA',
+    'Contacto: ANA PRUEBA', 'cel.: +56 9 1111 2222', 'Vehículo: MG ZS', 'Patente: ABCD12',
+    'Dirección: Calle Falsa 123. Pudahuel', '¿Cuándo?: MARTES 22-12-2026', 'HORARIO: PM']);
 });
