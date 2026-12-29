@@ -40,7 +40,15 @@ const separarNombreFono = (s) => {
   return { nombre, telefono };
 };
 
-export const leerCoordinacion = (texto, hoy = new Date()) => {
+// Limpia lo que agrega WhatsApp al copiar: "[29/12, 10:32] Nombre: ", los
+// asteriscos de negrita y caracteres invisibles.
+const limpiarMensaje = (t) => (t || '')
+  .replace(/[\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, '')
+  .replace(/^\s*\[[^\]\n]*\d{1,2}:\d{2}[^\]\n]*\][ \t]*[^:\n]+:[ \t]*/gm, '')
+  .replace(/\*/g, '');
+
+export const leerCoordinacion = (original, hoy = new Date()) => {
+  const texto = limpiarMensaje(original);
   const lineas = (texto || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const esEtiqueta = (l) => ETIQUETAS.some(e => new RegExp(`^${e}(?=$|[\\s.:])[.\\s:]*$`).test(clave(l)));
 

@@ -172,3 +172,18 @@ Llevar 2 GPS.`;
       'Vehículos (2):', '1. ABCD12 - Camión Hyundai EX8, año 2027', '2. EFGH34 - Camión JAC']);
   });
 });
+
+test('mensaje copiado de WhatsApp: ignora hora, remitente y negritas', () => {
+  const r = leerCoordinacion(`[15/12, 09:47] Ana Oficina: *Compañía:* Autofin
+*ID:* 100200
+*Cliente:* Pedro Prueba
+*Cel.:* +56 9 1111 2222
+*Veh.:* Kia Rio
+*Patente:* ABCD12
+*Dirección:* Calle Falsa 123, Maipú
+*Fecha:* 18-12-2026
+*Horario:* PM`, HOY);
+  expect(r).toMatchObject({ compania: 'Autofin', idExterno: '100200', cliente: 'Pedro Prueba', contactoTelefono: '56911112222',
+    direccion: 'Calle Falsa 123, Maipú', comuna: 'Maipú', fecha: '2026-12-18', hora: '', franja: 'PM' });
+  expect(r.vehiculos).toEqual([{ patente: 'ABCD12', vehiculo: 'Kia Rio', trabajo: '' }]);
+});

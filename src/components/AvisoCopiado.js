@@ -15,9 +15,13 @@ export const pareceCoordinacion = (t) => {
 // Detecta al entrar (y al volver a la app) si hay una coordinación copiada y
 // ofrece autocompletar. Si el navegador no deja leer el portapapeles sin un
 // toque, muestra el botón "Pegar coordinación" que lo lee con ese toque.
-export default function AvisoCopiado({ onUsar, etiqueta = 'Autocompletar' }) {
+// onManual (opcional): si no se pudo leer, se llama con el motivo para que la
+// pantalla ofrezca un cuadro donde pegar.
+export default function AvisoCopiado({ onUsar, onManual, etiqueta = 'Autocompletar', principal = false }) {
   const [texto, setTexto] = useState('');
   const [error, setError] = useState('');
+
+  const fallo = useCallback((motivo) => (onManual ? onManual(motivo) : setError(motivo)), [onManual]);
 
   const revisar = useCallback(async (conToque = false) => {
     setError('');
@@ -26,11 +30,11 @@ export default function AvisoCopiado({ onUsar, etiqueta = 'Autocompletar' }) {
       if (pareceCoordinacion(t) && (conToque || localStorage.getItem(CLAVE) !== huella(t))) {
         if (conToque) { localStorage.setItem(CLAVE, huella(t)); onUsar(t); setTexto(''); }
         else setTexto(t);
-      } else if (conToque) setError('Lo copiado no parece una coordinación.');
+      } else if (conToque) fallo('Lo copiado no parece una coordinación.');
     } catch {
-      if (conToque) setError('El celular no dio permiso para leer lo copiado.');
+      if (conToque) fallo('El celular no dio permiso para leer lo copiado.');
     }
-  }, [onUsar]);
+  }, [onUsar, fallo]);
 
   useEffect(() => {
     revisar(false);
@@ -56,8 +60,8 @@ export default function AvisoCopiado({ onUsar, etiqueta = 'Autocompletar' }) {
   }
   return (
     <div className="aviso-copiado-1">
-      <button className="btn btn-secondary aviso-copiado-2" onClick={() => revisar(true)}>
-        <ClipboardPaste size={14} /> Pegar coordinación copiada
+      <button className={`btn ${principal ? 'btn-primary' : 'btn-secondary'} aviso-copiado-2`} onClick={() => revisar(true)}>
+        <ClipboardPaste size={14} /> Pegar coordinación
       </button>
       {error && <p className="aviso-copiado-3">{error}</p>}
     </div>
