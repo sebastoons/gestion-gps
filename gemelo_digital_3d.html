@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <title>Gemelo Digital 3D · Simulador de Cuellos de Botella</title>
+<meta name="claude:search" content="Gemelo digital 3D interactivo de una línea logística con cuatro estaciones: recepción, diagnóstico, ejecución y despacho. Permite ajustar la tasa de llegada y los tiempos de proceso, y ver en vivo las colas, el lead time, el rendimiento y el cuello de botella. Escena industrial oscura con vehículos autónomos y brazo robótico; simulador de colas M/M/1.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f17'/%3E%3Cpath d='M5 22h7l4-12h11' stroke='%2322d3ee' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -33,7 +34,7 @@
     box-shadow: 0 12px 36px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .05); }
 
   /* ---------- Barra de KPIs ---------- */
-  #kpis { position: fixed; z-index: 3; top: var(--margen); left: calc(var(--margen) * 2 + 316px); right: var(--margen);
+  #kpis { position: fixed; z-index: 3; top: calc(var(--margen) + env(safe-area-inset-top)); left: calc(var(--margen) * 2 + 316px); right: var(--margen);
     display: grid; grid-template-columns: repeat(3, 1fr) 1.35fr; overflow: hidden; }
   .kpi { padding: 12px 18px; border-left: 1px solid var(--borde); min-width: 0; }
   .kpi:first-child { border-left: 0; }
@@ -49,8 +50,8 @@
   #kpi-cuello[data-nivel="2"] .valor { color: #ff97a0; }
 
   /* ---------- Panel de control ---------- */
-  #panel { position: fixed; z-index: 4; top: var(--margen); left: var(--margen); width: 316px;
-    max-height: calc(100% - var(--margen) * 2); display: flex; flex-direction: column; overflow: hidden; }
+  #panel { position: fixed; z-index: 4; top: calc(var(--margen) + env(safe-area-inset-top)); left: var(--margen); width: 316px;
+    max-height: calc(100% - var(--margen) * 2 - env(safe-area-inset-top)); display: flex; flex-direction: column; overflow: hidden; }
   #panel-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
     padding: 13px 16px; background: none; border: 0; text-align: left; }
   #panel-cabecera strong { display: block; font: 600 18px/1.2 var(--titulos); }
